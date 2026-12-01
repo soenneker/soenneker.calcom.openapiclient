@@ -2673,7 +2673,7 @@
           "Orgs / Memberships"
         ],
         "summary": "Update a membership",
-        "description": "Required membership role: \u0060org admin\u0060. PBAC permission: \u0060organization.changeMemberRole\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060ORG_MEMBERSHIP_WRITE\u0060 scope is required.",
+        "description": "Required membership role: \u0060org admin\u0060. PBAC permission: \u0060organization.changeMemberRole\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060ORG_MEMBERSHIP_WRITE\u0060 scope is required.\n\n\u0060accepted: true\u0060 accepts a pending membership only for a user whose email matches the organization\u0027s verified auto-accept domain, or a managed user of the organization\u0027s OAuth client. For anyone else the request returns \u0060403\u0060 and the membership stays pending, because the user has to accept the invite themselves. Accepting a pending membership also creates the user\u0027s organization profile, as accepting an invite in the dashboard does, so the user can be added to the organization\u0027s teams.",
         "operationId": "OrganizationsMembershipsControllerUpdateMembership",
         "parameters": [
           {
@@ -86434,6 +86434,7 @@
           "team.impersonate",
           "booking.read",
           "booking.readTeamBookings",
+          "booking.readTeamMemberBookings",
           "booking.readRecordings",
           "booking.update",
           "booking.updateTeamBookings",
@@ -86596,6 +86597,10 @@
             {
               "value": "booking.readTeamBookings",
               "name": "BookingReadTeamBookings"
+            },
+            {
+              "value": "booking.readTeamMemberBookings",
+              "name": "BookingReadTeamMemberBookings"
             },
             {
               "value": "booking.readRecordings",
@@ -86817,6 +86822,7 @@
           "team.impersonate",
           "booking.read",
           "booking.readTeamBookings",
+          "booking.readTeamMemberBookings",
           "booking.readRecordings",
           "booking.update",
           "booking.updateTeamBookings",
@@ -86979,6 +86985,10 @@
             {
               "value": "booking.readTeamBookings",
               "name": "BookingReadTeamBookings"
+            },
+            {
+              "value": "booking.readTeamMemberBookings",
+              "name": "BookingReadTeamMemberBookings"
             },
             {
               "value": "booking.readRecordings",
@@ -87244,6 +87254,7 @@
           "team.impersonate",
           "booking.read",
           "booking.readTeamBookings",
+          "booking.readTeamMemberBookings",
           "booking.readRecordings",
           "booking.update",
           "booking.updateTeamBookings",
@@ -87406,6 +87417,10 @@
             {
               "value": "booking.readTeamBookings",
               "name": "BookingReadTeamBookings"
+            },
+            {
+              "value": "booking.readTeamMemberBookings",
+              "name": "BookingReadTeamMemberBookings"
             },
             {
               "value": "booking.readRecordings",
@@ -87649,6 +87664,7 @@
           "team.impersonate",
           "booking.read",
           "booking.readTeamBookings",
+          "booking.readTeamMemberBookings",
           "booking.readRecordings",
           "booking.update",
           "booking.updateTeamBookings",
@@ -87811,6 +87827,10 @@
             {
               "value": "booking.readTeamBookings",
               "name": "BookingReadTeamBookings"
+            },
+            {
+              "value": "booking.readTeamMemberBookings",
+              "name": "BookingReadTeamMemberBookings"
             },
             {
               "value": "booking.readRecordings",
@@ -101427,6 +101447,7 @@
           "team.impersonate",
           "booking.read",
           "booking.readTeamBookings",
+          "booking.readTeamMemberBookings",
           "booking.readRecordings",
           "booking.update",
           "booking.updateTeamBookings",
@@ -101589,6 +101610,10 @@
             {
               "value": "booking.readTeamBookings",
               "name": "BookingReadTeamBookings"
+            },
+            {
+              "value": "booking.readTeamMemberBookings",
+              "name": "BookingReadTeamMemberBookings"
             },
             {
               "value": "booking.readRecordings",

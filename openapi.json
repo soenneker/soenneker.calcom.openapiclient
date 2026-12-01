@@ -2925,7 +2925,7 @@
         "x-platform-plan": "ESSENTIALS"
       },
       "patch": {
-        "description": "Required membership role: `org admin`. PBAC permission: `organization.changeMemberRole`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `ORG_MEMBERSHIP_WRITE` scope is required.",
+        "description": "Required membership role: `org admin`. PBAC permission: `organization.changeMemberRole`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `ORG_MEMBERSHIP_WRITE` scope is required.\n\n`accepted: true` accepts a pending membership only for a user whose email matches the organization's verified auto-accept domain, or a managed user of the organization's OAuth client. For anyone else the request returns `403` and the membership stays pending, because the user has to accept the invite themselves. Accepting a pending membership also creates the user's organization profile, as accepting an invite in the dashboard does, so the user can be added to the organization's teams.",
         "operationId": "OrganizationsMembershipsController_updateMembership",
         "parameters": [
           {
@@ -8277,6 +8277,7 @@
                   "team.impersonate",
                   "booking.read",
                   "booking.readTeamBookings",
+                  "booking.readTeamMemberBookings",
                   "booking.readRecordings",
                   "booking.update",
                   "booking.updateTeamBookings",
@@ -50541,6 +50542,7 @@
                 "team.impersonate",
                 "booking.read",
                 "booking.readTeamBookings",
+                "booking.readTeamMemberBookings",
                 "booking.readRecordings",
                 "booking.update",
                 "booking.updateTeamBookings",
@@ -50662,6 +50664,7 @@
                 "team.impersonate",
                 "booking.read",
                 "booking.readTeamBookings",
+                "booking.readTeamMemberBookings",
                 "booking.readRecordings",
                 "booking.update",
                 "booking.updateTeamBookings",
@@ -50807,6 +50810,7 @@
                 "team.impersonate",
                 "booking.read",
                 "booking.readTeamBookings",
+                "booking.readTeamMemberBookings",
                 "booking.readRecordings",
                 "booking.update",
                 "booking.updateTeamBookings",
@@ -50925,6 +50929,7 @@
                 "team.impersonate",
                 "booking.read",
                 "booking.readTeamBookings",
+                "booking.readTeamMemberBookings",
                 "booking.readRecordings",
                 "booking.update",
                 "booking.updateTeamBookings",

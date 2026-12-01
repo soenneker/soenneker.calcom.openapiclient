@@ -70,7 +70,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Memberships.Item
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.GetOrgMembership>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.GetOrgMembership.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Required membership role: `org admin`. PBAC permission: `organization.changeMemberRole`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `ORG_MEMBERSHIP_WRITE` scope is required.
+        /// Required membership role: `org admin`. PBAC permission: `organization.changeMemberRole`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `ORG_MEMBERSHIP_WRITE` scope is required.`accepted: true` accepts a pending membership only for a user whose email matches the organization&apos;s verified auto-accept domain, or a managed user of the organization&apos;s OAuth client. For anyone else the request returns `403` and the membership stays pending, because the user has to accept the invite themselves. Accepting a pending membership also creates the user&apos;s organization profile, as accepting an invite in the dashboard does, so the user can be added to the organization&apos;s teams.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrgMembership"/></returns>
         /// <param name="body">The request body</param>
@@ -128,7 +128,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Memberships.Item
             return requestInfo;
         }
         /// <summary>
-        /// Required membership role: `org admin`. PBAC permission: `organization.changeMemberRole`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `ORG_MEMBERSHIP_WRITE` scope is required.
+        /// Required membership role: `org admin`. PBAC permission: `organization.changeMemberRole`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `ORG_MEMBERSHIP_WRITE` scope is required.`accepted: true` accepts a pending membership only for a user whose email matches the organization&apos;s verified auto-accept domain, or a managed user of the organization&apos;s OAuth client. For anyone else the request returns `403` and the membership stays pending, because the user has to accept the invite themselves. Accepting a pending membership also creates the user&apos;s organization profile, as accepting an invite in the dashboard does, so the user can be added to the organization&apos;s teams.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
