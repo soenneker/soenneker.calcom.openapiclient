@@ -17,6 +17,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("askToConfirmHoursBefore") is null) { _explicitNullValueAskToConfirmHoursBefore = default!; _explicitNullProperties?.Remove("askToConfirmHoursBefore"); }
+            else if (parseNode.GetChildNode("askToConfirmHoursBefore") is { } nullNodeAskToConfirmHoursBefore && nullNodeAskToConfirmHoursBefore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AskToConfirmHoursBefore = null;
             if (parseNode.GetChildNode("background") is null) { _explicitNullValueBackground = default!; _explicitNullProperties?.Remove("background"); }
             else if (parseNode.GetChildNode("background") is { } nullNodeBackground && nullNodeBackground.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Background = null;
             if (parseNode.GetChildNode("capacity") is null) { _explicitNullValueCapacity = default!; _explicitNullProperties?.Remove("capacity"); }
@@ -73,6 +75,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Series only. How many hours before each session guests holding a reserved spot are emailed to confirm they are still going. Defaults to 48. null goes back to 48.</summary>
+        public double? AskToConfirmHoursBefore { get => _explicitNullValueAskToConfirmHoursBefore; set { _explicitNullValueAskToConfirmHoursBefore = value; AdditionalData?.Remove("askToConfirmHoursBefore"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("askToConfirmHoursBefore"); else _explicitNullProperties?.Remove("askToConfirmHoursBefore"); } }
+        private double? _explicitNullValueAskToConfirmHoursBefore = default!;
         /// <summary>Animated background of the event page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -279,8 +284,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(26)
+            return new Dictionary<string, Action<IParseNode>>(27)
             {
+                { "askToConfirmHoursBefore", n => { AskToConfirmHoursBefore = n.GetDoubleValue(); } },
                 { "background", n => { Background = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateEventInputBackground>(global::Soenneker.CalCom.OpenApiClient.Models.UpdateEventInputBackground.CreateFromDiscriminatorValue); } },
                 { "capacity", n => { Capacity = n.GetDoubleValue(); } },
                 { "category", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateEventInputCategory>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCategory = default; _explicitNullProperties?.Remove("category"); AdditionalData["category"] = unknown; } else { Category = parsed; AdditionalData.Remove("category"); } } },
@@ -316,6 +322,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("askToConfirmHoursBefore", AskToConfirmHoursBefore);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateEventInputBackground>("background", Background);
             writer.WriteDoubleValue("capacity", Capacity);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateEventInputCategory>("category", Category);

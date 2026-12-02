@@ -3692,6 +3692,7 @@
                   "insights.readRoutingAvailability",
                   "insights.readCallHistory",
                   "insights.readWrongRouting",
+                  "insights.receiveMonthlyDigest",
                   "workflow.create",
                   "workflow.read",
                   "workflow.readTeamWorkflows",
@@ -8291,6 +8292,7 @@
                   "insights.readRoutingAvailability",
                   "insights.readCallHistory",
                   "insights.readWrongRouting",
+                  "insights.receiveMonthlyDigest",
                   "workflow.create",
                   "workflow.read",
                   "workflow.readTeamWorkflows",
@@ -19714,7 +19716,7 @@
         "x-oauth-scopes": ["EVENT_READ"]
       },
       "post": {
-        "description": "Creates a draft Event for the authenticated user. A draft is not public and nobody can register until it is published with `POST /v2/events/{uuid}/publish`. To create an Event owned by a team, use `POST /v2/teams/{teamId}/events`.\n\n`startTime` and `endTime` are ISO 8601 in UTC; `startTime` must not be in the past and `endTime` must be after `startTime`.\n\n`guestList` controls whether guests see names, a count, or neither. `locations` sets where the Event happens; set `price` and `currency` on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nLearn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "description": "Creates a draft Event for the authenticated user. A draft is not public and nobody can register until it is published with `POST /v2/events/{uuid}/publish`. To create an Event owned by a team, use `POST /v2/teams/{teamId}/events`.\n\n`startTime` and `endTime` are ISO 8601 in UTC; `startTime` must not be in the past and `endTime` must be after `startTime`.\n\nSend `kind: \"series\"` to create a series of sessions that share one page, guest list and settings. `startTime` and `endTime` are the first session, and either `repeat` (daily, weekly or monthly, with a total `count`) or `additionalSessions` add the others, up to 52 sessions. `askToConfirmHoursBefore` sets when guests holding a reserved spot are asked to confirm before each session. Omit `kind` to create a single Event.\n\n`guestList` controls whether guests see names, a count, or neither. `locations` sets where the Event happens; set `price` and `currency` on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nLearn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
         "operationId": "EventsController_create",
         "parameters": [
           {
@@ -19749,7 +19751,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, or a start time in the past"
+            "description": "Invalid input, a start time in the past, series fields without `kind: \"series\"`, both `repeat` and `additionalSessions`, two sessions starting at the same time, or series not enabled"
           },
           "401": {
             "description": "Unauthenticated"
@@ -19765,7 +19767,7 @@
     },
     "/v2/events/{uuid}": {
       "get": {
-        "description": "Returns one Event by UUID. The authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. Events are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events. If accessed using an OAuth access token, the `EVENT_READ` scope is required.",
+        "description": "Returns one Event by UUID. `kind` says whether it is a single Event or a series; a series also carries `sessionSummary` and `askToConfirmHoursBefore`, and its `startTime` and `endTime` span its first session to its last. The authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. Events are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events. If accessed using an OAuth access token, the `EVENT_READ` scope is required.",
         "operationId": "EventsController_get",
         "parameters": [
           {
@@ -19820,7 +19822,7 @@
         "x-oauth-scopes": ["EVENT_READ"]
       },
       "patch": {
-        "description": "Updates the properties sent and leaves every other property as it is. Takes the same properties as `POST /v2/events` except `locations`, which have their own endpoints under `/v2/events/{uuid}/locations`.\n\n`hosts`, `liveStreams`, `registrationFields`, `lineup` and `schedule` replace the whole stored list. `lineup: null` removes the lineup. Pass `null` to `capacity` for unlimited guests.\n\nThe slug and the guest list can't change once the Event is published, and a cancelled Event can't be updated. New times must keep every schedule item inside the Event. An accepted co-host can update the Event but not its hosts, slug or policies such as `visibility`, `guestList` or `requiresApproval`.\n\nThe authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "description": "Updates the properties sent and leaves every other property as it is. Takes the same properties as `POST /v2/events` except `locations`, which have their own endpoints under `/v2/events/{uuid}/locations`.\n\n`hosts`, `liveStreams`, `registrationFields`, `lineup` and `schedule` replace the whole stored list. `lineup: null` removes the lineup. Pass `null` to `capacity` for unlimited guests.\n\nThe slug and the guest list can't change once the Event is published, and a cancelled Event can't be updated. A series' `startTime`, `endTime`, `timeZone`, `registrationClosesAt` and `schedule` are managed per session and can't be updated here; `askToConfirmHoursBefore` applies to a series only, and `null` resets it to 48 hours. New times must keep every schedule item inside the Event. An accepted co-host can update the Event but not its hosts, slug or policies such as `visibility`, `guestList` or `requiresApproval`.\n\nThe authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
         "operationId": "EventsController_update",
         "parameters": [
           {
@@ -19865,7 +19867,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, an end time that is not after the start time, new times that leave a schedule item outside the Event, a slug change after publishing, or a cancelled Event"
+            "description": "Invalid input, an end time that is not after the start time, new times that leave a schedule item outside the Event, a slug change after publishing, a cancelled Event, a change to a series' dates, time zone, registration close time or schedule, or askToConfirmHoursBefore on a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -29369,7 +29371,7 @@
         "x-oauth-scopes": ["TEAM_EVENT_READ"]
       },
       "post": {
-        "description": "Creates a draft Event owned by the team. A draft is not public and nobody can register until it is published with `POST /v2/events/{uuid}/publish`. The user must be an accepted member of the team, or of its parent organization. PBAC permission: `calEvent.create`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\n`startTime` and `endTime` are ISO 8601 in UTC; `startTime` must not be in the past and `endTime` must be after `startTime`.\n\n`guestList` controls whether guests see names, a count, or neither. `locations` sets where the Event happens; set `price` and `currency` on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nIf accessed using an OAuth access token, the `TEAM_EVENT_WRITE` scope is required.",
+        "description": "Creates a draft Event owned by the team. A draft is not public and nobody can register until it is published with `POST /v2/events/{uuid}/publish`. The user must be an accepted member of the team, or of its parent organization. PBAC permission: `calEvent.create`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\n`startTime` and `endTime` are ISO 8601 in UTC; `startTime` must not be in the past and `endTime` must be after `startTime`.\n\nSend `kind: \"series\"` to create a series of sessions that share one page, guest list and settings. `startTime` and `endTime` are the first session, and either `repeat` (daily, weekly or monthly, with a total `count`) or `additionalSessions` add the others, up to 52 sessions. `askToConfirmHoursBefore` sets when guests holding a reserved spot are asked to confirm before each session. Omit `kind` to create a single Event.\n\n`guestList` controls whether guests see names, a count, or neither. `locations` sets where the Event happens; set `price` and `currency` on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nIf accessed using an OAuth access token, the `TEAM_EVENT_WRITE` scope is required.",
         "operationId": "TeamsEventsController_create",
         "parameters": [
           {
@@ -29420,7 +29422,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, or a start time in the past"
+            "description": "Invalid input, a start time in the past, series fields without `kind: \"series\"`, both `repeat` and `additionalSessions`, two sessions starting at the same time, or series not enabled"
           },
           "401": {
             "description": "Unauthenticated"
@@ -49910,6 +49912,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50074,6 +50077,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50262,6 +50266,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50423,6 +50428,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50556,6 +50562,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50678,6 +50685,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50824,6 +50832,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -50943,6 +50952,7 @@
                 "insights.readRoutingAvailability",
                 "insights.readCallHistory",
                 "insights.readWrongRouting",
+                "insights.receiveMonthlyDigest",
                 "workflow.create",
                 "workflow.read",
                 "workflow.readTeamWorkflows",
@@ -63597,6 +63607,46 @@
         },
         "required": ["id", "price", "currency", "type", "location"]
       },
+      "EventSessionTimesOutput": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "endTime": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["startTime", "endTime"]
+      },
+      "EventSessionSummaryOutput": {
+        "type": "object",
+        "properties": {
+          "sessionCount": {
+            "type": "number",
+            "description": "How many sessions of the series are not cancelled, past ones included."
+          },
+          "nextSession": {
+            "nullable": true,
+            "description": "The next session that has not started and is not cancelled. null when there is none.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventSessionTimesOutput"
+              }
+            ]
+          },
+          "lastSessionEndTime": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "When the last session that is not cancelled ends. null when every session is cancelled."
+          }
+        },
+        "required": ["sessionCount", "nextSession", "lastSessionEndTime"]
+      },
       "EventLiveStreamOutput": {
         "type": "object",
         "properties": {
@@ -63892,6 +63942,24 @@
             "type": "string",
             "description": "Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, published once published, draft otherwise.",
             "enum": ["draft", "published", "cancelled"]
+          },
+          "kind": {
+            "enum": ["single", "series"],
+            "type": "string",
+            "description": "`single` for an Event that happens once, `series` for an Event with several sessions. A series' `startTime` and `endTime` are the span from its first session's start to its last session's end."
+          },
+          "sessionSummary": {
+            "description": "A series' sessions at a glance. Omitted for a single Event.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventSessionSummaryOutput"
+              }
+            ]
+          },
+          "askToConfirmHoursBefore": {
+            "type": "number",
+            "description": "How many hours before each session of a series guests holding a reserved spot are emailed to confirm they are still going: the value set, or 48 when none was. Omitted for a single Event.",
+            "enum": [12, 24, 48, 72, 96]
           },
           "locations": {
             "type": "array",
@@ -64201,6 +64269,7 @@
           "category",
           "hidden",
           "status",
+          "kind",
           "locations",
           "requiresApproval",
           "registrationOpensAt",
@@ -64581,6 +64650,41 @@
         },
         "required": ["type"]
       },
+      "EventRepeatInput": {
+        "type": "object",
+        "properties": {
+          "frequency": {
+            "enum": ["daily", "weekly", "monthly"],
+            "type": "string",
+            "description": "How often the series repeats. Each session keeps the first session's local time in the Event's `timeZone`, also across daylight saving changes.",
+            "example": "weekly"
+          },
+          "count": {
+            "type": "number",
+            "minimum": 2,
+            "description": "How many sessions the series has, the first one included.",
+            "maximum": 52,
+            "example": 6
+          }
+        },
+        "required": ["frequency", "count"]
+      },
+      "EventSessionTimesInput": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "When the session starts, in ISO 8601 format in UTC timezone. It must not be in the past.",
+            "example": "2030-01-08T10:00:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "When the session ends, in ISO 8601 format in UTC timezone. It must be after `startTime`.",
+            "example": "2030-01-08T11:00:00.000Z"
+          }
+        },
+        "required": ["startTime", "endTime"]
+      },
       "EventBackgroundInput": {
         "type": "object",
         "properties": {
@@ -64792,6 +64896,34 @@
             "description": "The Event's title.",
             "example": "Team offsite",
             "maxLength": 255
+          },
+          "kind": {
+            "enum": ["single", "series"],
+            "type": "string",
+            "description": "`single` creates an Event that happens once. `series` creates a series of sessions that share the Event's page, guests and settings: `startTime` and `endTime` are its first session, and `repeat` or `additionalSessions` add the others. A series' `startTime` and `endTime` then read back as the span from its first session's start to its last session's end. Defaults to `single`.",
+            "default": "single"
+          },
+          "repeat": {
+            "description": "Series only. Repeats the first session daily, weekly or monthly until the series has `count` sessions. Send either `repeat` or `additionalSessions`, not both.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventRepeatInput"
+              }
+            ]
+          },
+          "additionalSessions": {
+            "description": "Series only. The sessions after the first one, each with its own start and end. Two sessions can't start at the same time. Send either `repeat` or `additionalSessions`, not both.",
+            "maxItems": 51,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSessionTimesInput"
+            }
+          },
+          "askToConfirmHoursBefore": {
+            "enum": [12, 24, 48, 72, 96],
+            "type": "number",
+            "description": "Series only. How many hours before each session guests holding a reserved spot are emailed to confirm they are still going. Defaults to 48.",
+            "default": 48
           },
           "startTime": {
             "type": "string",
@@ -65413,6 +65545,12 @@
             "enum": ["meetup", "conference", "music", "sports"],
             "type": "string",
             "description": "What kind of event it is."
+          },
+          "askToConfirmHoursBefore": {
+            "nullable": true,
+            "enum": [12, 24, 48, 72, 96],
+            "type": "number",
+            "description": "Series only. How many hours before each session guests holding a reserved spot are emailed to confirm they are still going. Defaults to 48. null goes back to 48."
           }
         }
       },

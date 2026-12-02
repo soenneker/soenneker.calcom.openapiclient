@@ -19766,7 +19766,7 @@
           "Events"
         ],
         "summary": "Create an Event",
-        "description": "Creates a draft Event for the authenticated user. A draft is not public and nobody can register until it is published with \u0060POST /v2/events/{uuid}/publish\u0060. To create an Event owned by a team, use \u0060POST /v2/teams/{teamId}/events\u0060.\n\n\u0060startTime\u0060 and \u0060endTime\u0060 are ISO 8601 in UTC; \u0060startTime\u0060 must not be in the past and \u0060endTime\u0060 must be after \u0060startTime\u0060.\n\n\u0060guestList\u0060 controls whether guests see names, a count, or neither. \u0060locations\u0060 sets where the Event happens; set \u0060price\u0060 and \u0060currency\u0060 on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nLearn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Creates a draft Event for the authenticated user. A draft is not public and nobody can register until it is published with \u0060POST /v2/events/{uuid}/publish\u0060. To create an Event owned by a team, use \u0060POST /v2/teams/{teamId}/events\u0060.\n\n\u0060startTime\u0060 and \u0060endTime\u0060 are ISO 8601 in UTC; \u0060startTime\u0060 must not be in the past and \u0060endTime\u0060 must be after \u0060startTime\u0060.\n\nSend \u0060kind: \u0022series\u0022\u0060 to create a series of sessions that share one page, guest list and settings. \u0060startTime\u0060 and \u0060endTime\u0060 are the first session, and either \u0060repeat\u0060 (daily, weekly or monthly, with a total \u0060count\u0060) or \u0060additionalSessions\u0060 add the others, up to 52 sessions. \u0060askToConfirmHoursBefore\u0060 sets when guests holding a reserved spot are asked to confirm before each session. Omit \u0060kind\u0060 to create a single Event.\n\n\u0060guestList\u0060 controls whether guests see names, a count, or neither. \u0060locations\u0060 sets where the Event happens; set \u0060price\u0060 and \u0060currency\u0060 on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nLearn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventsControllerCreate",
         "parameters": [
           {
@@ -19801,7 +19801,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, or a start time in the past"
+            "description": "Invalid input, a start time in the past, series fields without \u0060kind: \u0022series\u0022\u0060, both \u0060repeat\u0060 and \u0060additionalSessions\u0060, two sessions starting at the same time, or series not enabled"
           },
           "401": {
             "description": "Unauthenticated"
@@ -19832,7 +19832,7 @@
           "Events"
         ],
         "summary": "Get an Event",
-        "description": "Returns one Event by UUID. The authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.read\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. Events are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events. If accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
+        "description": "Returns one Event by UUID. \u0060kind\u0060 says whether it is a single Event or a series; a series also carries \u0060sessionSummary\u0060 and \u0060askToConfirmHoursBefore\u0060, and its \u0060startTime\u0060 and \u0060endTime\u0060 span its first session to its last. The authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.read\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. Events are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events. If accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
         "operationId": "EventsControllerGet",
         "parameters": [
           {
@@ -19891,7 +19891,7 @@
           "Events"
         ],
         "summary": "Update an Event",
-        "description": "Updates the properties sent and leaves every other property as it is. Takes the same properties as \u0060POST /v2/events\u0060 except \u0060locations\u0060, which have their own endpoints under \u0060/v2/events/{uuid}/locations\u0060.\n\n\u0060hosts\u0060, \u0060liveStreams\u0060, \u0060registrationFields\u0060, \u0060lineup\u0060 and \u0060schedule\u0060 replace the whole stored list. \u0060lineup: null\u0060 removes the lineup. Pass \u0060null\u0060 to \u0060capacity\u0060 for unlimited guests.\n\nThe slug and the guest list can\u0027t change once the Event is published, and a cancelled Event can\u0027t be updated. New times must keep every schedule item inside the Event. An accepted co-host can update the Event but not its hosts, slug or policies such as \u0060visibility\u0060, \u0060guestList\u0060 or \u0060requiresApproval\u0060.\n\nThe authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Updates the properties sent and leaves every other property as it is. Takes the same properties as \u0060POST /v2/events\u0060 except \u0060locations\u0060, which have their own endpoints under \u0060/v2/events/{uuid}/locations\u0060.\n\n\u0060hosts\u0060, \u0060liveStreams\u0060, \u0060registrationFields\u0060, \u0060lineup\u0060 and \u0060schedule\u0060 replace the whole stored list. \u0060lineup: null\u0060 removes the lineup. Pass \u0060null\u0060 to \u0060capacity\u0060 for unlimited guests.\n\nThe slug and the guest list can\u0027t change once the Event is published, and a cancelled Event can\u0027t be updated. A series\u0027 \u0060startTime\u0060, \u0060endTime\u0060, \u0060timeZone\u0060, \u0060registrationClosesAt\u0060 and \u0060schedule\u0060 are managed per session and can\u0027t be updated here; \u0060askToConfirmHoursBefore\u0060 applies to a series only, and \u0060null\u0060 resets it to 48 hours. New times must keep every schedule item inside the Event. An accepted co-host can update the Event but not its hosts, slug or policies such as \u0060visibility\u0060, \u0060guestList\u0060 or \u0060requiresApproval\u0060.\n\nThe authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventsControllerUpdate",
         "parameters": [
           {
@@ -19936,7 +19936,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, an end time that is not after the start time, new times that leave a schedule item outside the Event, a slug change after publishing, or a cancelled Event"
+            "description": "Invalid input, an end time that is not after the start time, new times that leave a schedule item outside the Event, a slug change after publishing, a cancelled Event, a change to a series\u0027 dates, time zone, registration close time or schedule, or askToConfirmHoursBefore on a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -29867,7 +29867,7 @@
           "Teams / Events"
         ],
         "summary": "Create a team Event",
-        "description": "Creates a draft Event owned by the team. A draft is not public and nobody can register until it is published with \u0060POST /v2/events/{uuid}/publish\u0060. The user must be an accepted member of the team, or of its parent organization. PBAC permission: \u0060calEvent.create\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\n\u0060startTime\u0060 and \u0060endTime\u0060 are ISO 8601 in UTC; \u0060startTime\u0060 must not be in the past and \u0060endTime\u0060 must be after \u0060startTime\u0060.\n\n\u0060guestList\u0060 controls whether guests see names, a count, or neither. \u0060locations\u0060 sets where the Event happens; set \u0060price\u0060 and \u0060currency\u0060 on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nIf accessed using an OAuth access token, the \u0060TEAM_EVENT_WRITE\u0060 scope is required.",
+        "description": "Creates a draft Event owned by the team. A draft is not public and nobody can register until it is published with \u0060POST /v2/events/{uuid}/publish\u0060. The user must be an accepted member of the team, or of its parent organization. PBAC permission: \u0060calEvent.create\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\n\u0060startTime\u0060 and \u0060endTime\u0060 are ISO 8601 in UTC; \u0060startTime\u0060 must not be in the past and \u0060endTime\u0060 must be after \u0060startTime\u0060.\n\nSend \u0060kind: \u0022series\u0022\u0060 to create a series of sessions that share one page, guest list and settings. \u0060startTime\u0060 and \u0060endTime\u0060 are the first session, and either \u0060repeat\u0060 (daily, weekly or monthly, with a total \u0060count\u0060) or \u0060additionalSessions\u0060 add the others, up to 52 sessions. \u0060askToConfirmHoursBefore\u0060 sets when guests holding a reserved spot are asked to confirm before each session. Omit \u0060kind\u0060 to create a single Event.\n\n\u0060guestList\u0060 controls whether guests see names, a count, or neither. \u0060locations\u0060 sets where the Event happens; set \u0060price\u0060 and \u0060currency\u0060 on a location to charge for that place.\n\nEvents are fixed-date RSVP pages served at cal.com/{slug}; they are not event types (bookable meeting templates) or calendar events.\n\nIf accessed using an OAuth access token, the \u0060TEAM_EVENT_WRITE\u0060 scope is required.",
         "operationId": "TeamsEventsControllerCreate",
         "parameters": [
           {
@@ -29918,7 +29918,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, or a start time in the past"
+            "description": "Invalid input, a start time in the past, series fields without \u0060kind: \u0022series\u0022\u0060, both \u0060repeat\u0060 and \u0060additionalSessions\u0060, two sessions starting at the same time, or series not enabled"
           },
           "401": {
             "description": "Unauthenticated"
@@ -53996,6 +53996,7 @@
           "category",
           "hidden",
           "status",
+          "kind",
           "locations",
           "requiresApproval",
           "registrationOpensAt",
@@ -54067,6 +54068,15 @@
           },
           "status": {
             "$ref": "#/components/schemas/EventOutputDtoStatus"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EventOutputDtoKind"
+          },
+          "sessionSummary": {
+            "$ref": "#/components/schemas/EventOutputDtoSessionSummary"
+          },
+          "askToConfirmHoursBefore": {
+            "$ref": "#/components/schemas/EventOutputDtoAskToConfirmHoursBefore"
           },
           "locations": {
             "type": "array",
@@ -54236,6 +54246,25 @@
           },
           "pagination": {
             "$ref": "#/components/schemas/EventsCursorPaginationMetaDto"
+          }
+        }
+      },
+      "EventSessionTimesInput": {
+        "required": [
+          "startTime",
+          "endTime"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "When the session starts, in ISO 8601 format in UTC timezone. It must not be in the past.",
+            "example": "2030-01-08T10:00:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "When the session ends, in ISO 8601 format in UTC timezone. It must be after \u0060startTime\u0060.",
+            "example": "2030-01-08T11:00:00.000Z"
           }
         }
       },
@@ -54420,6 +54449,23 @@
             "type": "string",
             "description": "The Event\u0027s title.",
             "example": "Team offsite"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CreateEventInputKind"
+          },
+          "repeat": {
+            "$ref": "#/components/schemas/CreateEventInputRepeat"
+          },
+          "additionalSessions": {
+            "maxItems": 51,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSessionTimesInput"
+            },
+            "description": "Series only. The sessions after the first one, each with its own start and end. Two sessions can\u0027t start at the same time. Send either \u0060repeat\u0060 or \u0060additionalSessions\u0060, not both."
+          },
+          "askToConfirmHoursBefore": {
+            "$ref": "#/components/schemas/CreateEventInputAskToConfirmHoursBefore"
           },
           "startTime": {
             "type": "string",
@@ -54703,6 +54749,9 @@
           },
           "category": {
             "$ref": "#/components/schemas/UpdateEventInputCategory"
+          },
+          "askToConfirmHoursBefore": {
+            "$ref": "#/components/schemas/UpdateEventInputAskToConfirmHoursBefore"
           }
         }
       },
@@ -66468,6 +66517,48 @@
           ]
         }
       },
+      "EventSessionSummaryOutputNextSession": {
+        "required": [
+          "startTime",
+          "endTime"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "The next session that has not started and is not cancelled. null when there is none."
+      },
+      "EventOutputDtoSessionSummary": {
+        "required": [
+          "sessionCount",
+          "nextSession",
+          "lastSessionEndTime"
+        ],
+        "type": "object",
+        "properties": {
+          "sessionCount": {
+            "type": "number",
+            "description": "How many sessions of the series are not cancelled, past ones included."
+          },
+          "nextSession": {
+            "$ref": "#/components/schemas/EventSessionSummaryOutputNextSession"
+          },
+          "lastSessionEndTime": {
+            "type": "string",
+            "description": "When the last session that is not cancelled ends. null when every session is cancelled.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "description": "A series\u0027 sessions at a glance. Omitted for a single Event."
+      },
       "EventOutputDtoPoster": {
         "required": [
           "layout",
@@ -66586,6 +66677,26 @@
             "UnknownBookingFieldOutput20260612": "#/components/schemas/UnknownBookingFieldOutput20260612"
           }
         }
+      },
+      "CreateEventInputRepeat": {
+        "required": [
+          "frequency",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "frequency": {
+            "$ref": "#/components/schemas/EventRepeatInputFrequency"
+          },
+          "count": {
+            "maximum": 52,
+            "minimum": 2,
+            "type": "number",
+            "description": "How many sessions the series has, the first one included.",
+            "example": 6
+          }
+        },
+        "description": "Series only. Repeats the first session daily, weekly or monthly until the series has \u0060count\u0060 sessions. Send either \u0060repeat\u0060 or \u0060additionalSessions\u0060, not both."
       },
       "CreateEventInputBackground": {
         "required": [
@@ -84033,6 +84144,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -84345,6 +84457,10 @@
               "name": "InsightsReadWrongRouting"
             },
             {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
+            },
+            {
               "value": "workflow.create",
               "name": "WorkflowCreate"
             },
@@ -84631,6 +84747,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -84941,6 +85058,10 @@
             {
               "value": "insights.readWrongRouting",
               "name": "InsightsReadWrongRouting"
+            },
+            {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
             },
             {
               "value": "workflow.create",
@@ -85273,6 +85394,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -85585,6 +85707,10 @@
               "name": "InsightsReadWrongRouting"
             },
             {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
+            },
+            {
               "value": "workflow.create",
               "name": "WorkflowCreate"
             },
@@ -85893,6 +86019,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -86205,6 +86332,10 @@
               "name": "InsightsReadWrongRouting"
             },
             {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
+            },
+            {
               "value": "workflow.create",
               "name": "WorkflowCreate"
             },
@@ -86448,6 +86579,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -86655,6 +86787,10 @@
               "name": "InsightsReadWrongRouting"
             },
             {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
+            },
+            {
               "value": "workflow.create",
               "name": "WorkflowCreate"
             },
@@ -86836,6 +86972,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -87041,6 +87178,10 @@
             {
               "value": "insights.readWrongRouting",
               "name": "InsightsReadWrongRouting"
+            },
+            {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
             },
             {
               "value": "workflow.create",
@@ -87268,6 +87409,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -87475,6 +87617,10 @@
               "name": "InsightsReadWrongRouting"
             },
             {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
+            },
+            {
               "value": "workflow.create",
               "name": "WorkflowCreate"
             },
@@ -87678,6 +87824,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -87883,6 +88030,10 @@
             {
               "value": "insights.readWrongRouting",
               "name": "InsightsReadWrongRouting"
+            },
+            {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
             },
             {
               "value": "workflow.create",
@@ -94823,6 +94974,39 @@
           ]
         }
       },
+      "EventOutputDtoKind": {
+        "enum": [
+          "single",
+          "series"
+        ],
+        "type": "string",
+        "description": "\u0060single\u0060 for an Event that happens once, \u0060series\u0060 for an Event with several sessions. A series\u0027 \u0060startTime\u0060 and \u0060endTime\u0060 are the span from its first session\u0027s start to its last session\u0027s end.",
+        "x-ms-enum": {
+          "name": "EventOutputDtoKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "series",
+              "name": "Series"
+            }
+          ]
+        }
+      },
+      "EventOutputDtoAskToConfirmHoursBefore": {
+        "enum": [
+          12,
+          24,
+          48,
+          72,
+          96
+        ],
+        "type": "number",
+        "description": "How many hours before each session of a series guests holding a reserved spot are emailed to confirm they are still going: the value set, or 48 when none was. Omitted for a single Event."
+      },
       "EventOutputDtoGuestList": {
         "enum": [
           "hidden",
@@ -95704,6 +95888,34 @@
           ]
         }
       },
+      "EventRepeatInputFrequency": {
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly"
+        ],
+        "type": "string",
+        "description": "How often the series repeats. Each session keeps the first session\u0027s local time in the Event\u0027s \u0060timeZone\u0060, also across daylight saving changes.",
+        "example": "weekly",
+        "x-ms-enum": {
+          "name": "EventRepeatInputFrequency",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "daily",
+              "name": "Daily"
+            },
+            {
+              "value": "weekly",
+              "name": "Weekly"
+            },
+            {
+              "value": "monthly",
+              "name": "Monthly"
+            }
+          ]
+        }
+      },
       "EventBackgroundInputEffect": {
         "enum": [
           "aurora",
@@ -95770,6 +95982,40 @@
             }
           ]
         }
+      },
+      "CreateEventInputKind": {
+        "enum": [
+          "single",
+          "series"
+        ],
+        "type": "string",
+        "description": "\u0060single\u0060 creates an Event that happens once. \u0060series\u0060 creates a series of sessions that share the Event\u0027s page, guests and settings: \u0060startTime\u0060 and \u0060endTime\u0060 are its first session, and \u0060repeat\u0060 or \u0060additionalSessions\u0060 add the others. A series\u0027 \u0060startTime\u0060 and \u0060endTime\u0060 then read back as the span from its first session\u0027s start to its last session\u0027s end. Defaults to \u0060single\u0060.",
+        "x-ms-enum": {
+          "name": "CreateEventInputKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "single",
+              "name": "Single"
+            },
+            {
+              "value": "series",
+              "name": "Series"
+            }
+          ]
+        }
+      },
+      "CreateEventInputAskToConfirmHoursBefore": {
+        "enum": [
+          12,
+          24,
+          48,
+          72,
+          96
+        ],
+        "type": "number",
+        "description": "Series only. How many hours before each session guests holding a reserved spot are emailed to confirm they are still going. Defaults to 48.",
+        "default": 48
       },
       "CreateEventInputVisibility": {
         "enum": [
@@ -96328,6 +96574,18 @@
             }
           ]
         }
+      },
+      "UpdateEventInputAskToConfirmHoursBefore": {
+        "enum": [
+          12,
+          24,
+          48,
+          72,
+          96
+        ],
+        "type": "number",
+        "description": "Series only. How many hours before each session guests holding a reserved spot are emailed to confirm they are still going. Defaults to 48. null goes back to 48.",
+        "nullable": true
       },
       "DeleteEventOutputResponseDtoStatus": {
         "enum": [
@@ -100477,6 +100735,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -100787,6 +101046,10 @@
             {
               "value": "insights.readWrongRouting",
               "name": "InsightsReadWrongRouting"
+            },
+            {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
             },
             {
               "value": "workflow.create",
@@ -101461,6 +101724,7 @@
           "insights.readRoutingAvailability",
           "insights.readCallHistory",
           "insights.readWrongRouting",
+          "insights.receiveMonthlyDigest",
           "workflow.create",
           "workflow.read",
           "workflow.readTeamWorkflows",
@@ -101666,6 +101930,10 @@
             {
               "value": "insights.readWrongRouting",
               "name": "InsightsReadWrongRouting"
+            },
+            {
+              "value": "insights.receiveMonthlyDigest",
+              "name": "InsightsReceiveMonthlyDigest"
             },
             {
               "value": "workflow.create",
@@ -110267,6 +110535,46 @@
         ]
       }
     },
+    "EventSessionTimesOutput": {
+      "required": [
+        "startTime",
+        "endTime"
+      ],
+      "type": "object",
+      "properties": {
+        "startTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "EventSessionSummaryOutput": {
+      "required": [
+        "sessionCount",
+        "nextSession",
+        "lastSessionEndTime"
+      ],
+      "type": "object",
+      "properties": {
+        "sessionCount": {
+          "type": "number",
+          "description": "How many sessions of the series are not cancelled, past ones included."
+        },
+        "nextSession": {
+          "$ref": "#/components/schemas/EventSessionSummaryOutputNextSession"
+        },
+        "lastSessionEndTime": {
+          "type": "string",
+          "description": "When the last session that is not cancelled ends. null when every session is cancelled.",
+          "format": "date-time",
+          "nullable": true
+        }
+      }
+    },
     "EventPosterOutput": {
       "required": [
         "layout",
@@ -110491,6 +110799,25 @@
         },
         "type": {
           "$ref": "#/components/schemas/OrganizersDefaultAppType"
+        }
+      }
+    },
+    "EventRepeatInput": {
+      "required": [
+        "frequency",
+        "count"
+      ],
+      "type": "object",
+      "properties": {
+        "frequency": {
+          "$ref": "#/components/schemas/EventRepeatInputFrequency"
+        },
+        "count": {
+          "maximum": 52,
+          "minimum": 2,
+          "type": "number",
+          "description": "How many sessions the series has, the first one included.",
+          "example": 6
         }
       }
     },
