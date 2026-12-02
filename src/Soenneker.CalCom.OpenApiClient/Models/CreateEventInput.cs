@@ -17,6 +17,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("additionalSessions") is null) { _explicitNullValueAdditionalSessions = default!; _explicitNullProperties?.Remove("additionalSessions"); }
+            else if (parseNode.GetChildNode("additionalSessions") is { } nullNodeAdditionalSessions && nullNodeAdditionalSessions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalSessions = null;
+            if (parseNode.GetChildNode("askToConfirmHoursBefore") is null) { _explicitNullValueAskToConfirmHoursBefore = default!; _explicitNullProperties?.Remove("askToConfirmHoursBefore"); }
+            else if (parseNode.GetChildNode("askToConfirmHoursBefore") is { } nullNodeAskToConfirmHoursBefore && nullNodeAskToConfirmHoursBefore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AskToConfirmHoursBefore = null;
             if (parseNode.GetChildNode("background") is null) { _explicitNullValueBackground = default!; _explicitNullProperties?.Remove("background"); }
             else if (parseNode.GetChildNode("background") is { } nullNodeBackground && nullNodeBackground.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Background = null;
             if (parseNode.GetChildNode("capacity") is null) { _explicitNullValueCapacity = default!; _explicitNullProperties?.Remove("capacity"); }
@@ -33,6 +37,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("guestList") is { } nullNodeGuestList && nullNodeGuestList.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GuestList = null;
             if (parseNode.GetChildNode("hosts") is null) { _explicitNullValueHosts = default!; _explicitNullProperties?.Remove("hosts"); }
             else if (parseNode.GetChildNode("hosts") is { } nullNodeHosts && nullNodeHosts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hosts = null;
+            if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
+            else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("lineup") is null) { _explicitNullValueLineup = default!; _explicitNullProperties?.Remove("lineup"); }
             else if (parseNode.GetChildNode("lineup") is { } nullNodeLineup && nullNodeLineup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lineup = null;
             if (parseNode.GetChildNode("liveStreams") is null) { _explicitNullValueLiveStreams = default!; _explicitNullProperties?.Remove("liveStreams"); }
@@ -49,6 +55,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("registrationFields") is { } nullNodeRegistrationFields && nullNodeRegistrationFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationFields = null;
             if (parseNode.GetChildNode("registrationOpensAt") is null) { _explicitNullValueRegistrationOpensAt = default!; _explicitNullProperties?.Remove("registrationOpensAt"); }
             else if (parseNode.GetChildNode("registrationOpensAt") is { } nullNodeRegistrationOpensAt && nullNodeRegistrationOpensAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationOpensAt = null;
+            if (parseNode.GetChildNode("repeat") is null) { _explicitNullValueRepeat = default!; _explicitNullProperties?.Remove("repeat"); }
+            else if (parseNode.GetChildNode("repeat") is { } nullNodeRepeat && nullNodeRepeat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Repeat = null;
             if (parseNode.GetChildNode("requiresApproval") is null) { _explicitNullValueRequiresApproval = default!; _explicitNullProperties?.Remove("requiresApproval"); }
             else if (parseNode.GetChildNode("requiresApproval") is { } nullNodeRequiresApproval && nullNodeRequiresApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresApproval = null;
             if (parseNode.GetChildNode("schedule") is null) { _explicitNullValueSchedule = default!; _explicitNullProperties?.Remove("schedule"); }
@@ -75,6 +83,19 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Series only. The sessions after the first one, each with its own start and end. Two sessions can&apos;t start at the same time. Send either `repeat` or `additionalSessions`, not both.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput>? AdditionalSessions { get => _explicitNullValueAdditionalSessions; set { _explicitNullValueAdditionalSessions = value; AdditionalData?.Remove("additionalSessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalSessions"); else _explicitNullProperties?.Remove("additionalSessions"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput>? _explicitNullValueAdditionalSessions = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput> AdditionalSessions { get => _explicitNullValueAdditionalSessions; set { _explicitNullValueAdditionalSessions = value; AdditionalData?.Remove("additionalSessions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalSessions"); else _explicitNullProperties?.Remove("additionalSessions"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput> _explicitNullValueAdditionalSessions = default!;
+#endif
+        /// <summary>Series only. How many hours before each session guests holding a reserved spot are emailed to confirm they are still going. Defaults to 48.</summary>
+        public double? AskToConfirmHoursBefore { get => _explicitNullValueAskToConfirmHoursBefore; set { _explicitNullValueAskToConfirmHoursBefore = value; AdditionalData?.Remove("askToConfirmHoursBefore"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("askToConfirmHoursBefore"); else _explicitNullProperties?.Remove("askToConfirmHoursBefore"); } }
+        private double? _explicitNullValueAskToConfirmHoursBefore = default!;
         /// <summary>Animated background of the event page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -127,6 +148,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public List<global::Soenneker.CalCom.OpenApiClient.Models.EventHostInput> Hosts { get => _explicitNullValueHosts; set { _explicitNullValueHosts = value; AdditionalData?.Remove("hosts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hosts"); else _explicitNullProperties?.Remove("hosts"); } }
         private List<global::Soenneker.CalCom.OpenApiClient.Models.EventHostInput> _explicitNullValueHosts = default!;
 #endif
+        /// <summary>`single` creates an Event that happens once. `series` creates a series of sessions that share the Event&apos;s page, guests and settings: `startTime` and `endTime` are its first session, and `repeat` or `additionalSessions` add the others. A series&apos; `startTime` and `endTime` then read back as the span from its first session&apos;s start to its last session&apos;s end. Defaults to `single`.</summary>
+        public global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputKind? _explicitNullValueKind = default!;
         /// <summary>Speakers or performers on the event page. Avatars need the Event uuid, so create people without avatarUrl and upload avatars with the person avatar endpoint afterwards.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -192,6 +216,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 #else
         public string RegistrationOpensAt { get => _explicitNullValueRegistrationOpensAt; set { _explicitNullValueRegistrationOpensAt = value; AdditionalData?.Remove("registrationOpensAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registrationOpensAt"); else _explicitNullProperties?.Remove("registrationOpensAt"); } }
         private string _explicitNullValueRegistrationOpensAt = default!;
+#endif
+        /// <summary>Series only. Repeats the first session daily, weekly or monthly until the series has `count` sessions. Send either `repeat` or `additionalSessions`, not both.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat? Repeat { get => _explicitNullValueRepeat; set { _explicitNullValueRepeat = value; AdditionalData?.Remove("repeat"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repeat"); else _explicitNullProperties?.Remove("repeat"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat? _explicitNullValueRepeat = default!;
+#nullable restore
+#else
+        public global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat Repeat { get => _explicitNullValueRepeat; set { _explicitNullValueRepeat = value; AdditionalData?.Remove("repeat"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repeat"); else _explicitNullProperties?.Remove("repeat"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat _explicitNullValueRepeat = default!;
 #endif
         /// <summary>Registrations wait for a host&apos;s approval.</summary>
         public bool? RequiresApproval { get => _explicitNullValueRequiresApproval; set { _explicitNullValueRequiresApproval = value; AdditionalData?.Remove("requiresApproval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requiresApproval"); else _explicitNullProperties?.Remove("requiresApproval"); } }
@@ -267,6 +301,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public CreateEventInput()
         {
             AdditionalData = new Dictionary<string, object>();
+            AskToConfirmHoursBefore = 48;
             RequiresApproval = false;
             ShowOrganizerEmail = true;
             ShowPresentedBy = true;
@@ -288,8 +323,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(31)
             {
+                { "additionalSessions", n => { AdditionalSessions = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput>(global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "askToConfirmHoursBefore", n => { AskToConfirmHoursBefore = n.GetDoubleValue(); } },
                 { "background", n => { Background = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputBackground>(global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputBackground.CreateFromDiscriminatorValue); } },
                 { "capacity", n => { Capacity = n.GetDoubleValue(); } },
                 { "category", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputCategory>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCategory = default; _explicitNullProperties?.Remove("category"); AdditionalData["category"] = unknown; } else { Category = parsed; AdditionalData.Remove("category"); } } },
@@ -298,6 +335,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "endTime", n => { EndTime = n.GetStringValue(); } },
                 { "guestList", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputGuestList>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueGuestList = default; _explicitNullProperties?.Remove("guestList"); AdditionalData["guestList"] = unknown; } else { GuestList = parsed; AdditionalData.Remove("guestList"); } } },
                 { "hosts", n => { Hosts = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventHostInput>(global::Soenneker.CalCom.OpenApiClient.Models.EventHostInput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
                 { "lineup", n => { Lineup = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputLineup>(global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputLineup.CreateFromDiscriminatorValue); } },
                 { "liveStreams", n => { LiveStreams = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventLiveStreamInput>(global::Soenneker.CalCom.OpenApiClient.Models.EventLiveStreamInput.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputLocationsItem>(global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputLocationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -306,6 +344,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "registrationClosesAt", n => { RegistrationClosesAt = n.GetStringValue(); } },
                 { "registrationFields", n => { RegistrationFields = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRegistrationFieldsItem>(global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRegistrationFieldsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "registrationOpensAt", n => { RegistrationOpensAt = n.GetStringValue(); } },
+                { "repeat", n => { Repeat = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat>(global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat.CreateFromDiscriminatorValue); } },
                 { "requiresApproval", n => { RequiresApproval = n.GetBoolValue(); } },
                 { "schedule", n => { Schedule = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventScheduleItemInput>(global::Soenneker.CalCom.OpenApiClient.Models.EventScheduleItemInput.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "showOrganizerEmail", n => { ShowOrganizerEmail = n.GetBoolValue(); } },
@@ -326,6 +365,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionTimesInput>("additionalSessions", AdditionalSessions);
+            writer.WriteDoubleValue("askToConfirmHoursBefore", AskToConfirmHoursBefore);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputBackground>("background", Background);
             writer.WriteDoubleValue("capacity", Capacity);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputCategory>("category", Category);
@@ -334,6 +375,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteStringValue("endTime", EndTime);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputGuestList>("guestList", GuestList);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventHostInput>("hosts", Hosts);
+            writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputKind>("kind", Kind);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputLineup>("lineup", Lineup);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventLiveStreamInput>("liveStreams", LiveStreams);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputLocationsItem>("locations", Locations);
@@ -342,6 +384,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteStringValue("registrationClosesAt", RegistrationClosesAt);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRegistrationFieldsItem>("registrationFields", RegistrationFields);
             writer.WriteStringValue("registrationOpensAt", RegistrationOpensAt);
+            writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.CreateEventInputRepeat>("repeat", Repeat);
             writer.WriteBoolValue("requiresApproval", RequiresApproval);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.EventScheduleItemInput>("schedule", Schedule);
             writer.WriteBoolValue("showOrganizerEmail", ShowOrganizerEmail);

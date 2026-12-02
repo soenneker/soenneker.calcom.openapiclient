@@ -264,6 +264,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         InsightsReadWrongRouting,
         #pragma warning restore CS1591
+        [EnumMember(Value = "insights.receiveMonthlyDigest")]
+        #pragma warning disable CS1591
+        InsightsReceiveMonthlyDigest,
+        #pragma warning restore CS1591
         [EnumMember(Value = "workflow.create")]
         #pragma warning disable CS1591
         WorkflowCreate,
