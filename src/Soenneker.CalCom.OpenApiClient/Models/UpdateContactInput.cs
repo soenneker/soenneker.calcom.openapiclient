@@ -17,6 +17,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("isFavorite") is null) { _explicitNullValueIsFavorite = default!; _explicitNullProperties?.Remove("isFavorite"); }
+            else if (parseNode.GetChildNode("isFavorite") is { } nullNodeIsFavorite && nullNodeIsFavorite.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsFavorite = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("note") is null) { _explicitNullValueNote = default!; _explicitNullProperties?.Remove("note"); }
@@ -25,6 +27,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether the contact is one of the user&apos;s favorites, which the Contacts page pins above the rest. Any contact can be a favorite, including one on Cal.</summary>
+        public bool? IsFavorite { get => _explicitNullValueIsFavorite; set { _explicitNullValueIsFavorite = value; AdditionalData?.Remove("isFavorite"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isFavorite"); else _explicitNullProperties?.Remove("isFavorite"); } }
+        private bool? _explicitNullValueIsFavorite = default!;
         /// <summary>The contact&apos;s new name. A contact on Cal (`type: calUser`) can&apos;t have its name changed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +75,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "isFavorite", n => { IsFavorite = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
             };
@@ -81,6 +87,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("isFavorite", IsFavorite);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("note", Note);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

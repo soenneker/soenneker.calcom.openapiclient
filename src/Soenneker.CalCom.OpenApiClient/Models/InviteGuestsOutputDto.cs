@@ -17,6 +17,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("contactOutcomes") is null) { _explicitNullValueContactOutcomes = default!; _explicitNullProperties?.Remove("contactOutcomes"); }
+            else if (parseNode.GetChildNode("contactOutcomes") is { } nullNodeContactOutcomes && nullNodeContactOutcomes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ContactOutcomes = null;
             if (parseNode.GetChildNode("failedCount") is null) { _explicitNullValueFailedCount = default!; _explicitNullProperties?.Remove("failedCount"); }
             else if (parseNode.GetChildNode("failedCount") is { } nullNodeFailedCount && nullNodeFailedCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailedCount = null;
             if (parseNode.GetChildNode("invitedCount") is null) { _explicitNullValueInvitedCount = default!; _explicitNullProperties?.Remove("invitedCount"); }
@@ -29,12 +31,24 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("skippedAlreadyRegistered") is { } nullNodeSkippedAlreadyRegistered && nullNodeSkippedAlreadyRegistered.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedAlreadyRegistered = null;
             if (parseNode.GetChildNode("skippedInvalid") is null) { _explicitNullValueSkippedInvalid = default!; _explicitNullProperties?.Remove("skippedInvalid"); }
             else if (parseNode.GetChildNode("skippedInvalid") is { } nullNodeSkippedInvalid && nullNodeSkippedInvalid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedInvalid = null;
+            if (parseNode.GetChildNode("skippedNoEmail") is null) { _explicitNullValueSkippedNoEmail = default!; _explicitNullProperties?.Remove("skippedNoEmail"); }
+            else if (parseNode.GetChildNode("skippedNoEmail") is { } nullNodeSkippedNoEmail && nullNodeSkippedNoEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedNoEmail = null;
             if (parseNode.GetChildNode("skippedOnCooldown") is null) { _explicitNullValueSkippedOnCooldown = default!; _explicitNullProperties?.Remove("skippedOnCooldown"); }
             else if (parseNode.GetChildNode("skippedOnCooldown") is { } nullNodeSkippedOnCooldown && nullNodeSkippedOnCooldown.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedOnCooldown = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>One entry per contact counted in `skippedNoEmail`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto>? ContactOutcomes { get => _explicitNullValueContactOutcomes; set { _explicitNullValueContactOutcomes = value; AdditionalData?.Remove("contactOutcomes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contactOutcomes"); else _explicitNullProperties?.Remove("contactOutcomes"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto>? _explicitNullValueContactOutcomes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto> ContactOutcomes { get => _explicitNullValueContactOutcomes; set { _explicitNullValueContactOutcomes = value; AdditionalData?.Remove("contactOutcomes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contactOutcomes"); else _explicitNullProperties?.Remove("contactOutcomes"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto> _explicitNullValueContactOutcomes = default!;
+#endif
         /// <summary>Addresses whose invitation could not be saved. They can be retried.</summary>
         public double? FailedCount { get => _explicitNullValueFailedCount; set { _explicitNullValueFailedCount = value; AdditionalData?.Remove("failedCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failedCount"); else _explicitNullProperties?.Remove("failedCount"); } }
         private double? _explicitNullValueFailedCount = default!;
@@ -60,6 +74,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>The skippedInvalid property</summary>
         public double? SkippedInvalid { get => _explicitNullValueSkippedInvalid; set { _explicitNullValueSkippedInvalid = value; AdditionalData?.Remove("skippedInvalid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skippedInvalid"); else _explicitNullProperties?.Remove("skippedInvalid"); } }
         private double? _explicitNullValueSkippedInvalid = default!;
+        /// <summary>Contacts from `contactIds` or `contactTagIds` that have a phone number but no email, so no invitation was emailed. They are not counted in the address counts above.</summary>
+        public double? SkippedNoEmail { get => _explicitNullValueSkippedNoEmail; set { _explicitNullValueSkippedNoEmail = value; AdditionalData?.Remove("skippedNoEmail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skippedNoEmail"); else _explicitNullProperties?.Remove("skippedNoEmail"); } }
+        private double? _explicitNullValueSkippedNoEmail = default!;
         /// <summary>The skippedOnCooldown property</summary>
         public double? SkippedOnCooldown { get => _explicitNullValueSkippedOnCooldown; set { _explicitNullValueSkippedOnCooldown = value; AdditionalData?.Remove("skippedOnCooldown"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skippedOnCooldown"); else _explicitNullProperties?.Remove("skippedOnCooldown"); } }
         private double? _explicitNullValueSkippedOnCooldown = default!;
@@ -86,14 +103,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "contactOutcomes", n => { ContactOutcomes = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto>(global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "failedCount", n => { FailedCount = n.GetDoubleValue(); } },
                 { "invitedCount", n => { InvitedCount = n.GetDoubleValue(); } },
                 { "outcomes", n => { Outcomes = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.InviteOutcomeOutputDto>(global::Soenneker.CalCom.OpenApiClient.Models.InviteOutcomeOutputDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "skippedAlreadyInvited", n => { SkippedAlreadyInvited = n.GetDoubleValue(); } },
                 { "skippedAlreadyRegistered", n => { SkippedAlreadyRegistered = n.GetDoubleValue(); } },
                 { "skippedInvalid", n => { SkippedInvalid = n.GetDoubleValue(); } },
+                { "skippedNoEmail", n => { SkippedNoEmail = n.GetDoubleValue(); } },
                 { "skippedOnCooldown", n => { SkippedOnCooldown = n.GetDoubleValue(); } },
             };
         }
@@ -104,12 +123,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.InviteContactOutcomeOutputDto>("contactOutcomes", ContactOutcomes);
             writer.WriteDoubleValue("failedCount", FailedCount);
             writer.WriteDoubleValue("invitedCount", InvitedCount);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.InviteOutcomeOutputDto>("outcomes", Outcomes);
             writer.WriteDoubleValue("skippedAlreadyInvited", SkippedAlreadyInvited);
             writer.WriteDoubleValue("skippedAlreadyRegistered", SkippedAlreadyRegistered);
             writer.WriteDoubleValue("skippedInvalid", SkippedInvalid);
+            writer.WriteDoubleValue("skippedNoEmail", SkippedNoEmail);
             writer.WriteDoubleValue("skippedOnCooldown", SkippedOnCooldown);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

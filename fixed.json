@@ -15364,7 +15364,7 @@
           "Contacts"
         ],
         "summary": "List personal contacts",
-        "description": "Returns the authenticated user\u0027s personal contacts from their Contacts page, ordered by stored name (nulls last), email and id, with limit/cursor pagination. \u0060contactIds\u0060 narrows the list to those contacts, and \u0060tagIds\u0060 to contacts carrying at least one of the tags. When pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds and tagIds. Use usernames of contacts with groupBooking eligible for dynamic group availability and booking with the authenticated user. Team and organization members are not included. A contact whose email belongs to a verified, discoverable Cal account shows that account\u0027s name, username and booking page. Contact avatars and Cal user ids are never returned. If accessed using an OAuth access token, the \u0060CONTACT_READ\u0060 scope is required.",
+        "description": "Returns the authenticated user\u0027s personal contacts from their Contacts page, ordered by stored name (nulls last), email and id, with limit/cursor pagination. \u0060contactIds\u0060 narrows the list to those contacts, \u0060tagIds\u0060 to contacts carrying at least one of the tags, and \u0060isFavorite\u0060 to only the user\u0027s favorites (\u0060true\u0060) or only the others (\u0060false\u0060). When pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Use usernames of contacts with groupBooking eligible for dynamic group availability and booking with the authenticated user. Team and organization members are not included. A contact whose email belongs to a verified, discoverable Cal account shows that account\u0027s name, username and booking page. Contact avatars and Cal user ids are never returned. If accessed using an OAuth access token, the \u0060CONTACT_READ\u0060 scope is required.",
         "operationId": "ContactsControllerList",
         "parameters": [
           {
@@ -15412,6 +15412,15 @@
             }
           },
           {
+            "name": "isFavorite",
+            "in": "query",
+            "description": "\u0060true\u0060 lists only the user\u0027s favorite contacts, \u0060false\u0060 only the others. Omit it to list both.",
+            "schema": {
+              "type": "boolean",
+              "example": true
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "description": "Maximum number of contacts to return.",
@@ -15426,7 +15435,7 @@
           {
             "name": "cursor",
             "in": "query",
-            "description": "Opaque cursor from pagination.nextCursor. Omit for the first page; keep the same search, contactIds and tagIds on subsequent pages.",
+            "description": "Opaque cursor from pagination.nextCursor. Omit for the first page; keep the same search, contactIds, tagIds and isFavorite on subsequent pages.",
             "schema": {
               "type": "string"
             }
@@ -15467,7 +15476,7 @@
         },
         "x-mcp": {
           "name": "list_contacts",
-          "guidance": "List the user\u0027s personal contacts from their Contacts page, up to 50 per page, narrowed by search, by contactIds to those contacts and by tagIds to contacts carrying at least one of the tags; when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds and tagIds. Each contact has its id, name, email and tags. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts\u0027 usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
+          "guidance": "List the user\u0027s personal contacts from their Contacts page, up to 50 per page, narrowed by search, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user\u0027s favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, isFavorite and tags. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts\u0027 usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
         },
         "x-oauth-scopes": [
           "CONTACT_READ"
@@ -15852,7 +15861,7 @@
           "Contacts"
         ],
         "summary": "Update a personal contact",
-        "description": "Updates one of the authenticated user\u0027s personal contacts, changing only the fields given in the body; a body with no fields changes nothing and returns the contact as it is. \u0060note\u0060 replaces the user\u0027s private note on the contact, sanitized and limited as on the Contacts page, and an empty \u0060note\u0060 clears it; read it with \u0060GET /v2/contacts/{id}/note\u0060. A contact on Cal (\u0060type: calUser\u0060) shows the name from their Cal account and can\u0027t have its name changed, but it can have a note; a body with both is refused whole and stores neither. A contact the user does not have is not found. If accessed using an OAuth access token, the \u0060CONTACT_WRITE\u0060 scope is required.",
+        "description": "Updates one of the authenticated user\u0027s personal contacts, changing only the fields given in the body; a body with no fields changes nothing and returns the contact as it is. \u0060note\u0060 replaces the user\u0027s private note on the contact, sanitized and limited as on the Contacts page, and an empty \u0060note\u0060 clears it; read it with \u0060GET /v2/contacts/{id}/note\u0060. \u0060isFavorite\u0060 makes the contact one of the user\u0027s favorites, pinned above the rest on their Contacts page, or (\u0060false\u0060) unpins it. A contact on Cal (\u0060type: calUser\u0060) shows the name from their Cal account and can\u0027t have its name changed, but it can have a note; a body with both is refused whole and stores neither. A contact the user does not have is not found. If accessed using an OAuth access token, the \u0060CONTACT_WRITE\u0060 scope is required.",
         "operationId": "ContactsControllerUpdate",
         "parameters": [
           {
@@ -15911,7 +15920,7 @@
         },
         "x-mcp": {
           "name": "update_contact",
-          "guidance": "Update one of the user\u0027s personal contacts: its name, its private note, or both. note replaces the whole stored note, so to add to it, read it with get_contact_note and send the old note with the addition; an empty note clears it. A contact on Cal shows the name from their Cal account, and its name cannot be changed, but it can have a note. A contact the user does not have is not found."
+          "guidance": "Update one of the user\u0027s personal contacts: its name, its private note, whether it is a favorite, or any of them. note replaces the whole stored note, so to add to it, read it with get_contact_note and send the old note with the addition; an empty note clears it. A contact on Cal shows the name from their Cal account, and its name cannot be changed, but it can have a note and be a favorite. isFavorite true pins the contact above the rest on the user\u0027s Contacts page, false unpins it. A contact the user does not have is not found."
         },
         "x-oauth-scopes": [
           "CONTACT_WRITE"
@@ -16205,7 +16214,7 @@
         },
         "x-mcp": {
           "name": "list_contact_suggestions",
-          "guidance": "List the people the user keeps meeting who are not yet their contacts, the ones their Contacts page suggests adding: people the user met at least 4 times in the last 12 months, adding up the past, accepted bookings the user hosted that they attended, the past, accepted bookings the user attended that they hosted and the past, non-cancelled Cal Events the user hosted that they were a confirmed guest of. The user\u0027s own emails, teammates (users who share an accepted team or organization membership with the user), dismissed and blocked emails are never suggested. Sorted by meetingCount, then the most recent meeting, up to 50 per page; when pagination.hasMore is true, pass pagination.nextCursor as cursor. Each has the name from their most recent meeting, their email, meetingCount, lastMetAt and fromDiscover, true when at least one booking the user hosted that they attended was made through Cal.com Discover. The bookings and Cal Events themselves are never returned. To accept a suggestion, call add_contact with its email and name."
+          "guidance": "List the people the user keeps meeting who are not yet their contacts: people the user met at least 4 times in the last 12 months, adding up the past, accepted bookings the user hosted that they attended, the past, accepted bookings the user attended that they hosted and the past, non-cancelled Cal Events the user hosted that they were a confirmed guest of. The user\u0027s own emails, teammates (users who share an accepted team or organization membership with the user), dismissed and blocked emails are never suggested. Sorted by meetingCount, then the most recent meeting, up to 50 per page; when pagination.hasMore is true, pass pagination.nextCursor as cursor. Each has the name from their most recent meeting, their email, meetingCount, lastMetAt and fromDiscover, true when at least one booking the user hosted that they attended was made through Cal.com Discover. The bookings and Cal Events themselves are never returned. To accept a suggestion, call add_contact with its email and name."
         },
         "x-oauth-scopes": [
           "CONTACT_READ"
@@ -21973,6 +21982,88 @@
         },
         "x-oauth-scopes": [
           "EVENT_WRITE"
+        ]
+      }
+    },
+    "/v2/events/{uuid}/sessions": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "List a series\u0027 sessions",
+        "description": "Returns every session of the series, cancelled ones included, earliest first. Each session carries its \u0060status\u0060, the set-up state of its calendar events and meeting link (\u0060setUp\u0060), and its guest counts.\n\nCursor-based pagination: pass \u0060pagination.nextCursor\u0060 from a previous response as the \u0060cursor\u0060 query parameter to fetch the next page; omit \u0060cursor\u0060 for the first page. \u0060pagination.hasMore\u0060 is \u0060false\u0060 and \u0060pagination.nextCursor\u0060 is \u0060null\u0060 on the last page.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (\u0060cal-events-series\u0060 in \u0060EXPERIMENTAL_FEATURES\u0060); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series\u0027 owner, one of its hosts, an accepted co-host, or a member of the owning team. A caller who cannot read the series gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: \u0060calEvent.read\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
+        "operationId": "EventSessionsControllerList",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor for cursor-based pagination. Pass the \u0060pagination.nextCursor\u0060 value from a previous response to fetch the next page. Omit to fetch the first page.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of sessions to return.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number",
+              "default": 52,
+              "example": 20
+            }
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionsCursorOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or cursor, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event not found"
+          }
+        },
+        "x-mcp": {
+          "name": "get_event_sessions",
+          "guidance": "List the sessions of a Cal Event series (an Event with several dated sessions) by the series\u0027 uuid, earliest first, cancelled ones included. Each session has its id, start and end, time zone, status (draft, published or cancelled), the set-up state of its calendar events and meeting link, and its going, waitlisted and pending guest counts. A single Event has no sessions and returns 400. Supports limit (1-100, default 52); when pagination.hasMore is true, pass pagination.nextCursor as cursor to fetch the next page."
+        },
+        "x-oauth-scopes": [
+          "EVENT_READ"
         ]
       }
     },
@@ -55874,6 +55965,22 @@
           }
         }
       },
+      "InviteContactOutcomeOutputDto": {
+        "required": [
+          "contactId",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "string",
+            "description": "The contact\u0027s id from \u0060GET /v2/contacts\u0060."
+          },
+          "reason": {
+            "$ref": "#/components/schemas/SkippedNoEmailReason"
+          }
+        }
+      },
       "InviteGuestsOutputDto": {
         "required": [
           "invitedCount",
@@ -55882,7 +55989,9 @@
           "skippedOnCooldown",
           "skippedInvalid",
           "failedCount",
-          "outcomes"
+          "outcomes",
+          "skippedNoEmail",
+          "contactOutcomes"
         ],
         "type": "object",
         "properties": {
@@ -55911,6 +56020,17 @@
               "$ref": "#/components/schemas/InviteOutcomeOutputDto"
             },
             "description": "One entry per submitted address."
+          },
+          "skippedNoEmail": {
+            "type": "number",
+            "description": "Contacts from \u0060contactIds\u0060 or \u0060contactTagIds\u0060 that have a phone number but no email, so no invitation was emailed. They are not counted in the address counts above."
+          },
+          "contactOutcomes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InviteContactOutcomeOutputDto"
+            },
+            "description": "One entry per contact counted in \u0060skippedNoEmail\u0060."
           }
         }
       },
@@ -55926,6 +56046,111 @@
           },
           "data": {
             "$ref": "#/components/schemas/InviteGuestsOutputDto"
+          }
+        }
+      },
+      "EventSessionGuestCountsOutputDto": {
+        "required": [
+          "going",
+          "waitlisted",
+          "pending"
+        ],
+        "type": "object",
+        "properties": {
+          "going": {
+            "minimum": 0,
+            "type": "number",
+            "description": "Guests with a seat at this session.",
+            "example": 12
+          },
+          "waitlisted": {
+            "minimum": 0,
+            "type": "number",
+            "description": "Guests on this session\u0027s waitlist.",
+            "example": 3
+          },
+          "pending": {
+            "minimum": 0,
+            "type": "number",
+            "description": "Guests registered for this session but not confirmed yet: waiting for the host\u0027s approval, for payment, or to confirm a reserved spot.",
+            "example": 1
+          }
+        }
+      },
+      "EventSessionOutputDto": {
+        "required": [
+          "id",
+          "startTime",
+          "endTime",
+          "timeZone",
+          "status",
+          "setUp",
+          "guests",
+          "bookingUid",
+          "cancellationReason"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the session within its series.",
+            "format": "uuid"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2030-01-08T17:00:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2030-01-08T19:00:00.000Z"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "The series\u0027 IANA time zone.",
+            "example": "Europe/Berlin"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EventSessionOutputDtoStatus"
+          },
+          "setUp": {
+            "$ref": "#/components/schemas/EventSessionOutputDtoSetUp"
+          },
+          "guests": {
+            "$ref": "#/components/schemas/EventSessionGuestCountsOutputDto"
+          },
+          "bookingUid": {
+            "type": "string",
+            "description": "Uid of the session\u0027s booking on the host\u0027s calendar. \u0060null\u0060 until the session is published.",
+            "nullable": true
+          },
+          "cancellationReason": {
+            "type": "string",
+            "description": "The reason given when the session was cancelled. \u0060null\u0060 if none was given.",
+            "nullable": true
+          }
+        }
+      },
+      "EventSessionsCursorOutputResponseDto": {
+        "required": [
+          "status",
+          "data",
+          "pagination"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/EventSessionsCursorOutputResponseDtoStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSessionOutputDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/EventsCursorPaginationMetaDto"
           }
         }
       },
@@ -56315,13 +56540,19 @@
             "description": "The user\u0027s private note on the contact, which replaces the stored note. To add to it, read it with \u0060GET /v2/contacts/{id}/note\u0060 and send the whole new note. An empty string or null clears it. It is trimmed, and scripts and event handlers are removed, as on the Contacts page. Any contact can have a note, including one on Cal.",
             "nullable": true,
             "example": "Prefers a scissor cut on top, short back and sides.\nWants a #2 fade."
+          },
+          "isFavorite": {
+            "type": "boolean",
+            "description": "Whether the contact is one of the user\u0027s favorites, which the Contacts page pins above the rest. Any contact can be a favorite, including one on Cal.",
+            "example": true
           }
         }
       },
       "UpdatedContactOutput": {
         "required": [
           "id",
-          "name"
+          "name",
+          "isFavorite"
         ],
         "type": "object",
         "properties": {
@@ -56334,6 +56565,11 @@
             "description": "The contact\u0027s name after the update, as the list shows it.",
             "nullable": true,
             "example": "Jamie R."
+          },
+          "isFavorite": {
+            "type": "boolean",
+            "description": "Whether the contact is one of the user\u0027s favorites after the update.",
+            "example": true
           }
         }
       },
@@ -67059,6 +67295,22 @@
           }
         },
         "description": "\u0060null\u0060 while sending and whenever nothing was delivered."
+      },
+      "EventSessionOutputDtoSetUp": {
+        "required": [
+          "status",
+          "issue"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/EventSessionSetUpOutputDtoStatus"
+          },
+          "issue": {
+            "$ref": "#/components/schemas/EventSessionSetUpOutputDtoIssue"
+          }
+        },
+        "description": "How the session\u0027s set-up stands while it is live. \u0060null\u0060 once the session is cancelled."
       },
       "ListContactsOutputResponseDtoDataItem": {
         "x-client-original-discriminator": {
@@ -84127,6 +84379,7 @@
           "organization.impersonate",
           "organization.passwordReset",
           "organization.editUsers",
+          "organization.useApiKeys",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -84387,6 +84640,10 @@
             {
               "value": "organization.editUsers",
               "name": "OrganizationEditUsers"
+            },
+            {
+              "value": "organization.useApiKeys",
+              "name": "OrganizationUseApiKeys"
             },
             {
               "value": "organization.update",
@@ -84730,6 +84987,7 @@
           "organization.impersonate",
           "organization.passwordReset",
           "organization.editUsers",
+          "organization.useApiKeys",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -84990,6 +85248,10 @@
             {
               "value": "organization.editUsers",
               "name": "OrganizationEditUsers"
+            },
+            {
+              "value": "organization.useApiKeys",
+              "name": "OrganizationUseApiKeys"
             },
             {
               "value": "organization.update",
@@ -85377,6 +85639,7 @@
           "organization.impersonate",
           "organization.passwordReset",
           "organization.editUsers",
+          "organization.useApiKeys",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -85637,6 +85900,10 @@
             {
               "value": "organization.editUsers",
               "name": "OrganizationEditUsers"
+            },
+            {
+              "value": "organization.useApiKeys",
+              "name": "OrganizationUseApiKeys"
             },
             {
               "value": "organization.update",
@@ -86002,6 +86269,7 @@
           "organization.impersonate",
           "organization.passwordReset",
           "organization.editUsers",
+          "organization.useApiKeys",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -86262,6 +86530,10 @@
             {
               "value": "organization.editUsers",
               "name": "OrganizationEditUsers"
+            },
+            {
+              "value": "organization.useApiKeys",
+              "name": "OrganizationUseApiKeys"
             },
             {
               "value": "organization.update",
@@ -98446,6 +98718,23 @@
           ]
         }
       },
+      "SkippedNoEmailReason": {
+        "enum": [
+          "skipped_no_email"
+        ],
+        "type": "string",
+        "description": "\u0060skipped_no_email\u0060: the contact has a phone number but no email, so no invitation was emailed.",
+        "x-ms-enum": {
+          "name": "SkippedNoEmailReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "skipped_no_email",
+              "name": "SkippedNoEmail"
+            }
+          ]
+        }
+      },
       "InviteGuestsOutputResponseDtoStatus": {
         "enum": [
           "success",
@@ -98455,6 +98744,115 @@
         "example": "success",
         "x-ms-enum": {
           "name": "InviteGuestsOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "EventSessionSetUpOutputDtoStatus": {
+        "enum": [
+          "not_started",
+          "setting_up",
+          "needs_attention",
+          "ready"
+        ],
+        "type": "string",
+        "description": "Where the session\u0027s calendar events and meeting link stand. \u0060not_started\u0060 while the session is unpublished, \u0060setting_up\u0060 while they are still being created, \u0060needs_attention\u0060 when something failed or set-up has run for ten minutes or more, \u0060ready\u0060 otherwise.",
+        "x-ms-enum": {
+          "name": "EventSessionSetUpOutputDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "not_started",
+              "name": "NotStarted"
+            },
+            {
+              "value": "setting_up",
+              "name": "SettingUp"
+            },
+            {
+              "value": "needs_attention",
+              "name": "NeedsAttention"
+            },
+            {
+              "value": "ready",
+              "name": "Ready"
+            }
+          ]
+        }
+      },
+      "EventSessionSetUpOutputDtoIssue": {
+        "enum": [
+          "calendar_failed",
+          "meeting_link_failed",
+          "stalled"
+        ],
+        "type": "string",
+        "description": "Why the session needs attention: \u0060meeting_link_failed\u0060 (guests cannot register until it is fixed), \u0060calendar_failed\u0060 (open to guests, but missing from the host\u0027s calendar) or \u0060stalled\u0060. \u0060null\u0060 otherwise.",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "EventSessionSetUpOutputDtoIssue",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "calendar_failed",
+              "name": "CalendarFailed"
+            },
+            {
+              "value": "meeting_link_failed",
+              "name": "MeetingLinkFailed"
+            },
+            {
+              "value": "stalled",
+              "name": "Stalled"
+            }
+          ]
+        }
+      },
+      "EventSessionOutputDtoStatus": {
+        "enum": [
+          "draft",
+          "published",
+          "cancelled"
+        ],
+        "type": "string",
+        "description": "\u0060draft\u0060 until the session is published with its series, \u0060published\u0060 once guests can register, \u0060cancelled\u0060 once it is cancelled or its cancellation has started.",
+        "x-ms-enum": {
+          "name": "EventSessionOutputDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "draft",
+              "name": "Draft"
+            },
+            {
+              "value": "published",
+              "name": "Published"
+            },
+            {
+              "value": "cancelled",
+              "name": "Cancelled"
+            }
+          ]
+        }
+      },
+      "EventSessionsCursorOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "EventSessionsCursorOutputResponseDtoStatus",
           "modelAsString": false,
           "values": [
             {
@@ -100718,6 +101116,7 @@
           "organization.impersonate",
           "organization.passwordReset",
           "organization.editUsers",
+          "organization.useApiKeys",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -100978,6 +101377,10 @@
             {
               "value": "organization.editUsers",
               "name": "OrganizationEditUsers"
+            },
+            {
+              "value": "organization.useApiKeys",
+              "name": "OrganizationUseApiKeys"
             },
             {
               "value": "organization.update",
@@ -106119,6 +106522,7 @@
               "id",
               "name",
               "email",
+              "isFavorite",
               "tags",
               "username",
               "bookingUrl",
@@ -106142,6 +106546,11 @@
               "email": {
                 "type": "string",
                 "example": "jamie.rivera@example.com"
+              },
+              "isFavorite": {
+                "type": "boolean",
+                "description": "Whether the contact is one of the user\u0027s favorites.",
+                "example": false
               },
               "tags": {
                 "type": "array",
@@ -106180,6 +106589,7 @@
               "id",
               "name",
               "email",
+              "isFavorite",
               "tags"
             ],
             "type": "object",
@@ -106200,6 +106610,11 @@
               "email": {
                 "type": "string",
                 "example": "jamie.rivera@example.com"
+              },
+              "isFavorite": {
+                "type": "boolean",
+                "description": "Whether the contact is one of the user\u0027s favorites.",
+                "example": false
               },
               "tags": {
                 "type": "array",
@@ -111102,12 +111517,28 @@
         }
       }
     },
+    "EventSessionSetUpOutputDto": {
+      "required": [
+        "status",
+        "issue"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/components/schemas/EventSessionSetUpOutputDtoStatus"
+        },
+        "issue": {
+          "$ref": "#/components/schemas/EventSessionSetUpOutputDtoIssue"
+        }
+      }
+    },
     "CalUserContactOutput": {
       "required": [
         "type",
         "id",
         "name",
         "email",
+        "isFavorite",
         "tags",
         "username",
         "bookingUrl",
@@ -111131,6 +111562,11 @@
         "email": {
           "type": "string",
           "example": "jamie.rivera@example.com"
+        },
+        "isFavorite": {
+          "type": "boolean",
+          "description": "Whether the contact is one of the user\u0027s favorites.",
+          "example": false
         },
         "tags": {
           "type": "array",
@@ -111162,6 +111598,7 @@
         "id",
         "name",
         "email",
+        "isFavorite",
         "tags"
       ],
       "type": "object",
@@ -111182,6 +111619,11 @@
         "email": {
           "type": "string",
           "example": "jamie.rivera@example.com"
+        },
+        "isFavorite": {
+          "type": "boolean",
+          "description": "Whether the contact is one of the user\u0027s favorites.",
+          "example": false
         },
         "tags": {
           "type": "array",

@@ -196,6 +196,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         OrganizationEditUsers,
         #pragma warning restore CS1591
+        [EnumMember(Value = "organization.useApiKeys")]
+        #pragma warning disable CS1591
+        OrganizationUseApiKeys,
+        #pragma warning restore CS1591
         [EnumMember(Value = "organization.update")]
         #pragma warning disable CS1591
         OrganizationUpdate,

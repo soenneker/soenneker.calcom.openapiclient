@@ -17,6 +17,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Messages;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.PersonAvatar;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Publish;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations;
+using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -94,6 +95,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.RegistrationsRequestBuilder Registrations
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.RegistrationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sessions property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.SessionsRequestBuilder Sessions
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.SessionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder"/> and sets the default values.
