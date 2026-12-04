@@ -44,7 +44,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Whether at least one of the accepted, past bookings in the last 12 months that the user hosted and this person attended was made through Cal.com Discover. Always false for a person the user met only as the host of a booking the user attended or as a Cal Event guest.</summary>
         public bool? FromDiscover { get => _explicitNullValueFromDiscover; set { _explicitNullValueFromDiscover = value; AdditionalData?.Remove("fromDiscover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fromDiscover"); else _explicitNullProperties?.Remove("fromDiscover"); } }
         private bool? _explicitNullValueFromDiscover = default!;
-        /// <summary>When the most recent of those bookings was made or the most recent of those Cal Events started, in ISO 8601 UTC.</summary>
+        /// <summary>When the most recent of those bookings or Cal Events started, in ISO 8601 UTC.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastMetAt { get => _explicitNullValueLastMetAt; set { _explicitNullValueLastMetAt = value; AdditionalData?.Remove("lastMetAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastMetAt"); else _explicitNullProperties?.Remove("lastMetAt"); } }

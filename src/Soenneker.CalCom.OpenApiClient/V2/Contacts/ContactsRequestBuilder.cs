@@ -178,7 +178,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Contacts
             /// <summary>Maximum number of contacts to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
-            /// <summary>Part of a contact&apos;s name or email, to narrow the list.</summary>
+            /// <summary>Part of a contact&apos;s name, Cal name, email or note, to narrow the list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]

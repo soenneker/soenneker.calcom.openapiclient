@@ -17,6 +17,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("allowHostCalendarConfirmation") is null) { _explicitNullValueAllowHostCalendarConfirmation = default!; _explicitNullProperties?.Remove("allowHostCalendarConfirmation"); }
+            else if (parseNode.GetChildNode("allowHostCalendarConfirmation") is { } nullNodeAllowHostCalendarConfirmation && nullNodeAllowHostCalendarConfirmation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowHostCalendarConfirmation = null;
             if (parseNode.GetChildNode("blockUnconfirmedBookingsInBooker") is null) { _explicitNullValueBlockUnconfirmedBookingsInBooker = default!; _explicitNullProperties?.Remove("blockUnconfirmedBookingsInBooker"); }
             else if (parseNode.GetChildNode("blockUnconfirmedBookingsInBooker") is { } nullNodeBlockUnconfirmedBookingsInBooker && nullNodeBlockUnconfirmedBookingsInBooker.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlockUnconfirmedBookingsInBooker = null;
             if (parseNode.GetChildNode("disabled") is null) { _explicitNullValueDisabled = default!; _explicitNullProperties?.Remove("disabled"); }
@@ -29,6 +31,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Hosts get a calendar invite for each pending booking. Answering Yes confirms the booking; on Google, No rejects it. Hosts need the calendar that receives the invite synced. Omitted on create means false; omitted on update leaves the value unchanged.</summary>
+        public bool? AllowHostCalendarConfirmation { get => _explicitNullValueAllowHostCalendarConfirmation; set { _explicitNullValueAllowHostCalendarConfirmation = value; AdditionalData?.Remove("allowHostCalendarConfirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowHostCalendarConfirmation"); else _explicitNullProperties?.Remove("allowHostCalendarConfirmation"); } }
+        private bool? _explicitNullValueAllowHostCalendarConfirmation = default!;
         /// <summary>Unconfirmed bookings still block calendar slots.</summary>
         public bool? BlockUnconfirmedBookingsInBooker { get => _explicitNullValueBlockUnconfirmedBookingsInBooker; set { _explicitNullValueBlockUnconfirmedBookingsInBooker = value; AdditionalData?.Remove("blockUnconfirmedBookingsInBooker"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blockUnconfirmedBookingsInBooker"); else _explicitNullProperties?.Remove("blockUnconfirmedBookingsInBooker"); } }
         private bool? _explicitNullValueBlockUnconfirmedBookingsInBooker = default!;
@@ -72,8 +77,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "allowHostCalendarConfirmation", n => { AllowHostCalendarConfirmation = n.GetBoolValue(); } },
                 { "blockUnconfirmedBookingsInBooker", n => { BlockUnconfirmedBookingsInBooker = n.GetBoolValue(); } },
                 { "disabled", n => { Disabled = n.GetBoolValue(); } },
                 { "noticeThreshold", n => { NoticeThreshold = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.BaseConfirmationPolicy20240614NoticeThreshold>(global::Soenneker.CalCom.OpenApiClient.Models.BaseConfirmationPolicy20240614NoticeThreshold.CreateFromDiscriminatorValue); } },
@@ -87,6 +93,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("allowHostCalendarConfirmation", AllowHostCalendarConfirmation);
             writer.WriteBoolValue("blockUnconfirmedBookingsInBooker", BlockUnconfirmedBookingsInBooker);
             writer.WriteBoolValue("disabled", Disabled);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.BaseConfirmationPolicy20240614NoticeThreshold>("noticeThreshold", NoticeThreshold);

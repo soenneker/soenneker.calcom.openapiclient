@@ -3679,6 +3679,7 @@
                   "organization.update",
                   "organization.delete",
                   "booking.read",
+                  "booking.createVideoTokens",
                   "booking.readOrgBookings",
                   "booking.readRecordings",
                   "booking.update",
@@ -15579,7 +15580,7 @@
             "name": "search",
             "required": false,
             "in": "query",
-            "description": "Part of a contact's name or email, to narrow the list.",
+            "description": "Part of a contact's name, Cal name, email or note, to narrow the list.",
             "schema": {
               "maxLength": 100,
               "example": "jamie",
@@ -15686,7 +15687,7 @@
         "tags": ["Contacts"],
         "x-mcp": {
           "name": "list_contacts",
-          "guidance": "List the user's personal contacts from their Contacts page, up to 50 per page, narrowed by search, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user's favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, isFavorite and tags. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts' usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
+          "guidance": "List the user's personal contacts from their Contacts page, up to 50 per page, narrowed by search, which also matches the contact's note and the Cal name it shows, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user's favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, isFavorite and tags. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts' usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
         },
         "x-oauth-scopes": ["CONTACT_READ"]
       },
@@ -33787,6 +33788,10 @@
             "type": "boolean",
             "description": "Unconfirmed bookings still block calendar slots."
           },
+          "allowHostCalendarConfirmation": {
+            "type": "boolean",
+            "description": "Hosts get a calendar invite for each pending booking. Answering Yes confirms the booking; on Google, No rejects it. Hosts need the calendar that receives the invite synced. Omitted on create means false; omitted on update leaves the value unchanged."
+          },
           "disabled": {
             "type": "boolean",
             "default": false
@@ -49990,6 +49995,7 @@
                 "organization.update",
                 "organization.delete",
                 "booking.read",
+                "booking.createVideoTokens",
                 "booking.readOrgBookings",
                 "booking.readRecordings",
                 "booking.update",
@@ -50156,6 +50162,7 @@
                 "organization.update",
                 "organization.delete",
                 "booking.read",
+                "booking.createVideoTokens",
                 "booking.readOrgBookings",
                 "booking.readRecordings",
                 "booking.update",
@@ -50346,6 +50353,7 @@
                 "organization.update",
                 "organization.delete",
                 "booking.read",
+                "booking.createVideoTokens",
                 "booking.readOrgBookings",
                 "booking.readRecordings",
                 "booking.update",
@@ -50509,6 +50517,7 @@
                 "organization.update",
                 "organization.delete",
                 "booking.read",
+                "booking.createVideoTokens",
                 "booking.readOrgBookings",
                 "booking.readRecordings",
                 "booking.update",
@@ -68001,7 +68010,7 @@
           },
           "lastMetAt": {
             "type": "string",
-            "description": "When the most recent of those bookings was made or the most recent of those Cal Events started, in ISO 8601 UTC.",
+            "description": "When the most recent of those bookings or Cal Events started, in ISO 8601 UTC.",
             "example": "2026-10-02T09:30:00.000Z"
           },
           "fromDiscover": {

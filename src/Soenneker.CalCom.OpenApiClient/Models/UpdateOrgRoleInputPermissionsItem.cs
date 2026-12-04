@@ -212,6 +212,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         BookingRead,
         #pragma warning restore CS1591
+        [EnumMember(Value = "booking.createVideoTokens")]
+        #pragma warning disable CS1591
+        BookingCreateVideoTokens,
+        #pragma warning restore CS1591
         [EnumMember(Value = "booking.readOrgBookings")]
         #pragma warning disable CS1591
         BookingReadOrgBookings,
