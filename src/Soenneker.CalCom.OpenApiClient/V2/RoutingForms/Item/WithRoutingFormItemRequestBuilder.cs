@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.CalCom.OpenApiClient.V2.RoutingForms.Item.CalculateHostOverrideSlots;
 using Soenneker.CalCom.OpenApiClient.V2.RoutingForms.Item.CalculateSlots;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +16,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.RoutingForms.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithRoutingFormItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The calculateHostOverrideSlots property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.RoutingForms.Item.CalculateHostOverrideSlots.CalculateHostOverrideSlotsRequestBuilder CalculateHostOverrideSlots
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.RoutingForms.Item.CalculateHostOverrideSlots.CalculateHostOverrideSlotsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The calculateSlots property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.RoutingForms.Item.CalculateSlots.CalculateSlotsRequestBuilder CalculateSlots
         {

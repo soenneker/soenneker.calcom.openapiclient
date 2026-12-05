@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.CalCom.OpenApiClient.Models;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Attendees;
+using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.AvailabilityOverrides;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.CalendarLinks;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Cancel;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.ConferencingSessions;
@@ -38,6 +39,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Attendees.AttendeesRequestBuilder Attendees
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Attendees.AttendeesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The availabilityOverrides property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.AvailabilityOverrides.AvailabilityOverridesRequestBuilder AvailabilityOverrides
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.AvailabilityOverrides.AvailabilityOverridesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The calendarLinks property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.CalendarLinks.CalendarLinksRequestBuilder CalendarLinks

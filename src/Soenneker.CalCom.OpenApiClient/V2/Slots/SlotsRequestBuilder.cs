@@ -4,6 +4,8 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.CalCom.OpenApiClient.Models;
+using Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrideOptions;
+using Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrides;
 using Soenneker.CalCom.OpenApiClient.V2.Slots.Reservations;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +20,16 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Slots
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SlotsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The hostOverrideOptions property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrideOptions.HostOverrideOptionsRequestBuilder HostOverrideOptions
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrideOptions.HostOverrideOptionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The hostOverrides property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrides.HostOverridesRequestBuilder HostOverrides
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrides.HostOverridesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The reservations property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Slots.Reservations.ReservationsRequestBuilder Reservations
         {

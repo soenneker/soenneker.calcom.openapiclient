@@ -12510,6 +12510,66 @@
         }
       }
     },
+    "/v2/bookings/{bookingUid}/availability-overrides": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Read private booking override history",
+        "description": "For hosts or authorized booking-read support/admins. Reports actor, selected host, time and safe restriction/provider codes. Calendar titles and account identifiers are never returned. Pages contain at most 50 entries.",
+        "operationId": "BookingOverrideHistoryControllerList",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bookingUid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "Cursor timestamp; provide together with afterId.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "afterId",
+            "in": "query",
+            "description": "Cursor entry UUID; provide together with after.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOverrideHistoryControllerList200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": [
+          "BOOKING_READ"
+        ]
+      }
+    },
     "/v2/bookings": {
       "post": {
         "tags": [
@@ -26209,6 +26269,134 @@
         ]
       }
     },
+    "/v2/routing-forms/{routingFormId}/calculate-host-override-slots/{hostUserId}": {
+      "post": {
+        "tags": [
+          "Routing forms"
+        ],
+        "summary": "Calculate selected-host override slots from routing answers",
+        "description": "Keeps the routing result and other required hosts constrained. Only authorized hosts/admins can read safe conflict reason codes.",
+        "operationId": "RoutingFormsControllerCalculateHostOverrideSlots",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "\n      Time starting from which available slots should be checked.\n    \n      Must be in UTC timezone as ISO 8601 datestring.\n      \n      You can pass date without hours which defaults to start of day or specify hours:\n      2024-08-13 (will have hours 00:00:00 aka at very beginning of the date) or you can specify hours manually like 2024-08-13T09:00:00Z\n      ",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2033-09-05"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "description": "\n      Time until which available slots should be checked.\n      \n      Must be in UTC timezone as ISO 8601 datestring.\n      \n      You can pass date without hours which defaults to end of day or specify hours:\n      2024-08-20 (will have hours 23:59:59 aka at the very end of the date) or you can specify hours manually like 2024-08-20T18:00:00Z",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2033-09-06"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "description": "Time zone in which the available slots should be returned. Defaults to UTC.",
+            "schema": {
+              "type": "string",
+              "example": "Europe/Rome"
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "description": "If event type has multiple possible durations then you can specify the desired duration here. Also, if you are fetching slots for a dynamic event then you can specify the duration her which defaults to 30, meaning that returned slots will be each 30 minutes long.",
+            "schema": {
+              "type": "number",
+              "example": "60"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "Format of slot times in response. Use \u0027range\u0027 to get start and end times.",
+            "schema": {
+              "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlotsFormatParameter"
+            }
+          },
+          {
+            "name": "bookingUidToReschedule",
+            "in": "query",
+            "description": "The unique identifier of the booking being rescheduled. When provided will ensure that the original booking time appears within the returned available slots when rescheduling.",
+            "schema": {
+              "type": "string",
+              "example": "abc123def456"
+            }
+          },
+          {
+            "name": "rescheduleWithSameHost",
+            "in": "query",
+            "description": "Only for round robin event types that allow the person rescheduling to choose the host. True returns slots of the original host, false returns slots of any available host. Ignored for other event types.",
+            "schema": {
+              "type": "boolean",
+              "example": true
+            }
+          },
+          {
+            "name": "routingFormId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The routing form response, as a map of field identifier to answer. Answers use the option label, not the option id. Must not be empty - without answers no route can match.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlotsRequestRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlots200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_TYPE_READ",
+          "BOOKING_WRITE"
+        ]
+      }
+    },
     "/v2/routing-forms/{routingFormId}/calculate-slots": {
       "post": {
         "tags": [
@@ -26800,6 +26988,211 @@
         },
         "x-oauth-scopes": [
           "APPS_WRITE"
+        ]
+      }
+    },
+    "/v2/slots/host-overrides/{hostUserId}": {
+      "get": {
+        "tags": [
+          "Slots"
+        ],
+        "summary": "Get a selected host\u0027s override slots",
+        "description": "Authenticated hosts can override themselves; team admins with availability-read permission can choose a configured host. Returns safe restriction/provider codes; never calendar titles. Routing eligibility and other required hosts remain enforced.",
+        "operationId": "SlotsController20240904GetHostOverrideSlots",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2024-09-04. If not set to this value, the endpoint will default to an older version.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2024-09-04",
+              "example": "2024-09-04"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "reservationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bookingUidToReschedule",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationSlug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamSlug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTypeSlug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTypeId",
+            "in": "query",
+            "description": "Persisted event ID; alternatively use eventTypeSlug with username or teamSlug.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideSlots200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_TYPE_READ",
+          "BOOKING_WRITE"
+        ]
+      }
+    },
+    "/v2/slots/host-override-options/{eventTypeId}": {
+      "get": {
+        "tags": [
+          "Slots"
+        ],
+        "summary": "List hosts available for an authorized override",
+        "operationId": "SlotsController20240904GetHostOverrideOptions",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2024-09-04. If not set to this value, the endpoint will default to an older version.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2024-09-04",
+              "example": "2024-09-04"
+            }
+          },
+          {
+            "name": "eventTypeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "afterUserId",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideOptions200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_TYPE_READ",
+          "BOOKING_WRITE"
         ]
       }
     },
@@ -68079,6 +68472,21 @@
           }
         ]
       },
+      "BookingOverrideHistoryControllerList200Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookingOverrideHistoryControllerList200ResponseData"
+          }
+        }
+      },
       "BookingsController20260225CreateBookingRequest": {
         "oneOf": [
           {
@@ -68199,6 +68607,51 @@
           }
         ]
       },
+      "RoutingFormsControllerCalculateHostOverrideSlots200Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlots200ResponseData"
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideSlots200Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideSlots200ResponseData"
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideOptions200Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideOptions200ResponseData"
+          }
+        }
+      },
       "SlotsController20240904GetAvailableSlots200Response": {
         "oneOf": [
           {
@@ -68226,6 +68679,16 @@
       },
       "CreditsControllerChargeCredits200ResponseSchema": {
         "type": "object"
+      },
+      "RoutingFormsControllerCalculateHostOverrideSlotsRequestRequestBody": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "email": "jane@example.com",
+          "department": "sales"
+        }
       },
       "RoutingFormsControllerCalculateSlotsBasedOnRoutingFormResponseRequestRequestBody": {
         "type": "object",
@@ -68820,6 +69283,274 @@
           },
           "message": {
             "type": "string"
+          }
+        }
+      },
+      "BookingOverrideHistoryControllerList200ResponseData": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingOverrideHistoryControllerList200ResponseDataItemsItem"
+            }
+          },
+          "nextCursor": {
+            "$ref": "#/components/schemas/BookingOverrideHistoryControllerList200ResponseDataNextCursor"
+          }
+        }
+      },
+      "RoutingFormsControllerCalculateHostOverrideSlots200ResponseData": {
+        "required": [
+          "eventTypeId",
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "eventTypeId": {
+            "type": "number"
+          },
+          "slots": {
+            "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlots"
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideSlots200ResponseData": {
+        "required": [
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "slots": {
+            "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideSlots200ResponseDataSlots"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideOptions200ResponseData": {
+        "required": [
+          "canChooseHost",
+          "hosts",
+          "nextCursor",
+          "defaultHostUserId"
+        ],
+        "type": "object",
+        "properties": {
+          "canChooseHost": {
+            "type": "boolean"
+          },
+          "hosts": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideOptions200ResponseDataHostsItem"
+            }
+          },
+          "nextCursor": {
+            "type": "number",
+            "nullable": true
+          },
+          "defaultHostUserId": {
+            "type": "number",
+            "nullable": true
+          }
+        }
+      },
+      "BookingOverrideHistoryControllerList200ResponseDataItemsItem": {
+        "required": [
+          "id",
+          "actorName",
+          "hostName",
+          "actingAsAdmin",
+          "restrictions",
+          "calendarProviders",
+          "createdAt",
+          "state"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "hostName": {
+            "type": "string",
+            "nullable": true
+          },
+          "actingAsAdmin": {
+            "type": "boolean"
+          },
+          "restrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "calendarProviders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "BookingOverrideHistoryControllerList200ResponseDataNextCursor": {
+        "required": [
+          "createdAt",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "nullable": true
+      },
+      "RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlots": {
+        "required": [
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "slots": {
+            "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlotsSlots"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideSlots200ResponseDataSlots": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "required": [
+              "time"
+            ],
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "overrideReasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "overrideCalendarProviders": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bypassed": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "type": "number"
+              },
+              "bookingUid": {
+                "type": "string"
+              },
+              "held": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideOptions200ResponseDataHostsItem": {
+        "required": [
+          "id",
+          "name",
+          "username",
+          "avatarUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlotsSlots": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "required": [
+              "time"
+            ],
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "overrideReasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "overrideCalendarProviders": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bypassed": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "type": "number"
+              },
+              "bookingUid": {
+                "type": "string"
+              },
+              "held": {
+                "type": "boolean"
+              }
+            }
           }
         }
       },
@@ -103934,6 +104665,28 @@
           ]
         }
       },
+      "RoutingFormsControllerCalculateHostOverrideSlotsFormatParameter": {
+        "enum": [
+          "range",
+          "time"
+        ],
+        "type": "string",
+        "example": "range",
+        "x-ms-enum": {
+          "name": "RoutingFormsControllerCalculateHostOverrideSlotsFormatParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "range",
+              "name": "Range"
+            },
+            {
+              "value": "time",
+              "name": "Time"
+            }
+          ]
+        }
+      },
       "RoutingFormsControllerCalculateSlotsBasedOnRoutingFormResponseFormatParameter": {
         "enum": [
           "range",
@@ -113550,6 +114303,16 @@
           "integration": "#/components/schemas/EventIntegrationLocationInput",
           "organizersDefaultApp": "#/components/schemas/EventOrganizersDefaultAppLocationInput"
         }
+      }
+    },
+    "RoutingFormsControllerCalculateHostOverrideSlotsRequest": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "example": {
+        "email": "jane@example.com",
+        "department": "sales"
       }
     },
     "RoutingFormsControllerCalculateSlotsBasedOnRoutingFormResponseRequest": {
