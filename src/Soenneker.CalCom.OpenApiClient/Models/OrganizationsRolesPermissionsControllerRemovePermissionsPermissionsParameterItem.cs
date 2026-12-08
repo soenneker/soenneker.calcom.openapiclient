@@ -192,6 +192,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         OrganizationPasswordReset,
         #pragma warning restore CS1591
+        [EnumMember(Value = "organization.resetTwoFactor")]
+        #pragma warning disable CS1591
+        OrganizationResetTwoFactor,
+        #pragma warning restore CS1591
         [EnumMember(Value = "organization.editUsers")]
         #pragma warning disable CS1591
         OrganizationEditUsers,

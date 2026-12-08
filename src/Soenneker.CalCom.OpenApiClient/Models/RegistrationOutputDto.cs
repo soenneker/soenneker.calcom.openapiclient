@@ -37,6 +37,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("responses") is { } nullNodeResponses && nullNodeResponses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Responses = null;
             if (parseNode.GetChildNode("rsvpResponse") is null) { _explicitNullValueRsvpResponse = default!; _explicitNullProperties?.Remove("rsvpResponse"); }
             else if (parseNode.GetChildNode("rsvpResponse") is { } nullNodeRsvpResponse && nullNodeRsvpResponse.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RsvpResponse = null;
+            if (parseNode.GetChildNode("sessionId") is null) { _explicitNullValueSessionId = default!; _explicitNullProperties?.Remove("sessionId"); }
+            else if (parseNode.GetChildNode("sessionId") is { } nullNodeSessionId && nullNodeSessionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionId = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
@@ -115,6 +117,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>The rsvpResponse property</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoRsvpResponse? RsvpResponse { get => _explicitNullValueRsvpResponse; set { _explicitNullValueRsvpResponse = value; AdditionalData?.Remove("rsvpResponse"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rsvpResponse"); else _explicitNullProperties?.Remove("rsvpResponse"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoRsvpResponse? _explicitNullValueRsvpResponse = default!;
+        /// <summary>Series only: the session this guest registered for. Left out for a single Event&apos;s guests.</summary>
+        public Guid? SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
+        private Guid? _explicitNullValueSessionId = default!;
         /// <summary>The status property</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoStatus? _explicitNullValueStatus = default!;
@@ -141,7 +146,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "checkedInAt", n => { CheckedInAt = n.GetDateTimeOffsetValue(); } },
                 { "checkedInByUserId", n => { CheckedInByUserId = n.GetDoubleValue(); } },
@@ -153,6 +158,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "phoneNumber", n => { PhoneNumber = n.GetStringValue(); } },
                 { "responses", n => { Responses = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoResponsesProperty>(global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoResponsesProperty.CreateFromDiscriminatorValue); } },
                 { "rsvpResponse", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoRsvpResponse>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRsvpResponse = default; _explicitNullProperties?.Remove("rsvpResponse"); AdditionalData["rsvpResponse"] = unknown; } else { RsvpResponse = parsed; AdditionalData.Remove("rsvpResponse"); } } },
+                { "sessionId", n => { SessionId = n.GetGuidValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
@@ -173,6 +179,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteStringValue("phoneNumber", PhoneNumber);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoResponsesProperty>("responses", Responses);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoRsvpResponse>("rsvpResponse", RsvpResponse);
+            writer.WriteGuidValue("sessionId", SessionId);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationOutputDtoStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

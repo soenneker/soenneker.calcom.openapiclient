@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BookingsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,status*}", pathParameters)
+        public BookingsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,sessionId*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BookingsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,status*}", rawUrl)
+        public BookingsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,sessionId*,status*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns the Event&apos;s guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event&apos;s occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
+        /// Returns the Event&apos;s guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event&apos;s occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. On a series, pass `sessionId` to list one session&apos;s guests; without it the guests of every session are listed, each with its `sessionId`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.EventBookingsOutputResponseDto"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.EventBookingsOutputResponseDto>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.EventBookingsOutputResponseDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the Event&apos;s guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event&apos;s occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
+        /// Returns the Event&apos;s guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event&apos;s occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. On a series, pass `sessionId` to list one session&apos;s guests; without it the guests of every session are listed, each with its `sessionId`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
             return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings.BookingsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the Event&apos;s guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event&apos;s occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
+        /// Returns the Event&apos;s guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event&apos;s occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. On a series, pass `sessionId` to list one session&apos;s guests; without it the guests of every session are listed, each with its `sessionId`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BookingsRequestBuilderGetQueryParameters 
@@ -121,6 +121,9 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
             [QueryParameter("search")]
             public string Search { get; set; }
 #endif
+            /// <summary>Series only: the session to read or act on, from `GET /v2/events/{uuid}/sessions`. On a series, omitting it covers every session. Sending it for a single Event returns 400.</summary>
+            [QueryParameter("sessionId")]
+            public Guid? SessionId { get; set; }
             /// <summary>Filter by registration status. Separate several statuses with a comma. Defaults to confirmed guests only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.CalCom.OpenApiClient.Models;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.BySeat;
+using Soenneker.CalCom.OpenApiClient.V2.Bookings.Force;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Verification;
 using System.Collections.Generic;
@@ -24,6 +25,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.BySeat.BySeatRequestBuilder BySeat
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.BySeat.BySeatRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The force property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Force.ForceRequestBuilder Force
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Force.ForceRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The verification property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Verification.VerificationRequestBuilder Verification

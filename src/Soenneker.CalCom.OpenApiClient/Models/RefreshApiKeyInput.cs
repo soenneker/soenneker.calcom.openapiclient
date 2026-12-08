@@ -25,10 +25,11 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>For how many days is managed organization api key valid. Defaults to 30 days.</summary>
+        /// <summary>For how many days is managed organization api key valid. Defaults to 30 days. Maximum 365 days: a higher value is rejected with 400.</summary>
         public double? ApiKeyDaysValid { get => _explicitNullValueApiKeyDaysValid; set { _explicitNullValueApiKeyDaysValid = value; AdditionalData?.Remove("apiKeyDaysValid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("apiKeyDaysValid"); else _explicitNullProperties?.Remove("apiKeyDaysValid"); } }
         private double? _explicitNullValueApiKeyDaysValid = default!;
-        /// <summary>If true, organization api key never expires.</summary>
+        /// <summary>Deprecated: use apiKeyDaysValid instead. When true, the api key expires after 365 days.</summary>
+        [Obsolete("")]
         public bool? ApiKeyNeverExpires { get => _explicitNullValueApiKeyNeverExpires; set { _explicitNullValueApiKeyNeverExpires = value; AdditionalData?.Remove("apiKeyNeverExpires"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("apiKeyNeverExpires"); else _explicitNullProperties?.Remove("apiKeyNeverExpires"); } }
         private bool? _explicitNullValueApiKeyNeverExpires = default!;
         /// <summary>

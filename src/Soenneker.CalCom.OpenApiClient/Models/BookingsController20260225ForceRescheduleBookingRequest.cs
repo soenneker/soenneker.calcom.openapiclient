@@ -11,7 +11,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
     /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.RescheduleBookingInput20240813"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.RescheduleSeatedBookingInput20240813"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class BookingsController20260225RescheduleBookingRequest : IComposedTypeWrapper, IParsable
+    public partial class BookingsController20260225ForceRescheduleBookingRequest : IComposedTypeWrapper, IParsable
     , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
         // Preserve ambiguous union payloads without inventing a discriminator.
         /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
@@ -37,13 +37,13 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225RescheduleBookingRequest"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225ForceRescheduleBookingRequest"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225RescheduleBookingRequest CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225ForceRescheduleBookingRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225RescheduleBookingRequest();
+            var result = new global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225ForceRescheduleBookingRequest();
             if("RescheduleBookingInput20240813".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
@@ -54,7 +54,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10212(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10239(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10707(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10734(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             int matchingUnionBranches = 0;

@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CountsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/counts", pathParameters)
+        public CountsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/counts{?sessionId*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,39 +30,39 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CountsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/counts", rawUrl)
+        public CountsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/counts{?sessionId*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns how many of the Event&apos;s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster&apos;s tabs show them. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
+        /// Returns how many of the Event&apos;s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster&apos;s tabs show them. On a series, pass `sessionId` to count one session&apos;s guests; without it every session is counted. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto?> GetAsync(Action<RequestConfiguration<global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts.CountsRequestBuilder.CountsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto> GetAsync(Action<RequestConfiguration<global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts.CountsRequestBuilder.CountsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.RegistrationCountsOutputResponseDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns how many of the Event&apos;s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster&apos;s tabs show them. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
+        /// Returns how many of the Event&apos;s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster&apos;s tabs show them. On a series, pass `sessionId` to count one session&apos;s guests; without it every session is counted. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts.CountsRequestBuilder.CountsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts.CountsRequestBuilder.CountsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -78,6 +78,16 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts
         public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts.CountsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Counts.CountsRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Returns how many of the Event&apos;s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster&apos;s tabs show them. On a series, pass `sessionId` to count one session&apos;s guests; without it every session is counted. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class CountsRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Series only: the session to read or act on, from `GET /v2/events/{uuid}/sessions`. On a series, omitting it covers every session. Sending it for a single Event returns 400.</summary>
+            [QueryParameter("sessionId")]
+            public Guid? SessionId { get; set; }
         }
     }
 }

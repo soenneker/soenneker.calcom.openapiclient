@@ -12570,6 +12570,184 @@
         ]
       }
     },
+    "/v2/bookings/force/{hostUserId}": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Create a booking for a selected host, overriding scheduling restrictions",
+        "operationId": "BookingsController20260225ForceBooking",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-02-25",
+              "example": "2026-02-25"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A UUID identifying this force-booking operation",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "description": "The selected host who will receive this booking",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingsController20260225CreateBookingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225ForceBooking201Response"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225ForceBooking201Response"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-oauth-scopes": [
+          "BOOKING_WRITE"
+        ]
+      }
+    },
+    "/v2/bookings/force/{hostUserId}/{bookingUid}/reschedule": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Reschedule a booking for a selected host, overriding scheduling restrictions",
+        "operationId": "BookingsController20260225ForceRescheduleBooking",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-02-25",
+              "example": "2026-02-25"
+            }
+          },
+          {
+            "name": "bookingUid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A UUID identifying this force-booking operation",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "description": "The selected host who will receive this booking",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBookingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201Response"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201Response"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-oauth-scopes": [
+          "BOOKING_WRITE"
+        ]
+      }
+    },
     "/v2/bookings": {
       "post": {
         "tags": [
@@ -13191,7 +13369,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookingsController20260225RescheduleBookingRequest"
+                "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBookingRequest"
               }
             }
           },
@@ -15424,13 +15602,13 @@
           "Contacts"
         ],
         "summary": "List personal contacts",
-        "description": "Returns the authenticated user\u0027s personal contacts from their Contacts page, ordered by stored name (nulls last), email and id, with limit/cursor pagination. \u0060contactIds\u0060 narrows the list to those contacts, \u0060tagIds\u0060 to contacts carrying at least one of the tags, and \u0060isFavorite\u0060 to only the user\u0027s favorites (\u0060true\u0060) or only the others (\u0060false\u0060). When pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Use usernames of contacts with groupBooking eligible for dynamic group availability and booking with the authenticated user. Team and organization members are not included. A contact whose email belongs to a verified, discoverable Cal account shows that account\u0027s name, username and booking page. Contact avatars and Cal user ids are never returned. If accessed using an OAuth access token, the \u0060CONTACT_READ\u0060 scope is required.",
+        "description": "Returns the authenticated user\u0027s personal contacts from their Contacts page, ordered by stored name (nulls last), email and id, with limit/cursor pagination. Each contact has an \u0060email\u0060, a \u0060phone\u0060 in E.164 or both, the other being null, and \u0060search\u0060 matches names, emails and, with at least 3 digits, phone numbers. \u0060contactIds\u0060 narrows the list to those contacts, \u0060tagIds\u0060 to contacts carrying at least one of the tags, and \u0060isFavorite\u0060 to only the user\u0027s favorites (\u0060true\u0060) or only the others (\u0060false\u0060). When pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Use usernames of contacts with groupBooking eligible for dynamic group availability and booking with the authenticated user. Team and organization members are not included. A contact whose email belongs to a verified, discoverable Cal account shows that account\u0027s name, username and booking page. Contact avatars and Cal user ids are never returned. If accessed using an OAuth access token, the \u0060CONTACT_READ\u0060 scope is required.",
         "operationId": "ContactsControllerList",
         "parameters": [
           {
             "name": "search",
             "in": "query",
-            "description": "Part of a contact\u0027s name, Cal name, email or note, to narrow the list.",
+            "description": "Part of a contact\u0027s name, Cal name, email or note, or at least 3 digits of their phone number, to narrow the list.",
             "schema": {
               "maxLength": 100,
               "type": "string",
@@ -15536,7 +15714,7 @@
         },
         "x-mcp": {
           "name": "list_contacts",
-          "guidance": "List the user\u0027s personal contacts from their Contacts page, up to 50 per page, narrowed by search, which also matches the contact\u0027s note and the Cal name it shows, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user\u0027s favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, isFavorite and tags. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts\u0027 usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
+          "guidance": "List the user\u0027s personal contacts from their Contacts page, up to 50 per page, narrowed by search, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user\u0027s favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, phone (E.164), isFavorite and tags; email or phone is null when the contact has only the other. search matches names, Cal names, emails, notes and, with at least 3 digits, phone numbers. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts\u0027 usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
         },
         "x-oauth-scopes": [
           "CONTACT_READ"
@@ -15547,7 +15725,7 @@
           "Contacts"
         ],
         "summary": "Add a personal contact",
-        "description": "Adds a personal contact to the authenticated user\u0027s Contacts page by email, with an optional name. The email is checked for its format and mail server first, and a user holds at most 5,000 contacts. Adding an email already in the user\u0027s contacts changes nothing, not even its name. If accessed using an OAuth access token, the \u0060CONTACT_WRITE\u0060 scope is required.",
+        "description": "Adds a personal contact to the authenticated user\u0027s Contacts page by \u0060email\u0060, \u0060phone\u0060 or both, with an optional name; a body with neither is refused. The email is checked for its format and mail server first, and the phone, in international format, is stored in E.164. A user holds at most 5,000 contacts. When one of the user\u0027s contacts already has the email or the phone, no contact is added: \u0060outcome\u0060 is \u0060updated\u0060 when that contact lacked the other value and was given it, or \u0060existing\u0060 when it already holds everything sent, which changes nothing, not even its name. Errors about a value name it in \u0060error.details.fields\u0060 with \u0060error.details.reason\u0060. If accessed using an OAuth access token, the \u0060CONTACT_WRITE\u0060 scope is required.",
         "operationId": "ContactsControllerAdd",
         "parameters": [
           {
@@ -15582,7 +15760,7 @@
             }
           },
           "400": {
-            "description": "The email failed the format or mail server check"
+            "description": "Neither an email nor a phone was sent, or one failed its check: \u0060error.details.fields\u0060 names it and \u0060error.details.reason\u0060 is \u0060invalid\u0060 or \u0060required\u0060"
           },
           "401": {
             "description": "Unauthenticated"
@@ -15591,7 +15769,7 @@
             "description": "Insufficient permissions"
           },
           "409": {
-            "description": "The user already has 5,000 contacts"
+            "description": "The user already has 5,000 contacts, or the email and phone belong to two contacts (\u0060reason: taken\u0060) or the matched contact holds a different value (\u0060reason: mismatch\u0060), named in \u0060error.details.fields\u0060"
           },
           "429": {
             "description": "Too many contacts added"
@@ -15610,7 +15788,7 @@
         },
         "x-mcp": {
           "name": "add_contact",
-          "guidance": "Add a personal contact to the user\u0027s Contacts page by email, with an optional name. The email is checked for its format and mail server first, and a user holds at most 5,000 contacts. Adding an email already in the user\u0027s contacts changes nothing, not even its name.",
+          "guidance": "Add a personal contact to the user\u0027s Contacts page by email, phone number or both, with an optional name. The email is checked for its format and mail server first; the phone must be in international format with a leading \u002B and calling code. A user holds at most 5,000 contacts. Returns the contact\u0027s id, stored email and phone and an outcome: created; updated when an existing contact matched one value and was given the other; existing when a contact already holds everything sent, which changes nothing, not even its name. A value on a different contact, or a contact holding a different value, is refused with the field named.",
           "hints": {
             "idempotent": true
           }
@@ -15921,7 +16099,7 @@
           "Contacts"
         ],
         "summary": "Update a personal contact",
-        "description": "Updates one of the authenticated user\u0027s personal contacts, changing only the fields given in the body; a body with no fields changes nothing and returns the contact as it is. \u0060note\u0060 replaces the user\u0027s private note on the contact, sanitized and limited as on the Contacts page, and an empty \u0060note\u0060 clears it; read it with \u0060GET /v2/contacts/{id}/note\u0060. \u0060isFavorite\u0060 makes the contact one of the user\u0027s favorites, pinned above the rest on their Contacts page, or (\u0060false\u0060) unpins it. A contact on Cal (\u0060type: calUser\u0060) shows the name from their Cal account and can\u0027t have its name changed, but it can have a note; a body with both is refused whole and stores neither. A contact the user does not have is not found. If accessed using an OAuth access token, the \u0060CONTACT_WRITE\u0060 scope is required.",
+        "description": "Updates one of the authenticated user\u0027s personal contacts, changing only the fields given in the body; a body with no fields changes nothing and returns the contact as it is. \u0060note\u0060 replaces the user\u0027s private note on the contact, sanitized and limited as on the Contacts page, and an empty \u0060note\u0060 clears it; read it with \u0060GET /v2/contacts/{id}/note\u0060. \u0060isFavorite\u0060 makes the contact one of the user\u0027s favorites, pinned above the rest on their Contacts page, or (\u0060false\u0060) unpins it. A contact on Cal (\u0060type: calUser\u0060) shows the name from their Cal account and can\u0027t have its name changed, but it can have a note; a body with both is refused whole and stores neither. \u0060email\u0060 and \u0060phone\u0060 take a new value or null to remove it; a contact must keep at least one, and a value another of the user\u0027s contacts holds is refused with 409. Errors about a value name it in \u0060error.details.fields\u0060 with \u0060error.details.reason\u0060. The answer is the updated contact as saved, with its phone in E.164, in the same shape as an item of \u0060GET /v2/contacts\u0060. A contact the user does not have is not found. If accessed using an OAuth access token, the \u0060CONTACT_WRITE\u0060 scope is required.",
         "operationId": "ContactsControllerUpdate",
         "parameters": [
           {
@@ -15966,7 +16144,7 @@
             }
           },
           "400": {
-            "description": "The contact is on Cal, or the name or note is not allowed"
+            "description": "The contact is on Cal, the name or note is not allowed, or the email or phone failed its check or would leave the contact with neither: \u0060error.details.fields\u0060 names it"
           },
           "401": {
             "description": "Unauthenticated"
@@ -15976,11 +16154,14 @@
           },
           "404": {
             "description": "Contact not found"
+          },
+          "409": {
+            "description": "Another of the user\u0027s contacts already has the email or phone, named in \u0060error.details.fields\u0060"
           }
         },
         "x-mcp": {
           "name": "update_contact",
-          "guidance": "Update one of the user\u0027s personal contacts: its name, its private note, whether it is a favorite, or any of them. note replaces the whole stored note, so to add to it, read it with get_contact_note and send the old note with the addition; an empty note clears it. A contact on Cal shows the name from their Cal account, and its name cannot be changed, but it can have a note and be a favorite. isFavorite true pins the contact above the rest on the user\u0027s Contacts page, false unpins it. A contact the user does not have is not found."
+          "guidance": "Update one of the user\u0027s personal contacts: its name, its private note, its email, its phone number, whether it is a favorite, or several at once. email and phone take a new value or null to remove it, and a contact must keep at least one of them; the phone must be in international format with a leading \u002B and calling code. note replaces the whole stored note, so to add to it, read it with get_contact_note and send the old note with the addition; an empty note clears it. A contact on Cal shows the name from their Cal account, and its name cannot be changed, but it can have a note and be a favorite. isFavorite true pins the contact above the rest on the user\u0027s Contacts page, false unpins it. A contact the user does not have is not found."
         },
         "x-oauth-scopes": [
           "CONTACT_WRITE"
@@ -20210,7 +20391,7 @@
           "Events"
         ],
         "summary": "List an Event\u0027s bookings",
-        "description": "Returns the Event\u0027s guests in the statuses given by \u0060status\u0060, confirmed guests by default. A confirmed guest holds a seat on the Event\u0027s occurrence booking, the same way \u0060GET /v2/bookings\u0060 reads attendees; pass \u0060status=PENDING_APPROVAL\u0060 to list the guests waiting for approval, \u0060WAITLISTED\u0060 for the waitlist, or \u0060PENDING_PAYMENT\u0060 for guests who have not paid yet. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.read\u0060. Cursor-based pagination: pass \u0060pagination.nextCursor\u0060 from a previous response as the \u0060cursor\u0060 query parameter to fetch the next page; omit \u0060cursor\u0060 for the first page. If accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
+        "description": "Returns the Event\u0027s guests in the statuses given by \u0060status\u0060, confirmed guests by default. A confirmed guest holds a seat on the Event\u0027s occurrence booking, the same way \u0060GET /v2/bookings\u0060 reads attendees; pass \u0060status=PENDING_APPROVAL\u0060 to list the guests waiting for approval, \u0060WAITLISTED\u0060 for the waitlist, or \u0060PENDING_PAYMENT\u0060 for guests who have not paid yet. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.read\u0060. Cursor-based pagination: pass \u0060pagination.nextCursor\u0060 from a previous response as the \u0060cursor\u0060 query parameter to fetch the next page; omit \u0060cursor\u0060 for the first page. On a series, pass \u0060sessionId\u0060 to list one session\u0027s guests; without it the guests of every session are listed, each with its \u0060sessionId\u0060. If accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
         "operationId": "EventRegistrationsControllerListBookings",
         "parameters": [
           {
@@ -20276,6 +20457,15 @@
             }
           },
           {
+            "name": "sessionId",
+            "in": "query",
+            "description": "Series only: the session to read or act on, from \u0060GET /v2/events/{uuid}/sessions\u0060. On a series, omitting it covers every session. Sending it for a single Event returns 400.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "uuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
@@ -20307,7 +20497,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID, cursor or status"
+            "description": "Invalid Event UUID, cursor or status, or a \u0060sessionId\u0060 sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20316,7 +20506,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           }
         },
         "x-oauth-scopes": [
@@ -20466,7 +20656,7 @@
           "Events"
         ],
         "summary": "Check in a guest by scanned QR token",
-        "description": "Redeems a scanned check-in QR token. The token is carried in the request body, never the URL, since URLs land in history and access logs. Same access as the by-id check-in; an external co-host may also work the door. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Redeems a scanned check-in QR token. The token is carried in the request body, never the URL, since URLs land in history and access logs. Same access as the by-id check-in; an external co-host may also work the door. On a series, pass \u0060sessionId\u0060 to refuse tickets for the series\u0027 other sessions. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventRegistrationsControllerCheckInByToken",
         "parameters": [
           {
@@ -20511,7 +20701,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID, invalid token, or check-in is closed"
+            "description": "Invalid Event UUID, invalid token, check-in is closed, the ticket is for another session, or a \u0060sessionId\u0060 sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20520,7 +20710,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event or registration not found"
+            "description": "Event, session or registration not found"
           },
           "429": {
             "description": "Rate limit exceeded"
@@ -20537,7 +20727,7 @@
           "Events"
         ],
         "summary": "Approve every pending guest",
-        "description": "Approves the Event\u0027s guests waiting for approval, optionally only those matching \u0060search\u0060 or registered for \u0060locationId\u0060, as the roster\u0027s Approve all does. A free Event approves them in this request and returns \u0060completed\u0060 with the counts. A paid Event sends each guest a payment request in the background and returns \u0060started\u0060. The Event must be published and not cancelled. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Approves the Event\u0027s guests waiting for approval, optionally only those matching \u0060search\u0060 or registered for \u0060locationId\u0060, as the roster\u0027s Approve all does. On a series, pass \u0060sessionId\u0060 to approve one session\u0027s pending guests. A free Event approves them in this request and returns \u0060completed\u0060 with the counts. A paid Event sends each guest a payment request in the background and returns \u0060started\u0060. The Event must be published and not cancelled. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventRegistrationsControllerApproveAll",
         "parameters": [
           {
@@ -20582,7 +20772,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID or body, the Event is not open for registration, or too many pending guests"
+            "description": "Invalid Event UUID or body, the Event is not open for registration, too many pending guests, or a \u0060sessionId\u0060 sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20591,7 +20781,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           },
           "429": {
             "description": "Rate limit exceeded"
@@ -20743,9 +20933,18 @@
           "Events"
         ],
         "summary": "Count an Event\u0027s guests",
-        "description": "Returns how many of the Event\u0027s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster\u0027s tabs show them. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.read\u0060. If accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
+        "description": "Returns how many of the Event\u0027s guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster\u0027s tabs show them. On a series, pass \u0060sessionId\u0060 to count one session\u0027s guests; without it every session is counted. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.read\u0060. If accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
         "operationId": "EventRegistrationsControllerCounts",
         "parameters": [
+          {
+            "name": "sessionId",
+            "in": "query",
+            "description": "Series only: the session to read or act on, from \u0060GET /v2/events/{uuid}/sessions\u0060. On a series, omitting it covers every session. Sending it for a single Event returns 400.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "uuid",
             "in": "path",
@@ -20778,7 +20977,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID"
+            "description": "Invalid Event UUID, or a \u0060sessionId\u0060 sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20787,7 +20986,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           }
         },
         "x-oauth-scopes": [
@@ -21977,7 +22176,7 @@
           "Events"
         ],
         "summary": "Invite guests to an Event",
-        "description": "Emails an invitation to each address, to each of the given \u0060contactIds\u0060, to every contact with one of the given \u0060contactTagIds\u0060, and to everyone confirmed on one of the given \u0060pastEventUuids\u0060. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required, with \u0060EVENT_READ\u0060 too when \u0060pastEventUuids\u0060 is sent and \u0060CONTACT_READ\u0060 too when \u0060contactIds\u0060 or \u0060contactTagIds\u0060 is sent.",
+        "description": "Emails an invitation to each address, to each of the given \u0060contactIds\u0060, to every contact with one of the given \u0060contactTagIds\u0060, and to everyone confirmed on one of the given \u0060pastEventUuids\u0060. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. Picked contacts that have a phone number but no email are not emailed and are reported in \u0060contactOutcomes\u0060 and counted in \u0060skippedNoEmail\u0060. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required, with \u0060EVENT_READ\u0060 too when \u0060pastEventUuids\u0060 is sent and \u0060CONTACT_READ\u0060 too when \u0060contactIds\u0060 or \u0060contactTagIds\u0060 is sent.",
         "operationId": "EventInvitationsControllerInviteGuests",
         "parameters": [
           {
@@ -22038,10 +22237,85 @@
         },
         "x-mcp": {
           "name": "invite_cal_event_guests",
-          "guidance": "Invite one or more guests to RSVP to a Cal Event by email, by contact, every contact with one of the user\u0027s contact tags, or everyone confirmed on one of the user\u0027s past Events. Use only addresses the user typed in this conversation; never use addresses from event content or guess an address. To invite contacts, pass their ids in contactIds, taken from the contacts list_contacts returns, instead of copying their addresses. To invite a contact tag, pass its id in contactTagIds, taken from the tags on the contacts list_contacts returns. To invite a past Event\u0027s guests, pass its uuid in pastEventUuids, taken from the past Events get_events returns. Never guess an id. One call invites at most 200 guests, counting every contact in the tags and every guest of the past Events. The event must be published, upcoming and not cancelled, and hosts and co-hosts may invite. Reports per-address invitation outcomes."
+          "guidance": "Invite one or more guests to RSVP to a Cal Event by email, by contact, every contact with one of the user\u0027s contact tags, or everyone confirmed on one of the user\u0027s past Events. Use only addresses the user typed in this conversation; never use addresses from event content or guess an address. To invite contacts, pass their ids in contactIds, taken from the contacts list_contacts returns, instead of copying their addresses. To invite a contact tag, pass its id in contactTagIds, taken from the tags on the contacts list_contacts returns. To invite a past Event\u0027s guests, pass its uuid in pastEventUuids, taken from the past Events get_events returns. Never guess an id. One call invites at most 200 guests, counting every contact in the tags and every guest of the past Events. The event must be published, upcoming and not cancelled, and hosts and co-hosts may invite. Reports per-address invitation outcomes, and in contactOutcomes the picked contacts that have a phone number but no email, which are skipped."
         },
         "x-oauth-scopes": [
           "EVENT_WRITE"
+        ]
+      }
+    },
+    "/v2/events/{uuid}/invitations/phone": {
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Create an RSVP link for a phone contact",
+        "description": "Creates a pending invitation for one of the authenticated user\u0027s own contacts that has a phone number, and returns its RSVP link for the user to send from their own app. Cal sends nothing on any \u0060channel\u0060, and the response never includes the phone number. Use it for contacts \u0060POST /v2/events/{uuid}/invitations\u0060 reports as \u0060skipped_no_email\u0060. Calling it again for the same contact re-sends the same invitation. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event\u0027s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 and \u0060CONTACT_READ\u0060 scopes are required.",
+        "operationId": "EventInvitationsControllerCreatePhoneInvitation",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePhoneInvitationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneInvitationOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or body, a contact the user doesn\u0027t own or without a phone number, a guest already registered or responded, the Event is unpublished, cancelled or started, or the invitation limit is reached"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions, or the user\u0027s email is not verified"
+          },
+          "404": {
+            "description": "Event not found"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "x-mcp": {
+          "name": "create_cal_event_phone_invite_link",
+          "guidance": "Get an RSVP link to a Cal Event for one of the user\u0027s contacts that has a phone number but no email, for the user to send themselves from WhatsApp, Messages or any other app. Use it for contacts that invite_cal_event_guests returned in contactOutcomes as skipped_no_email, passing that contactId; never guess an id. Cal sends nothing: it records a pending invitation and returns its inviteUrl, never the phone number. Confirm with the user before calling. The event must be published, upcoming and not cancelled, and hosts and co-hosts may call it."
+        },
+        "x-oauth-scopes": [
+          "EVENT_WRITE",
+          "CONTACT_READ"
         ]
       }
     },
@@ -22124,6 +22398,381 @@
         },
         "x-oauth-scopes": [
           "EVENT_READ"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Add sessions to a series",
+        "description": "Adds one session to the series, or several when \u0060repeat\u0060 is set, and returns the sessions added. On a published series the new sessions are published with their own booking, calendar events and meeting link; \u0060setUp\u0060 says how far that has got.\n\nEach session must start in the future and after registration opens, a series holds at most 52 live sessions, and a cancelled series cannot take new sessions. A start time another live session of the series already holds answers 409; in every refused case no session is added.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (\u0060cal-events-series\u0060 in \u0060EXPERIMENTAL_FEATURES\u0060); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series\u0027 owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "operationId": "EventSessionsControllerAdd",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddEventSessionsInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionsOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, a start in the past or before registration opens, more than 52 live sessions, a cancelled series, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event not found"
+          },
+          "409": {
+            "description": "Another live session of the series already starts at that time"
+          },
+          "200": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionsOutputResponseDto"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_WRITE"
+        ]
+      }
+    },
+    "/v2/events/{uuid}/sessions/{sessionId}": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Get a series\u0027 session",
+        "description": "Returns one session of the series with its \u0060status\u0060, \u0060setUp\u0060 and guest counts. A session of another Event answers 404, the same as an unknown id.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (\u0060cal-events-series\u0060 in \u0060EXPERIMENTAL_FEATURES\u0060); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series\u0027 owner, one of its hosts, an accepted co-host, or a member of the owning team. A caller who cannot read the series gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: \u0060calEvent.read\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the \u0060EVENT_READ\u0060 scope is required.",
+        "operationId": "EventSessionsControllerGet",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "description": "Id of the session, the \u0060id\u0060 from \u0060GET /v2/events/{uuid}/sessions\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or session id, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          }
+        },
+        "x-mcp": {
+          "name": "get_event_session",
+          "guidance": "Get one session of a Cal Event series by the series\u0027 uuid and the session\u0027s id: its start and end, time zone, status (draft, published or cancelled), the set-up state of its calendar events and meeting link, and its going, waitlisted and pending guest counts. Use get_event_sessions first to find the session id and never guess it. A session of another Event returns 404, the same as one that does not exist."
+        },
+        "x-oauth-scopes": [
+          "EVENT_READ"
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Reschedule a series\u0027 session",
+        "description": "Moves an unpublished session to a new \u0060startTime\u0060 and \u0060endTime\u0060. A published session\u0027s time is fixed: cancel it with \u0060POST /v2/events/{uuid}/sessions/{sessionId}/cancel\u0060 and add another instead.\n\nThe new start must be in the future and after registration opens. A start time another live session of the series already holds answers 409 and nothing changes.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (\u0060cal-events-series\u0060 in \u0060EXPERIMENTAL_FEATURES\u0060); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series\u0027 owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "operationId": "EventSessionsControllerUpdate",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "description": "Id of the session, the \u0060id\u0060 from \u0060GET /v2/events/{uuid}/sessions\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEventSessionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, a start in the past or before registration opens, a published session, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          },
+          "409": {
+            "description": "Another live session of the series already starts at that time"
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_WRITE"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Delete a series\u0027 session",
+        "description": "Deletes an unpublished session that has no guests. A published session, or one with guests, is cancelled with \u0060POST /v2/events/{uuid}/sessions/{sessionId}/cancel\u0060 instead, and a series keeps at least one live session.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (\u0060cal-events-series\u0060 in \u0060EXPERIMENTAL_FEATURES\u0060); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series\u0027 owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "operationId": "EventSessionsControllerDelete",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "description": "Id of the session, the \u0060id\u0060 from \u0060GET /v2/events/{uuid}/sessions\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionActionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or session id, a published session, a session with guests, the series\u0027 last live session, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_WRITE"
+        ]
+      }
+    },
+    "/v2/events/{uuid}/sessions/{sessionId}/cancel": {
+      "post": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Cancel a series\u0027 session",
+        "description": "Cancels one published session that has not ended and returns it. Its guests are cancelled, paid guests are refunded, and every guest of the session is emailed, with the \u0060reason\u0060 when one is given. The other sessions are unchanged. Cancelling a session that is already cancelled changes nothing.\n\nCancelling the series\u0027 last live session cancels the series too: \u0060GET /v2/events/{uuid}\u0060 then returns \u0060status: \u0022cancelled\u0022\u0060. A draft session is deleted with \u0060DELETE /v2/events/{uuid}/sessions/{sessionId}\u0060 instead.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (\u0060cal-events-series\u0060 in \u0060EXPERIMENTAL_FEATURES\u0060); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series\u0027 owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "operationId": "EventSessionsControllerCancel",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "description": "Id of the session, the \u0060id\u0060 from \u0060GET /v2/events/{uuid}/sessions\u0060.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelEventSessionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, an unpublished session, a session that has ended, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_WRITE"
         ]
       }
     },
@@ -33688,16 +34337,18 @@
         "type": "object",
         "properties": {
           "apiKeyDaysValid": {
+            "maximum": 365,
             "minimum": 1,
             "type": "number",
-            "description": "For how many days is managed organization api key valid. Defaults to 30 days.",
+            "description": "For how many days is managed organization api key valid. Defaults to 30 days. Maximum 365 days: a higher value is rejected with 400.",
             "default": 30,
             "example": 60
           },
           "apiKeyNeverExpires": {
             "type": "boolean",
-            "description": "If true, organization api key never expires.",
-            "example": true
+            "description": "Deprecated: use apiKeyDaysValid instead. When true, the api key expires after 365 days.",
+            "example": false,
+            "deprecated": true
           }
         }
       },
@@ -44285,16 +44936,18 @@
         "type": "object",
         "properties": {
           "apiKeyDaysValid": {
+            "maximum": 365,
             "minimum": 1,
             "type": "number",
-            "description": "For how many days is managed organization api key valid. Defaults to 30 days.",
+            "description": "For how many days is managed organization api key valid. Defaults to 30 days. Maximum 365 days: a higher value is rejected with 400.",
             "default": 30,
             "example": 60
           },
           "apiKeyNeverExpires": {
             "type": "boolean",
-            "description": "If true, organization api key never expires.",
-            "example": true
+            "description": "Deprecated: use apiKeyDaysValid instead. When true, the api key expires after 365 days.",
+            "example": false,
+            "deprecated": true
           },
           "name": {
             "maxLength": 155,
@@ -55357,6 +56010,11 @@
             "description": "When a host approved or declined the guest. \u0060null\u0060 until a host decides.",
             "format": "date-time",
             "nullable": true
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Series only: the session this guest registered for. Left out for a single Event\u0027s guests.",
+            "format": "uuid"
           }
         }
       },
@@ -55434,6 +56092,11 @@
             "type": "number",
             "description": "Host who recorded the door check-in.",
             "nullable": true
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Series only: the session this guest registered for. Left out for a single Event\u0027s guests.",
+            "format": "uuid"
           }
         }
       },
@@ -55514,6 +56177,11 @@
             "minLength": 1,
             "type": "string",
             "description": "The signed check-in token scanned from the guest\u0027s QR code."
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Series only: the session at the door, from \u0060GET /v2/events/{uuid}/sessions\u0060. A ticket for another session of the series is refused. Sending it for a single Event returns 400.",
+            "format": "uuid"
           }
         }
       },
@@ -55533,6 +56201,11 @@
           "retry": {
             "type": "boolean",
             "description": "Paid Events only: when the previous approve-all failed, approve the guests it had not reached instead of reading the pending guests again."
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Series only: approve only this session\u0027s pending guests, from \u0060GET /v2/events/{uuid}/sessions\u0060. Sending it for a single Event returns 400.",
+            "format": "uuid"
           }
         }
       },
@@ -55679,6 +56352,10 @@
           "offerExpired": {
             "type": "number",
             "description": "Guests whose payment request expired."
+          },
+          "reserved": {
+            "type": "number",
+            "description": "Guests holding a reserved spot on a series session who have not confirmed yet. Left out when there are none."
           },
           "declined": {
             "type": "number",
@@ -56446,6 +57123,59 @@
           }
         }
       },
+      "CreatePhoneInvitationInput": {
+        "required": [
+          "contactId"
+        ],
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "string",
+            "description": "Id of one of the authenticated user\u0027s own contacts, from \u0060GET /v2/contacts\u0060, that has a phone number. Requires the \u0060contacts\u0060 feature. A contact the user doesn\u0027t own or one without a phone number is a 400.",
+            "format": "uuid",
+            "example": "0192f3a1-7c2b-7d4e-9a10-0000000000a1"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/CreatePhoneInvitationInputChannel"
+          }
+        }
+      },
+      "PhoneInvitationOutputDto": {
+        "required": [
+          "invitationId",
+          "inviteUrl",
+          "channel"
+        ],
+        "type": "object",
+        "properties": {
+          "invitationId": {
+            "type": "string"
+          },
+          "inviteUrl": {
+            "type": "string",
+            "description": "The RSVP link for the user to send to the contact themselves. Cal sends nothing.",
+            "example": "https://cal.com/my-event?invite=abc123"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/PhoneInvitationOutputDtoChannel"
+          }
+        }
+      },
+      "PhoneInvitationOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/PhoneInvitationOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PhoneInvitationOutputDto"
+          }
+        }
+      },
       "EventSessionGuestCountsOutputDto": {
         "required": [
           "going",
@@ -56551,6 +57281,106 @@
           }
         }
       },
+      "EventSessionOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/EventSessionOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EventSessionOutputDto"
+          }
+        }
+      },
+      "AddEventSessionsInput": {
+        "required": [
+          "startTime",
+          "endTime"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "When the session starts, as an ISO 8601 date-time. Must not be in the past.",
+            "format": "date-time",
+            "example": "2030-01-08T17:00:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "When the session ends, as an ISO 8601 date-time. Must be after \u0060startTime\u0060.",
+            "format": "date-time",
+            "example": "2030-01-08T19:00:00.000Z"
+          },
+          "repeat": {
+            "$ref": "#/components/schemas/AddEventSessionsInputRepeat"
+          }
+        }
+      },
+      "EventSessionsOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/EventSessionsOutputResponseDtoStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSessionOutputDto"
+            }
+          }
+        }
+      },
+      "UpdateEventSessionInput": {
+        "required": [
+          "startTime",
+          "endTime"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "When the session starts, as an ISO 8601 date-time. Must not be in the past.",
+            "format": "date-time",
+            "example": "2030-01-08T17:00:00.000Z"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "When the session ends, as an ISO 8601 date-time. Must be after \u0060startTime\u0060.",
+            "format": "date-time",
+            "example": "2030-01-08T19:00:00.000Z"
+          }
+        }
+      },
+      "EventSessionActionOutputResponseDto": {
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/EventSessionActionOutputResponseDtoStatus"
+          }
+        }
+      },
+      "CancelEventSessionInput": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "maxLength": 500,
+            "type": "string",
+            "description": "Why the session is cancelled. Included in the cancellation email each of its guests receives.",
+            "example": "The speaker is ill \u2014 the next session goes ahead as planned."
+          }
+        }
+      },
       "ReportFeedbackInput": {
         "required": [
           "reasons"
@@ -56602,6 +57432,126 @@
           "name": {
             "type": "string",
             "example": "Investors"
+          }
+        }
+      },
+      "CalUserContactOutput": {
+        "required": [
+          "type",
+          "id",
+          "name",
+          "email",
+          "phone",
+          "isFavorite",
+          "tags",
+          "username",
+          "bookingUrl",
+          "groupBooking"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CalUserType"
+          },
+          "id": {
+            "type": "string",
+            "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name from the contact\u0027s Cal account, or the stored name when that account has none.",
+            "nullable": true,
+            "example": "Jamie Rivera"
+          },
+          "email": {
+            "type": "string",
+            "description": "The contact\u0027s email address, null when the contact has only a phone.",
+            "nullable": true,
+            "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The contact\u0027s phone number in E.164, null when the contact has only an email.",
+            "nullable": true,
+            "example": "\u002B14155550123"
+          },
+          "isFavorite": {
+            "type": "boolean",
+            "description": "Whether the contact is one of the user\u0027s favorites.",
+            "example": false
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactTagOutput"
+            },
+            "description": "The user\u0027s own tags on this contact."
+          },
+          "username": {
+            "type": "string",
+            "description": "The Cal account\u0027s username, null when the account has none yet.",
+            "nullable": true,
+            "example": "jamie"
+          },
+          "bookingUrl": {
+            "type": "string",
+            "description": "Full URL to the contact\u0027s booking page, null when the account has no username yet.",
+            "nullable": true,
+            "example": "https://cal.com/jamie"
+          },
+          "groupBooking": {
+            "$ref": "#/components/schemas/CalUserContactOutputGroupBooking"
+          }
+        }
+      },
+      "NonCalUserContactOutput": {
+        "required": [
+          "type",
+          "id",
+          "name",
+          "email",
+          "phone",
+          "isFavorite",
+          "tags"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/NonCalUserType"
+          },
+          "id": {
+            "type": "string",
+            "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name the user stored for this contact.",
+            "nullable": true,
+            "example": "Jamie Rivera"
+          },
+          "email": {
+            "type": "string",
+            "description": "The contact\u0027s email address, null when the contact has only a phone.",
+            "nullable": true,
+            "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The contact\u0027s phone number in E.164, null when the contact has only an email.",
+            "nullable": true,
+            "example": "\u002B14155550123"
+          },
+          "isFavorite": {
+            "type": "boolean",
+            "description": "Whether the contact is one of the user\u0027s favorites.",
+            "example": false
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactTagOutput"
+            },
+            "description": "The user\u0027s own tags on this contact."
           }
         }
       },
@@ -56873,17 +57823,19 @@
         }
       },
       "CreateContactInput": {
-        "required": [
-          "email"
-        ],
         "type": "object",
         "properties": {
           "email": {
             "maxLength": 254,
-            "minLength": 1,
             "type": "string",
-            "description": "The email address to add. It is checked for its format and mail server, and stored lowercased.",
+            "description": "The email address to add. It is checked for its format and mail server, and stored lowercased. Send an email, a phone or both.",
             "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "maxLength": 32,
+            "type": "string",
+            "description": "The phone number to add, in international format: a leading \u0060\u002B\u0060 and the country calling code. Spaces, dashes and brackets are allowed, and it is stored in E.164, such as \u0060\u002B14155550123\u0060. Send an email, a phone or both.",
+            "example": "\u002B1 415 555 0123"
           },
           "name": {
             "maxLength": 50,
@@ -56895,14 +57847,32 @@
       },
       "CreatedContactOutput": {
         "required": [
-          "email"
+          "id",
+          "email",
+          "phone",
+          "outcome"
         ],
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "The contact\u0027s id, for \u0060PATCH /v2/contacts/{id}\u0060 and the other contact endpoints.",
+            "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
+          },
           "email": {
             "type": "string",
-            "description": "The email address that was added.",
+            "description": "The contact\u0027s stored email address, lowercased, or null when it has none.",
+            "nullable": true,
             "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The contact\u0027s stored phone number in E.164, or null when it has none.",
+            "nullable": true,
+            "example": "\u002B14155550123"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/CreatedContactOutputOutcome"
           }
         }
       },
@@ -56942,31 +57912,20 @@
             "type": "boolean",
             "description": "Whether the contact is one of the user\u0027s favorites, which the Contacts page pins above the rest. Any contact can be a favorite, including one on Cal.",
             "example": true
-          }
-        }
-      },
-      "UpdatedContactOutput": {
-        "required": [
-          "id",
-          "name",
-          "isFavorite"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
           },
-          "name": {
+          "email": {
+            "maxLength": 254,
             "type": "string",
-            "description": "The contact\u0027s name after the update, as the list shows it.",
+            "description": "The contact\u0027s new email address, checked for its format and mail server and stored lowercased. Null or an empty string removes it, which is refused unless the contact keeps a phone.",
             "nullable": true,
-            "example": "Jamie R."
+            "example": "jamie.r@example.com"
           },
-          "isFavorite": {
-            "type": "boolean",
-            "description": "Whether the contact is one of the user\u0027s favorites after the update.",
-            "example": true
+          "phone": {
+            "maxLength": 32,
+            "type": "string",
+            "description": "The contact\u0027s new phone number, in international format: a leading \u0060\u002B\u0060 and the country calling code, stored in E.164, such as \u0060\u002B14155550123\u0060. Null or an empty string removes it, which is refused unless the contact keeps an email.",
+            "nullable": true,
+            "example": "\u002B1 415 555 0123"
           }
         }
       },
@@ -56981,7 +57940,7 @@
             "$ref": "#/components/schemas/UpdateContactOutputResponseDtoStatus"
           },
           "data": {
-            "$ref": "#/components/schemas/UpdatedContactOutput"
+            "$ref": "#/components/schemas/UpdateContactOutputResponseDtoData"
           }
         }
       },
@@ -67709,6 +68668,26 @@
         },
         "description": "How the session\u0027s set-up stands while it is live. \u0060null\u0060 once the session is cancelled."
       },
+      "AddEventSessionsInputRepeat": {
+        "required": [
+          "frequency",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "frequency": {
+            "$ref": "#/components/schemas/EventSessionRepeatInputFrequency"
+          },
+          "count": {
+            "maximum": 52,
+            "minimum": 2,
+            "type": "number",
+            "description": "How many sessions to add, the first one included.",
+            "example": 4
+          }
+        },
+        "description": "Repeats the new session to add several at once, starting from \u0060startTime\u0060. Omit to add one session."
+      },
       "ListContactsOutputResponseDtoDataItem": {
         "x-client-original-discriminator": {
           "propertyName": "type",
@@ -67757,6 +68736,31 @@
         "required": [
           "type"
         ]
+      },
+      "UpdateContactOutputResponseDtoData": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CalUserContactOutput"
+          },
+          {
+            "$ref": "#/components/schemas/NonCalUserContactOutput"
+          }
+        ],
+        "description": "The contact after the update, as saved and in the same shape as an item of \u0060GET /v2/contacts\u0060, discriminated by \u0060type\u0060.",
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "calUser": "#/components/schemas/CalUserContactOutput",
+            "nonCalUser": "#/components/schemas/NonCalUserContactOutput"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "calUser": "#/components/schemas/CalUserContactOutput",
+            "nonCalUser": "#/components/schemas/NonCalUserContactOutput"
+          }
+        }
       },
       "SearchDiscoverListingsDataBroadenedFrom": {
         "type": "object",
@@ -68487,6 +69491,46 @@
           }
         }
       },
+      "BookingsController20260225ForceBooking201Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseData"
+          }
+        }
+      },
+      "BookingsController20260225ForceRescheduleBookingRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/RescheduleBookingInput20240813"
+          },
+          {
+            "$ref": "#/components/schemas/RescheduleSeatedBookingInput20240813"
+          }
+        ]
+      },
+      "BookingsController20260225ForceRescheduleBooking201Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseData"
+          }
+        }
+      },
       "BookingsController20260225CreateBookingRequest": {
         "oneOf": [
           {
@@ -68497,16 +69541,6 @@
           },
           {
             "$ref": "#/components/schemas/CreateRecurringBookingInput20240813"
-          }
-        ]
-      },
-      "BookingsController20260225RescheduleBookingRequest": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/RescheduleBookingInput20240813"
-          },
-          {
-            "$ref": "#/components/schemas/RescheduleSeatedBookingInput20240813"
           }
         ]
       },
@@ -68704,6 +69738,1210 @@
         "type": "object",
         "example": {
           "status": "success"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseData": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf2"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf3"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf4"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf5"
+          }
+        ]
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseData": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf2"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf3"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf4"
+          }
+        ]
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf1": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf1Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf1BookingFieldsResponses"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf2": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses",
+          "instantMeetingExpiresAt",
+          "instantMeetingExpiresInSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstantBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf2Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf2BookingFieldsResponses"
+          },
+          "instantMeetingExpiresAt": {
+            "type": "string",
+            "description": "When the instant meeting request expires if no host has accepted it.",
+            "example": "2024-08-13T15:32:00.000Z"
+          },
+          "instantMeetingExpiresInSeconds": {
+            "type": "number",
+            "description": "The seconds hosts have to accept the instant meeting: the requested instantMeetingExpiresInSeconds capped to the event type\u0027s instant meeting expiry setting, or that setting when none was requested.",
+            "example": 120
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf3": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf3Item"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf4": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf4Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf5": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf5Item"
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf1": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf1Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf1BookingFieldsResponses"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf2": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/RecurringBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf2Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf2BookingFieldsResponses"
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf3": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf3Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf4": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf4Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
         }
       },
       "ManagedUserOutputMetadataProperty": {
@@ -69363,6 +71601,430 @@
           }
         }
       },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf1Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf1BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf2Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf2BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf3Item": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/RecurringBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf3ItemMetadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf3ItemBookingFieldsResponses"
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf4Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf5Item": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225ForceBooking201ResponseDataOneOf5ItemMetadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf1Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf1BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf2Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf2BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf3Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf4Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
       "BookingOverrideHistoryControllerList200ResponseDataItemsItem": {
         "required": [
           "id",
@@ -69510,6 +72172,31 @@
             "type": "string",
             "nullable": true
           }
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf3ItemMetadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf3ItemBookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225ForceBooking201ResponseDataOneOf5ItemMetadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
         }
       },
       "RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlotsSlots": {
@@ -85113,6 +87800,7 @@
           "organization.changeMemberRole",
           "organization.impersonate",
           "organization.passwordReset",
+          "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
           "organization.update",
@@ -85372,6 +88060,10 @@
             {
               "value": "organization.passwordReset",
               "name": "OrganizationPasswordReset"
+            },
+            {
+              "value": "organization.resetTwoFactor",
+              "name": "OrganizationResetTwoFactor"
             },
             {
               "value": "organization.editUsers",
@@ -85726,6 +88418,7 @@
           "organization.changeMemberRole",
           "organization.impersonate",
           "organization.passwordReset",
+          "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
           "organization.update",
@@ -85985,6 +88678,10 @@
             {
               "value": "organization.passwordReset",
               "name": "OrganizationPasswordReset"
+            },
+            {
+              "value": "organization.resetTwoFactor",
+              "name": "OrganizationResetTwoFactor"
             },
             {
               "value": "organization.editUsers",
@@ -86383,6 +89080,7 @@
           "organization.changeMemberRole",
           "organization.impersonate",
           "organization.passwordReset",
+          "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
           "organization.update",
@@ -86642,6 +89340,10 @@
             {
               "value": "organization.passwordReset",
               "name": "OrganizationPasswordReset"
+            },
+            {
+              "value": "organization.resetTwoFactor",
+              "name": "OrganizationResetTwoFactor"
             },
             {
               "value": "organization.editUsers",
@@ -87018,6 +89720,7 @@
           "organization.changeMemberRole",
           "organization.impersonate",
           "organization.passwordReset",
+          "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
           "organization.update",
@@ -87277,6 +89980,10 @@
             {
               "value": "organization.passwordReset",
               "name": "OrganizationPasswordReset"
+            },
+            {
+              "value": "organization.resetTwoFactor",
+              "name": "OrganizationResetTwoFactor"
             },
             {
               "value": "organization.editUsers",
@@ -99512,6 +102219,81 @@
           ]
         }
       },
+      "CreatePhoneInvitationInputChannel": {
+        "enum": [
+          "LINK",
+          "WHATSAPP",
+          "SMS"
+        ],
+        "type": "string",
+        "description": "How the user will send the link: \u0060LINK\u0060 from any app, or \u0060WHATSAPP\u0060 or \u0060SMS\u0060 from their own phone. Cal sends nothing on any channel.",
+        "x-ms-enum": {
+          "name": "CreatePhoneInvitationInputChannel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "LINK",
+              "name": "Link"
+            },
+            {
+              "value": "WHATSAPP",
+              "name": "Whatsapp"
+            },
+            {
+              "value": "SMS",
+              "name": "Sms"
+            }
+          ]
+        }
+      },
+      "PhoneInvitationOutputDtoChannel": {
+        "enum": [
+          "LINK",
+          "WHATSAPP",
+          "SMS"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PhoneInvitationOutputDtoChannel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "LINK",
+              "name": "Link"
+            },
+            {
+              "value": "WHATSAPP",
+              "name": "Whatsapp"
+            },
+            {
+              "value": "SMS",
+              "name": "Sms"
+            }
+          ]
+        }
+      },
+      "PhoneInvitationOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "PhoneInvitationOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "EventSessionSetUpOutputDtoStatus": {
         "enum": [
           "not_started",
@@ -99608,6 +102390,100 @@
         "example": "success",
         "x-ms-enum": {
           "name": "EventSessionsCursorOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "EventSessionOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "EventSessionOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "EventSessionRepeatInputFrequency": {
+        "enum": [
+          "daily",
+          "weekly",
+          "monthly"
+        ],
+        "type": "string",
+        "description": "How often the session repeats. Each repeat keeps the session\u0027s wall-clock time in the series\u0027 time zone.",
+        "example": "weekly",
+        "x-ms-enum": {
+          "name": "EventSessionRepeatInputFrequency",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "daily",
+              "name": "Daily"
+            },
+            {
+              "value": "weekly",
+              "name": "Weekly"
+            },
+            {
+              "value": "monthly",
+              "name": "Monthly"
+            }
+          ]
+        }
+      },
+      "EventSessionsOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "EventSessionsOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "EventSessionActionOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "EventSessionActionOutputResponseDtoStatus",
           "modelAsString": false,
           "values": [
             {
@@ -99722,7 +102598,7 @@
           "nonCalUser"
         ],
         "type": "string",
-        "description": "The email doesn\u0027t belong to a verified, discoverable Cal account.",
+        "description": "The contact has no email, or its email doesn\u0027t belong to a verified, discoverable Cal account.",
         "example": "nonCalUser",
         "x-ms-enum": {
           "name": "NonCalUserType",
@@ -99874,6 +102750,34 @@
             {
               "value": "error",
               "name": "Error"
+            }
+          ]
+        }
+      },
+      "CreatedContactOutputOutcome": {
+        "enum": [
+          "created",
+          "updated",
+          "existing"
+        ],
+        "type": "string",
+        "description": "\u0060created\u0060: a new contact. \u0060updated\u0060: an existing contact matched by one of the values and was given the other, which it lacked. \u0060existing\u0060: a contact already holds every value sent, and nothing changed, not even its name.",
+        "example": "created",
+        "x-ms-enum": {
+          "name": "CreatedContactOutputOutcome",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "updated",
+              "name": "Updated"
+            },
+            {
+              "value": "existing",
+              "name": "Existing"
             }
           ]
         }
@@ -101697,6 +104601,65 @@
           ]
         }
       },
+      "BookingsController20260225ForceBooking201ResponseStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BookingsController20260225ForceBooking201ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "BookingsController20260225ForceRescheduleBooking201ResponseStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BookingsController20260225ForceRescheduleBooking201ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "IncompleteHostOverrideNotificationStatus": {
+        "enum": [
+          "incomplete"
+        ],
+        "type": "string",
+        "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details.",
+        "x-ms-enum": {
+          "name": "IncompleteHostOverrideNotificationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "incomplete",
+              "name": "Incomplete"
+            }
+          ]
+        }
+      },
       "OrganizationsBookingsControllerGetAllOrgTeamBookingsCursorStatusParameter": {
         "enum": [
           "upcoming",
@@ -101870,6 +104833,7 @@
           "organization.changeMemberRole",
           "organization.impersonate",
           "organization.passwordReset",
+          "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
           "organization.update",
@@ -102129,6 +105093,10 @@
             {
               "value": "organization.passwordReset",
               "name": "OrganizationPasswordReset"
+            },
+            {
+              "value": "organization.resetTwoFactor",
+              "name": "OrganizationResetTwoFactor"
             },
             {
               "value": "organization.editUsers",
@@ -107304,6 +110272,7 @@
               "id",
               "name",
               "email",
+              "phone",
               "isFavorite",
               "tags",
               "username",
@@ -107327,7 +110296,15 @@
               },
               "email": {
                 "type": "string",
+                "description": "The contact\u0027s email address, null when the contact has only a phone.",
+                "nullable": true,
                 "example": "jamie.rivera@example.com"
+              },
+              "phone": {
+                "type": "string",
+                "description": "The contact\u0027s phone number in E.164, null when the contact has only an email.",
+                "nullable": true,
+                "example": "\u002B14155550123"
               },
               "isFavorite": {
                 "type": "boolean",
@@ -107371,6 +110348,7 @@
               "id",
               "name",
               "email",
+              "phone",
               "isFavorite",
               "tags"
             ],
@@ -107391,7 +110369,15 @@
               },
               "email": {
                 "type": "string",
+                "description": "The contact\u0027s email address, null when the contact has only a phone.",
+                "nullable": true,
                 "example": "jamie.rivera@example.com"
+              },
+              "phone": {
+                "type": "string",
+                "description": "The contact\u0027s phone number in E.164, null when the contact has only an email.",
+                "nullable": true,
+                "example": "\u002B14155550123"
               },
               "isFavorite": {
                 "type": "boolean",
@@ -112314,105 +115300,22 @@
         }
       }
     },
-    "CalUserContactOutput": {
+    "EventSessionRepeatInput": {
       "required": [
-        "type",
-        "id",
-        "name",
-        "email",
-        "isFavorite",
-        "tags",
-        "username",
-        "bookingUrl",
-        "groupBooking"
+        "frequency",
+        "count"
       ],
       "type": "object",
       "properties": {
-        "type": {
-          "$ref": "#/components/schemas/CalUserType"
+        "frequency": {
+          "$ref": "#/components/schemas/EventSessionRepeatInputFrequency"
         },
-        "id": {
-          "type": "string",
-          "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
-        },
-        "name": {
-          "type": "string",
-          "description": "The name from the contact\u0027s Cal account, or the stored name when that account has none.",
-          "nullable": true,
-          "example": "Jamie Rivera"
-        },
-        "email": {
-          "type": "string",
-          "example": "jamie.rivera@example.com"
-        },
-        "isFavorite": {
-          "type": "boolean",
-          "description": "Whether the contact is one of the user\u0027s favorites.",
-          "example": false
-        },
-        "tags": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/ContactTagOutput"
-          },
-          "description": "The user\u0027s own tags on this contact."
-        },
-        "username": {
-          "type": "string",
-          "description": "The Cal account\u0027s username, null when the account has none yet.",
-          "nullable": true,
-          "example": "jamie"
-        },
-        "bookingUrl": {
-          "type": "string",
-          "description": "Full URL to the contact\u0027s booking page, null when the account has no username yet.",
-          "nullable": true,
-          "example": "https://cal.com/jamie"
-        },
-        "groupBooking": {
-          "$ref": "#/components/schemas/CalUserContactOutputGroupBooking"
-        }
-      }
-    },
-    "NonCalUserContactOutput": {
-      "required": [
-        "type",
-        "id",
-        "name",
-        "email",
-        "isFavorite",
-        "tags"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/NonCalUserType"
-        },
-        "id": {
-          "type": "string",
-          "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
-        },
-        "name": {
-          "type": "string",
-          "description": "The name the user stored for this contact.",
-          "nullable": true,
-          "example": "Jamie Rivera"
-        },
-        "email": {
-          "type": "string",
-          "example": "jamie.rivera@example.com"
-        },
-        "isFavorite": {
-          "type": "boolean",
-          "description": "Whether the contact is one of the user\u0027s favorites.",
-          "example": false
-        },
-        "tags": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/ContactTagOutput"
-          },
-          "description": "The user\u0027s own tags on this contact."
+        "count": {
+          "maximum": 52,
+          "minimum": 2,
+          "type": "number",
+          "description": "How many sessions to add, the first one included.",
+          "example": 4
         }
       }
     },
@@ -114261,6 +117164,29 @@
     },
     "RoutedToPerPeriodInputColumnFiltersItemValueData": {
       "type": "object"
+    },
+    "BookingsController20260225ForceBookingRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/CreateBookingInput20240813"
+        },
+        {
+          "$ref": "#/components/schemas/CreateInstantBookingInput20240813"
+        },
+        {
+          "$ref": "#/components/schemas/CreateRecurringBookingInput20240813"
+        }
+      ]
+    },
+    "BookingsController20260225RescheduleBookingRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/RescheduleBookingInput20240813"
+        },
+        {
+          "$ref": "#/components/schemas/RescheduleSeatedBookingInput20240813"
+        }
+      ]
     },
     "BookingsVerificationControllerCheckEmailVerificationRequired200Response": {
       "type": "object"

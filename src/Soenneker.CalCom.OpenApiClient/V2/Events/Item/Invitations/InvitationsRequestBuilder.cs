@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.CalCom.OpenApiClient.Models;
+using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.Phone;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class InvitationsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The phone property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.Phone.PhoneRequestBuilder Phone
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.Phone.PhoneRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.InvitationsRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -34,7 +40,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations
         {
         }
         /// <summary>
-        /// Emails an invitation to each address, to each of the given `contactIds`, to every contact with one of the given `contactTagIds`, and to everyone confirmed on one of the given `pastEventUuids`. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required, with `EVENT_READ` too when `pastEventUuids` is sent and `CONTACT_READ` too when `contactIds` or `contactTagIds` is sent.
+        /// Emails an invitation to each address, to each of the given `contactIds`, to every contact with one of the given `contactTagIds`, and to everyone confirmed on one of the given `pastEventUuids`. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. Picked contacts that have a phone number but no email are not emailed and are reported in `contactOutcomes` and counted in `skippedNoEmail`. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required, with `EVENT_READ` too when `pastEventUuids` is sent and `CONTACT_READ` too when `contactIds` or `contactTagIds` is sent.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InviteGuestsOutputResponseDto"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +60,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.InviteGuestsOutputResponseDto>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.InviteGuestsOutputResponseDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Emails an invitation to each address, to each of the given `contactIds`, to every contact with one of the given `contactTagIds`, and to everyone confirmed on one of the given `pastEventUuids`. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required, with `EVENT_READ` too when `pastEventUuids` is sent and `CONTACT_READ` too when `contactIds` or `contactTagIds` is sent.
+        /// Emails an invitation to each address, to each of the given `contactIds`, to every contact with one of the given `contactTagIds`, and to everyone confirmed on one of the given `pastEventUuids`. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. Picked contacts that have a phone number but no email are not emailed and are reported in `contactOutcomes` and counted in `skippedNoEmail`. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event&apos;s owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required, with `EVENT_READ` too when `pastEventUuids` is sent and `CONTACT_READ` too when `contactIds` or `contactTagIds` is sent.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

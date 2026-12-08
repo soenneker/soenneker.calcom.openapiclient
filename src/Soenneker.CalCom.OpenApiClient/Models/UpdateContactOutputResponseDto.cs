@@ -25,15 +25,15 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The data property</summary>
+        /// <summary>The contact after the update, as saved and in the same shape as an item of `GET /v2/contacts`, discriminated by `type`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput? _explicitNullValueData = default!;
+        public global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput _explicitNullValueData = default!;
+        public global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData _explicitNullValueData = default!;
 #endif
         /// <summary>The status property</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
@@ -63,7 +63,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput>(global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData>(global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData.CreateFromDiscriminatorValue); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
         }
@@ -74,7 +74,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdatedContactOutput>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoData>("data", Data);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateContactOutputResponseDtoStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

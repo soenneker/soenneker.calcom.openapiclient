@@ -35,6 +35,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("pendingApproval") is { } nullNodePendingApproval && nullNodePendingApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PendingApproval = null;
             if (parseNode.GetChildNode("pendingPayment") is null) { _explicitNullValuePendingPayment = default!; _explicitNullProperties?.Remove("pendingPayment"); }
             else if (parseNode.GetChildNode("pendingPayment") is { } nullNodePendingPayment && nullNodePendingPayment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PendingPayment = null;
+            if (parseNode.GetChildNode("reserved") is null) { _explicitNullValueReserved = default!; _explicitNullProperties?.Remove("reserved"); }
+            else if (parseNode.GetChildNode("reserved") is { } nullNodeReserved && nullNodeReserved.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reserved = null;
             if (parseNode.GetChildNode("rsvpResponses") is null) { _explicitNullValueRsvpResponses = default!; _explicitNullProperties?.Remove("rsvpResponses"); }
             else if (parseNode.GetChildNode("rsvpResponses") is { } nullNodeRsvpResponses && nullNodeRsvpResponses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RsvpResponses = null;
             if (parseNode.GetChildNode("waitlisted") is null) { _explicitNullValueWaitlisted = default!; _explicitNullProperties?.Remove("waitlisted"); }
@@ -77,6 +79,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Guests sent a payment request who have not paid yet.</summary>
         public double? PendingPayment { get => _explicitNullValuePendingPayment; set { _explicitNullValuePendingPayment = value; AdditionalData?.Remove("pendingPayment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pendingPayment"); else _explicitNullProperties?.Remove("pendingPayment"); } }
         private double? _explicitNullValuePendingPayment = default!;
+        /// <summary>Guests holding a reserved spot on a series session who have not confirmed yet. Left out when there are none.</summary>
+        public double? Reserved { get => _explicitNullValueReserved; set { _explicitNullValueReserved = value; AdditionalData?.Remove("reserved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reserved"); else _explicitNullProperties?.Remove("reserved"); } }
+        private double? _explicitNullValueReserved = default!;
         /// <summary>The rsvpResponses property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -113,7 +118,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "byLocation", n => { ByLocation = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationLocationCountOutputDto>(global::Soenneker.CalCom.OpenApiClient.Models.RegistrationLocationCountOutputDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "cancelled", n => { Cancelled = n.GetDoubleValue(); } },
@@ -124,6 +129,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "offerExpired", n => { OfferExpired = n.GetDoubleValue(); } },
                 { "pendingApproval", n => { PendingApproval = n.GetDoubleValue(); } },
                 { "pendingPayment", n => { PendingPayment = n.GetDoubleValue(); } },
+                { "reserved", n => { Reserved = n.GetDoubleValue(); } },
                 { "rsvpResponses", n => { RsvpResponses = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationRsvpCountsOutputDto>(global::Soenneker.CalCom.OpenApiClient.Models.RegistrationRsvpCountsOutputDto.CreateFromDiscriminatorValue); } },
                 { "waitlisted", n => { Waitlisted = n.GetDoubleValue(); } },
             };
@@ -144,6 +150,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteDoubleValue("offerExpired", OfferExpired);
             writer.WriteDoubleValue("pendingApproval", PendingApproval);
             writer.WriteDoubleValue("pendingPayment", PendingPayment);
+            writer.WriteDoubleValue("reserved", Reserved);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.RegistrationRsvpCountsOutputDto>("rsvpResponses", RsvpResponses);
             writer.WriteDoubleValue("waitlisted", Waitlisted);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -19,6 +19,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("checkInToken") is null) { _explicitNullValueCheckInToken = default!; _explicitNullProperties?.Remove("checkInToken"); }
             else if (parseNode.GetChildNode("checkInToken") is { } nullNodeCheckInToken && nullNodeCheckInToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CheckInToken = null;
+            if (parseNode.GetChildNode("sessionId") is null) { _explicitNullValueSessionId = default!; _explicitNullProperties?.Remove("sessionId"); }
+            else if (parseNode.GetChildNode("sessionId") is { } nullNodeSessionId && nullNodeSessionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -33,6 +35,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public string CheckInToken { get => _explicitNullValueCheckInToken; set { _explicitNullValueCheckInToken = value; AdditionalData?.Remove("checkInToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checkInToken"); else _explicitNullProperties?.Remove("checkInToken"); } }
         private string _explicitNullValueCheckInToken = default!;
 #endif
+        /// <summary>Series only: the session at the door, from `GET /v2/events/{uuid}/sessions`. A ticket for another session of the series is refused. Sending it for a single Event returns 400.</summary>
+        public Guid? SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
+        private Guid? _explicitNullValueSessionId = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.CheckInByTokenInput"/> and sets the default values.
         /// </summary>
@@ -59,6 +64,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "checkInToken", n => { CheckInToken = n.GetStringValue(); } },
+                { "sessionId", n => { SessionId = n.GetGuidValue(); } },
             };
         }
         /// <summary>
@@ -69,6 +75,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("checkInToken", CheckInToken);
+            writer.WriteGuidValue("sessionId", SessionId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

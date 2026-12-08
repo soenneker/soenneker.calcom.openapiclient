@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.CalCom.OpenApiClient.Models
 {
-    /// <summary>The email doesn&apos;t belong to a verified, discoverable Cal account.</summary>
+    /// <summary>The contact has no email, or its email doesn&apos;t belong to a verified, discoverable Cal account.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum NonCalUserType
     {

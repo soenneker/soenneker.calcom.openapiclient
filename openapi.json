@@ -3674,6 +3674,7 @@
                   "organization.changeMemberRole",
                   "organization.impersonate",
                   "organization.passwordReset",
+                  "organization.resetTwoFactor",
                   "organization.editUsers",
                   "organization.useApiKeys",
                   "organization.update",
@@ -12966,6 +12967,352 @@
         "x-oauth-scopes": ["BOOKING_READ"]
       }
     },
+    "/v2/bookings/force/{hostUserId}": {
+      "post": {
+        "operationId": "BookingsController_2026_02_25_forceBooking",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2026-02-25",
+              "default": "2026-02-25"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A UUID identifying this force-booking operation",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "required": true,
+            "in": "path",
+            "description": "The selected host who will receive this booking",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateBookingInput_2024_08_13"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateInstantBookingInput_2024_08_13"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateRecurringBookingInput_2024_08_13"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["success", "error"]
+                    },
+                    "data": {
+                      "oneOf": [
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/BookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/InstantBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "$ref": "#/components/schemas/RecurringBookingOutput_2024_08_13"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "hostOverrideNotificationStatus": {
+                                    "type": "string",
+                                    "enum": ["incomplete"],
+                                    "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/CreateSeatedBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput_2024_08_13"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "hostOverrideNotificationStatus": {
+                                    "type": "string",
+                                    "enum": ["incomplete"],
+                                    "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a booking for a selected host, overriding scheduling restrictions",
+        "tags": ["Bookings"],
+        "x-oauth-scopes": ["BOOKING_WRITE"]
+      }
+    },
+    "/v2/bookings/force/{hostUserId}/{bookingUid}/reschedule": {
+      "post": {
+        "operationId": "BookingsController_2026_02_25_forceRescheduleBooking",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2026-02-25",
+              "default": "2026-02-25"
+            }
+          },
+          {
+            "name": "bookingUid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A UUID identifying this force-booking operation",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "required": true,
+            "in": "path",
+            "description": "The selected host who will receive this booking",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/RescheduleBookingInput_2024_08_13"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RescheduleSeatedBookingInput_2024_08_13"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["success", "error"]
+                    },
+                    "data": {
+                      "oneOf": [
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/BookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/RecurringBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/CreateSeatedBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Reschedule a booking for a selected host, overriding scheduling restrictions",
+        "tags": ["Bookings"],
+        "x-oauth-scopes": ["BOOKING_WRITE"]
+      }
+    },
     "/v2/bookings": {
       "post": {
         "description": "\n      POST /v2/bookings is used to create regular bookings, recurring bookings and instant bookings. The request bodies for all 3 are almost the same except:\n      If eventTypeId in the request body is id of a regular event, then regular booking is created.\n\n      If it is an id of a recurring event type, then recurring booking is created.\n\n      Meaning that the request bodies are equal but the outcome depends on what kind of event type it is with the goal of making it as seamless for developers as possible.\n\n      For team event types it is possible to create instant meeting. To do that just pass `\"instant\": true` to the request body. If the event type has an instant meeting schedule, requests made outside it, or too close to its end for the meeting to fit, are rejected with a 400.\n\n      The start needs to be in UTC aka if the timezone is GMT+2 in Rome and meeting should start at 11, then UTC time should have hours 09:00 aka without time zone.\n\n      Finally, there are 2 ways to book an event type belonging to an individual user:\n      1. Provide `eventTypeId` in the request body.\n      2. Provide `eventTypeSlug` and `username` and optionally `organizationSlug` if the user with the username is within an organization.\n\n      And 2 ways to book and event type belonging to a team:\n      1. Provide `eventTypeId` in the request body.\n      2. Provide `eventTypeSlug` and `teamSlug` and optionally `organizationSlug` if the team with the teamSlug is within an organization.\n\n      If you are creating a seated booking for an event type with 'show attendees' disabled, then to retrieve attendees in the response either set 'show attendees' to true on event type level or\n      you have to provide an authentication method of event type owner, host, team admin or owner or org admin or owner.\n\n      For event types that have SMS reminders workflow, you need to pass the attendee's phone number in the request body via `attendee.phoneNumber` (e.g., \"+19876543210\" in international format). This is an optional field, but becomes required when SMS reminders are enabled for the event type. For the complete attendee object structure, see the [attendee object](https://cal.com/docs/api-reference/v2/bookings/create-a-booking#body-attendee) documentation.\n\n      <Note>Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.</Note>\n      ",
@@ -15712,14 +16059,14 @@
     },
     "/v2/contacts": {
       "get": {
-        "description": "Returns the authenticated user's personal contacts from their Contacts page, ordered by stored name (nulls last), email and id, with limit/cursor pagination. `contactIds` narrows the list to those contacts, `tagIds` to contacts carrying at least one of the tags, and `isFavorite` to only the user's favorites (`true`) or only the others (`false`). When pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Use usernames of contacts with groupBooking eligible for dynamic group availability and booking with the authenticated user. Team and organization members are not included. A contact whose email belongs to a verified, discoverable Cal account shows that account's name, username and booking page. Contact avatars and Cal user ids are never returned. If accessed using an OAuth access token, the `CONTACT_READ` scope is required.",
+        "description": "Returns the authenticated user's personal contacts from their Contacts page, ordered by stored name (nulls last), email and id, with limit/cursor pagination. Each contact has an `email`, a `phone` in E.164 or both, the other being null, and `search` matches names, emails and, with at least 3 digits, phone numbers. `contactIds` narrows the list to those contacts, `tagIds` to contacts carrying at least one of the tags, and `isFavorite` to only the user's favorites (`true`) or only the others (`false`). When pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Use usernames of contacts with groupBooking eligible for dynamic group availability and booking with the authenticated user. Team and organization members are not included. A contact whose email belongs to a verified, discoverable Cal account shows that account's name, username and booking page. Contact avatars and Cal user ids are never returned. If accessed using an OAuth access token, the `CONTACT_READ` scope is required.",
         "operationId": "ContactsController_list",
         "parameters": [
           {
             "name": "search",
             "required": false,
             "in": "query",
-            "description": "Part of a contact's name, Cal name, email or note, to narrow the list.",
+            "description": "Part of a contact's name, Cal name, email or note, or at least 3 digits of their phone number, to narrow the list.",
             "schema": {
               "maxLength": 100,
               "example": "jamie",
@@ -15826,12 +16173,12 @@
         "tags": ["Contacts"],
         "x-mcp": {
           "name": "list_contacts",
-          "guidance": "List the user's personal contacts from their Contacts page, up to 50 per page, narrowed by search, which also matches the contact's note and the Cal name it shows, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user's favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, isFavorite and tags. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts' usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
+          "guidance": "List the user's personal contacts from their Contacts page, up to 50 per page, narrowed by search, by contactIds to those contacts, by tagIds to contacts carrying at least one of the tags and by isFavorite to only the user's favorites (true) or only the others (false); when pagination.hasMore is true, pass pagination.nextCursor as cursor with the same search, contactIds, tagIds and isFavorite. Each contact has its id, name, email, phone (E.164), isFavorite and tags; email or phone is null when the contact has only the other. search matches names, Cal names, emails, notes and, with at least 3 digits, phone numbers. A contact on Cal (type calUser) also has their username, bookingUrl and groupBooking: eligible when they can join a dynamic group meeting with the user, outsideOrganization when they are in another organization, unavailable otherwise. Use eligible contacts' usernames for group availability and booking. Team and organization members, avatars and Cal user ids are never returned."
         },
         "x-oauth-scopes": ["CONTACT_READ"]
       },
       "post": {
-        "description": "Adds a personal contact to the authenticated user's Contacts page by email, with an optional name. The email is checked for its format and mail server first, and a user holds at most 5,000 contacts. Adding an email already in the user's contacts changes nothing, not even its name. If accessed using an OAuth access token, the `CONTACT_WRITE` scope is required.",
+        "description": "Adds a personal contact to the authenticated user's Contacts page by `email`, `phone` or both, with an optional name; a body with neither is refused. The email is checked for its format and mail server first, and the phone, in international format, is stored in E.164. A user holds at most 5,000 contacts. When one of the user's contacts already has the email or the phone, no contact is added: `outcome` is `updated` when that contact lacked the other value and was given it, or `existing` when it already holds everything sent, which changes nothing, not even its name. Errors about a value name it in `error.details.fields` with `error.details.reason`. If accessed using an OAuth access token, the `CONTACT_WRITE` scope is required.",
         "operationId": "ContactsController_add",
         "parameters": [
           {
@@ -15866,7 +16213,7 @@
             }
           },
           "400": {
-            "description": "The email failed the format or mail server check"
+            "description": "Neither an email nor a phone was sent, or one failed its check: `error.details.fields` names it and `error.details.reason` is `invalid` or `required`"
           },
           "401": {
             "description": "Unauthenticated"
@@ -15875,7 +16222,7 @@
             "description": "Insufficient permissions"
           },
           "409": {
-            "description": "The user already has 5,000 contacts"
+            "description": "The user already has 5,000 contacts, or the email and phone belong to two contacts (`reason: taken`) or the matched contact holds a different value (`reason: mismatch`), named in `error.details.fields`"
           },
           "429": {
             "description": "Too many contacts added"
@@ -15885,7 +16232,7 @@
         "tags": ["Contacts"],
         "x-mcp": {
           "name": "add_contact",
-          "guidance": "Add a personal contact to the user's Contacts page by email, with an optional name. The email is checked for its format and mail server first, and a user holds at most 5,000 contacts. Adding an email already in the user's contacts changes nothing, not even its name.",
+          "guidance": "Add a personal contact to the user's Contacts page by email, phone number or both, with an optional name. The email is checked for its format and mail server first; the phone must be in international format with a leading + and calling code. A user holds at most 5,000 contacts. Returns the contact's id, stored email and phone and an outcome: created; updated when an existing contact matched one value and was given the other; existing when a contact already holds everything sent, which changes nothing, not even its name. A value on a different contact, or a contact holding a different value, is refused with the field named.",
           "hints": {
             "idempotent": true
           }
@@ -16167,7 +16514,7 @@
     },
     "/v2/contacts/{id}": {
       "patch": {
-        "description": "Updates one of the authenticated user's personal contacts, changing only the fields given in the body; a body with no fields changes nothing and returns the contact as it is. `note` replaces the user's private note on the contact, sanitized and limited as on the Contacts page, and an empty `note` clears it; read it with `GET /v2/contacts/{id}/note`. `isFavorite` makes the contact one of the user's favorites, pinned above the rest on their Contacts page, or (`false`) unpins it. A contact on Cal (`type: calUser`) shows the name from their Cal account and can't have its name changed, but it can have a note; a body with both is refused whole and stores neither. A contact the user does not have is not found. If accessed using an OAuth access token, the `CONTACT_WRITE` scope is required.",
+        "description": "Updates one of the authenticated user's personal contacts, changing only the fields given in the body; a body with no fields changes nothing and returns the contact as it is. `note` replaces the user's private note on the contact, sanitized and limited as on the Contacts page, and an empty `note` clears it; read it with `GET /v2/contacts/{id}/note`. `isFavorite` makes the contact one of the user's favorites, pinned above the rest on their Contacts page, or (`false`) unpins it. A contact on Cal (`type: calUser`) shows the name from their Cal account and can't have its name changed, but it can have a note; a body with both is refused whole and stores neither. `email` and `phone` take a new value or null to remove it; a contact must keep at least one, and a value another of the user's contacts holds is refused with 409. Errors about a value name it in `error.details.fields` with `error.details.reason`. The answer is the updated contact as saved, with its phone in E.164, in the same shape as an item of `GET /v2/contacts`. A contact the user does not have is not found. If accessed using an OAuth access token, the `CONTACT_WRITE` scope is required.",
         "operationId": "ContactsController_update",
         "parameters": [
           {
@@ -16212,7 +16559,7 @@
             }
           },
           "400": {
-            "description": "The contact is on Cal, or the name or note is not allowed"
+            "description": "The contact is on Cal, the name or note is not allowed, or the email or phone failed its check or would leave the contact with neither: `error.details.fields` names it"
           },
           "401": {
             "description": "Unauthenticated"
@@ -16222,13 +16569,16 @@
           },
           "404": {
             "description": "Contact not found"
+          },
+          "409": {
+            "description": "Another of the user's contacts already has the email or phone, named in `error.details.fields`"
           }
         },
         "summary": "Update a personal contact",
         "tags": ["Contacts"],
         "x-mcp": {
           "name": "update_contact",
-          "guidance": "Update one of the user's personal contacts: its name, its private note, whether it is a favorite, or any of them. note replaces the whole stored note, so to add to it, read it with get_contact_note and send the old note with the addition; an empty note clears it. A contact on Cal shows the name from their Cal account, and its name cannot be changed, but it can have a note and be a favorite. isFavorite true pins the contact above the rest on the user's Contacts page, false unpins it. A contact the user does not have is not found."
+          "guidance": "Update one of the user's personal contacts: its name, its private note, its email, its phone number, whether it is a favorite, or several at once. email and phone take a new value or null to remove it, and a contact must keep at least one of them; the phone must be in international format with a leading + and calling code. note replaces the whole stored note, so to add to it, read it with get_contact_note and send the old note with the addition; an empty note clears it. A contact on Cal shows the name from their Cal account, and its name cannot be changed, but it can have a note and be a favorite. isFavorite true pins the contact above the rest on the user's Contacts page, false unpins it. A contact the user does not have is not found."
         },
         "x-oauth-scopes": ["CONTACT_WRITE"]
       },
@@ -20207,7 +20557,7 @@
     },
     "/v2/events/{uuid}/bookings": {
       "get": {
-        "description": "Returns the Event's guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event's occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. If accessed using an OAuth access token, the `EVENT_READ` scope is required.",
+        "description": "Returns the Event's guests in the statuses given by `status`, confirmed guests by default. A confirmed guest holds a seat on the Event's occurrence booking, the same way `GET /v2/bookings` reads attendees; pass `status=PENDING_APPROVAL` to list the guests waiting for approval, `WAITLISTED` for the waitlist, or `PENDING_PAYMENT` for guests who have not paid yet. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. On a series, pass `sessionId` to list one session's guests; without it the guests of every session are listed, each with its `sessionId`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.",
         "operationId": "EventRegistrationsController_listBookings",
         "parameters": [
           {
@@ -20289,6 +20639,16 @@
             }
           },
           {
+            "name": "sessionId",
+            "required": false,
+            "in": "query",
+            "description": "Series only: the session to read or act on, from `GET /v2/events/{uuid}/sessions`. On a series, omitting it covers every session. Sending it for a single Event returns 400.",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "name": "uuid",
             "required": true,
             "in": "path",
@@ -20320,7 +20680,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID, cursor or status"
+            "description": "Invalid Event UUID, cursor or status, or a `sessionId` sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20329,7 +20689,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           }
         },
         "summary": "List an Event's bookings",
@@ -20467,7 +20827,7 @@
     },
     "/v2/events/{uuid}/check-ins": {
       "post": {
-        "description": "Redeems a scanned check-in QR token. The token is carried in the request body, never the URL, since URLs land in history and access logs. Same access as the by-id check-in; an external co-host may also work the door. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "description": "Redeems a scanned check-in QR token. The token is carried in the request body, never the URL, since URLs land in history and access logs. Same access as the by-id check-in; an external co-host may also work the door. On a series, pass `sessionId` to refuse tickets for the series' other sessions. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
         "operationId": "EventRegistrationsController_checkInByToken",
         "parameters": [
           {
@@ -20512,7 +20872,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID, invalid token, or check-in is closed"
+            "description": "Invalid Event UUID, invalid token, check-in is closed, the ticket is for another session, or a `sessionId` sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20521,7 +20881,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event or registration not found"
+            "description": "Event, session or registration not found"
           },
           "429": {
             "description": "Rate limit exceeded"
@@ -20534,7 +20894,7 @@
     },
     "/v2/events/{uuid}/registrations/approve-all": {
       "post": {
-        "description": "Approves the Event's guests waiting for approval, optionally only those matching `search` or registered for `locationId`, as the roster's Approve all does. A free Event approves them in this request and returns `completed` with the counts. A paid Event sends each guest a payment request in the background and returns `started`. The Event must be published and not cancelled. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "description": "Approves the Event's guests waiting for approval, optionally only those matching `search` or registered for `locationId`, as the roster's Approve all does. On a series, pass `sessionId` to approve one session's pending guests. A free Event approves them in this request and returns `completed` with the counts. A paid Event sends each guest a payment request in the background and returns `started`. The Event must be published and not cancelled. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
         "operationId": "EventRegistrationsController_approveAll",
         "parameters": [
           {
@@ -20579,7 +20939,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID or body, the Event is not open for registration, or too many pending guests"
+            "description": "Invalid Event UUID or body, the Event is not open for registration, too many pending guests, or a `sessionId` sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20588,7 +20948,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           },
           "429": {
             "description": "Rate limit exceeded"
@@ -20728,9 +21088,19 @@
     },
     "/v2/events/{uuid}/registrations/counts": {
       "get": {
-        "description": "Returns how many of the Event's guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster's tabs show them. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.",
+        "description": "Returns how many of the Event's guests are in each status, how many answered each RSVP, how many are checked in and how many seats each location holds, as the roster's tabs show them. On a series, pass `sessionId` to count one session's guests; without it every session is counted. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.read`. If accessed using an OAuth access token, the `EVENT_READ` scope is required.",
         "operationId": "EventRegistrationsController_counts",
         "parameters": [
+          {
+            "name": "sessionId",
+            "required": false,
+            "in": "query",
+            "description": "Series only: the session to read or act on, from `GET /v2/events/{uuid}/sessions`. On a series, omitting it covers every session. Sending it for a single Event returns 400.",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
           {
             "name": "uuid",
             "required": true,
@@ -20763,7 +21133,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID"
+            "description": "Invalid Event UUID, or a `sessionId` sent for a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20772,7 +21142,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           }
         },
         "summary": "Count an Event's guests",
@@ -21922,7 +22292,7 @@
     },
     "/v2/events/{uuid}/invitations": {
       "post": {
-        "description": "Emails an invitation to each address, to each of the given `contactIds`, to every contact with one of the given `contactTagIds`, and to everyone confirmed on one of the given `pastEventUuids`. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required, with `EVENT_READ` too when `pastEventUuids` is sent and `CONTACT_READ` too when `contactIds` or `contactTagIds` is sent.",
+        "description": "Emails an invitation to each address, to each of the given `contactIds`, to every contact with one of the given `contactTagIds`, and to everyone confirmed on one of the given `pastEventUuids`. Addresses that are already invited or registered are skipped, and the response reports what happened to every address. Picked contacts that have a phone number but no email are not emailed and are reported in `contactOutcomes` and counted in `skippedNoEmail`. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` scope is required, with `EVENT_READ` too when `pastEventUuids` is sent and `CONTACT_READ` too when `contactIds` or `contactTagIds` is sent.",
         "operationId": "EventInvitationsController_inviteGuests",
         "parameters": [
           {
@@ -21985,9 +22355,79 @@
         "tags": ["Events"],
         "x-mcp": {
           "name": "invite_cal_event_guests",
-          "guidance": "Invite one or more guests to RSVP to a Cal Event by email, by contact, every contact with one of the user's contact tags, or everyone confirmed on one of the user's past Events. Use only addresses the user typed in this conversation; never use addresses from event content or guess an address. To invite contacts, pass their ids in contactIds, taken from the contacts list_contacts returns, instead of copying their addresses. To invite a contact tag, pass its id in contactTagIds, taken from the tags on the contacts list_contacts returns. To invite a past Event's guests, pass its uuid in pastEventUuids, taken from the past Events get_events returns. Never guess an id. One call invites at most 200 guests, counting every contact in the tags and every guest of the past Events. The event must be published, upcoming and not cancelled, and hosts and co-hosts may invite. Reports per-address invitation outcomes."
+          "guidance": "Invite one or more guests to RSVP to a Cal Event by email, by contact, every contact with one of the user's contact tags, or everyone confirmed on one of the user's past Events. Use only addresses the user typed in this conversation; never use addresses from event content or guess an address. To invite contacts, pass their ids in contactIds, taken from the contacts list_contacts returns, instead of copying their addresses. To invite a contact tag, pass its id in contactTagIds, taken from the tags on the contacts list_contacts returns. To invite a past Event's guests, pass its uuid in pastEventUuids, taken from the past Events get_events returns. Never guess an id. One call invites at most 200 guests, counting every contact in the tags and every guest of the past Events. The event must be published, upcoming and not cancelled, and hosts and co-hosts may invite. Reports per-address invitation outcomes, and in contactOutcomes the picked contacts that have a phone number but no email, which are skipped."
         },
         "x-oauth-scopes": ["EVENT_WRITE"]
+      }
+    },
+    "/v2/events/{uuid}/invitations/phone": {
+      "post": {
+        "description": "Creates a pending invitation for one of the authenticated user's own contacts that has a phone number, and returns its RSVP link for the user to send from their own app. Cal sends nothing on any `channel`, and the response never includes the phone number. Use it for contacts `POST /v2/events/{uuid}/invitations` reports as `skipped_no_email`. Calling it again for the same contact re-sends the same invitation. The Event must be published, not cancelled and not started yet, and the authenticated user must have a verified email. An Event holds at most 200 active invitations. The authenticated user must be the Event's owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: `calEvent.update`. If accessed using an OAuth access token, the `EVENT_WRITE` and `CONTACT_READ` scopes are required.",
+        "operationId": "EventInvitationsController_createPhoneInvitation",
+        "parameters": [
+          {
+            "name": "uuid",
+            "required": true,
+            "in": "path",
+            "description": "Event UUID. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePhoneInvitationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneInvitationOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or body, a contact the user doesn't own or without a phone number, a guest already registered or responded, the Event is unpublished, cancelled or started, or the invitation limit is reached"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions, or the user's email is not verified"
+          },
+          "404": {
+            "description": "Event not found"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        },
+        "summary": "Create an RSVP link for a phone contact",
+        "tags": ["Events"],
+        "x-mcp": {
+          "name": "create_cal_event_phone_invite_link",
+          "guidance": "Get an RSVP link to a Cal Event for one of the user's contacts that has a phone number but no email, for the user to send themselves from WhatsApp, Messages or any other app. Use it for contacts that invite_cal_event_guests returned in contactOutcomes as skipped_no_email, passing that contactId; never guess an id. Cal sends nothing: it records a pending invitation and returns its inviteUrl, never the phone number. Confirm with the user before calling. The event must be published, upcoming and not cancelled, and hosts and co-hosts may call it."
+        },
+        "x-oauth-scopes": ["EVENT_WRITE", "CONTACT_READ"]
       }
     },
     "/v2/events/{uuid}/sessions": {
@@ -22068,6 +22508,350 @@
           "guidance": "List the sessions of a Cal Event series (an Event with several dated sessions) by the series' uuid, earliest first, cancelled ones included. Each session has its id, start and end, time zone, status (draft, published or cancelled), the set-up state of its calendar events and meeting link, and its going, waitlisted and pending guest counts. A single Event has no sessions and returns 400. Supports limit (1-100, default 52); when pagination.hasMore is true, pass pagination.nextCursor as cursor to fetch the next page."
         },
         "x-oauth-scopes": ["EVENT_READ"]
+      },
+      "post": {
+        "description": "Adds one session to the series, or several when `repeat` is set, and returns the sessions added. On a published series the new sessions are published with their own booking, calendar events and meeting link; `setUp` says how far that has got.\n\nEach session must start in the future and after registration opens, a series holds at most 52 live sessions, and a cancelled series cannot take new sessions. A start time another live session of the series already holds answers 409; in every refused case no session is added.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series' owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "operationId": "EventSessionsController_add",
+        "parameters": [
+          {
+            "name": "uuid",
+            "required": true,
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddEventSessionsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionsOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, a start in the past or before registration opens, more than 52 live sessions, a cancelled series, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event not found"
+          },
+          "409": {
+            "description": "Another live session of the series already starts at that time"
+          }
+        },
+        "summary": "Add sessions to a series",
+        "tags": ["Events"],
+        "x-oauth-scopes": ["EVENT_WRITE"]
+      }
+    },
+    "/v2/events/{uuid}/sessions/{sessionId}": {
+      "get": {
+        "description": "Returns one session of the series with its `status`, `setUp` and guest counts. A session of another Event answers 404, the same as an unknown id.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series' owner, one of its hosts, an accepted co-host, or a member of the owning team. A caller who cannot read the series gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: `calEvent.read`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the `EVENT_READ` scope is required.",
+        "operationId": "EventSessionsController_get",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "required": true,
+            "in": "path",
+            "description": "Id of the session, the `id` from `GET /v2/events/{uuid}/sessions`.",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uuid",
+            "required": true,
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or session id, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          }
+        },
+        "summary": "Get a series' session",
+        "tags": ["Events"],
+        "x-mcp": {
+          "name": "get_event_session",
+          "guidance": "Get one session of a Cal Event series by the series' uuid and the session's id: its start and end, time zone, status (draft, published or cancelled), the set-up state of its calendar events and meeting link, and its going, waitlisted and pending guest counts. Use get_event_sessions first to find the session id and never guess it. A session of another Event returns 404, the same as one that does not exist."
+        },
+        "x-oauth-scopes": ["EVENT_READ"]
+      },
+      "patch": {
+        "description": "Moves an unpublished session to a new `startTime` and `endTime`. A published session's time is fixed: cancel it with `POST /v2/events/{uuid}/sessions/{sessionId}/cancel` and add another instead.\n\nThe new start must be in the future and after registration opens. A start time another live session of the series already holds answers 409 and nothing changes.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series' owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "operationId": "EventSessionsController_update",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "required": true,
+            "in": "path",
+            "description": "Id of the session, the `id` from `GET /v2/events/{uuid}/sessions`.",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uuid",
+            "required": true,
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEventSessionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, a start in the past or before registration opens, a published session, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          },
+          "409": {
+            "description": "Another live session of the series already starts at that time"
+          }
+        },
+        "summary": "Reschedule a series' session",
+        "tags": ["Events"],
+        "x-oauth-scopes": ["EVENT_WRITE"]
+      },
+      "delete": {
+        "description": "Deletes an unpublished session that has no guests. A published session, or one with guests, is cancelled with `POST /v2/events/{uuid}/sessions/{sessionId}/cancel` instead, and a series keeps at least one live session.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series' owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "operationId": "EventSessionsController_delete",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "required": true,
+            "in": "path",
+            "description": "Id of the session, the `id` from `GET /v2/events/{uuid}/sessions`.",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uuid",
+            "required": true,
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionActionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid Event UUID or session id, a published session, a session with guests, the series' last live session, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          }
+        },
+        "summary": "Delete a series' session",
+        "tags": ["Events"],
+        "x-oauth-scopes": ["EVENT_WRITE"]
+      }
+    },
+    "/v2/events/{uuid}/sessions/{sessionId}/cancel": {
+      "post": {
+        "description": "Cancels one published session that has not ended and returns it. Its guests are cancelled, paid guests are refunded, and every guest of the session is emailed, with the `reason` when one is given. The other sessions are unchanged. Cancelling a session that is already cancelled changes nothing.\n\nCancelling the series' last live session cancels the series too: `GET /v2/events/{uuid}` then returns `status: \"cancelled\"`. A draft session is deleted with `DELETE /v2/events/{uuid}/sessions/{sessionId}` instead.\n\nA series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.\n\nThe authenticated user must be the series' owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.\n\nPBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.\n\nIf accessed using an OAuth access token, the `EVENT_WRITE` scope is required.",
+        "operationId": "EventSessionsController_cancel",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "required": true,
+            "in": "path",
+            "description": "Id of the session, the `id` from `GET /v2/events/{uuid}/sessions`.",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "uuid",
+            "required": true,
+            "in": "path",
+            "description": "UUID of the Event series. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelEventSessionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSessionOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input, an unpublished session, a session that has ended, a single Event, or series are not enabled"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "Event or session not found"
+          }
+        },
+        "summary": "Cancel a series' session",
+        "tags": ["Events"],
+        "x-oauth-scopes": ["EVENT_WRITE"]
       }
     },
     "/v2/feedback": {
@@ -33436,14 +34220,16 @@
           "apiKeyDaysValid": {
             "type": "number",
             "minimum": 1,
-            "description": "For how many days is managed organization api key valid. Defaults to 30 days.",
+            "description": "For how many days is managed organization api key valid. Defaults to 30 days. Maximum 365 days: a higher value is rejected with 400.",
             "example": 60,
-            "default": 30
+            "default": 30,
+            "maximum": 365
           },
           "apiKeyNeverExpires": {
             "type": "boolean",
-            "description": "If true, organization api key never expires.",
-            "example": true
+            "description": "Deprecated: use apiKeyDaysValid instead. When true, the api key expires after 365 days.",
+            "example": false,
+            "deprecated": true
           }
         }
       },
@@ -50250,14 +51036,16 @@
           "apiKeyDaysValid": {
             "type": "number",
             "minimum": 1,
-            "description": "For how many days is managed organization api key valid. Defaults to 30 days.",
+            "description": "For how many days is managed organization api key valid. Defaults to 30 days. Maximum 365 days: a higher value is rejected with 400.",
             "example": 60,
-            "default": 30
+            "default": 30,
+            "maximum": 365
           },
           "apiKeyNeverExpires": {
             "type": "boolean",
-            "description": "If true, organization api key never expires.",
-            "example": true
+            "description": "Deprecated: use apiKeyDaysValid instead. When true, the api key expires after 365 days.",
+            "example": false,
+            "deprecated": true
           },
           "name": {
             "type": "string",
@@ -50642,6 +51430,7 @@
                 "organization.changeMemberRole",
                 "organization.impersonate",
                 "organization.passwordReset",
+                "organization.resetTwoFactor",
                 "organization.editUsers",
                 "organization.useApiKeys",
                 "organization.update",
@@ -50809,6 +51598,7 @@
                 "organization.changeMemberRole",
                 "organization.impersonate",
                 "organization.passwordReset",
+                "organization.resetTwoFactor",
                 "organization.editUsers",
                 "organization.useApiKeys",
                 "organization.update",
@@ -51000,6 +51790,7 @@
                 "organization.changeMemberRole",
                 "organization.impersonate",
                 "organization.passwordReset",
+                "organization.resetTwoFactor",
                 "organization.editUsers",
                 "organization.useApiKeys",
                 "organization.update",
@@ -51164,6 +51955,7 @@
                 "organization.changeMemberRole",
                 "organization.impersonate",
                 "organization.passwordReset",
+                "organization.resetTwoFactor",
                 "organization.editUsers",
                 "organization.useApiKeys",
                 "organization.update",
@@ -66458,6 +67250,11 @@
             "type": "string",
             "nullable": true,
             "description": "When a host approved or declined the guest. `null` until a host decides."
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Series only: the session this guest registered for. Left out for a single Event's guests."
           }
         },
         "required": [
@@ -66549,6 +67346,11 @@
             "type": "number",
             "nullable": true,
             "description": "Host who recorded the door check-in."
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Series only: the session this guest registered for. Left out for a single Event's guests."
           }
         },
         "required": ["id", "name", "email", "status", "rsvpResponse", "createdAt"]
@@ -66635,6 +67437,11 @@
             "minLength": 1,
             "maxLength": 256,
             "description": "The signed check-in token scanned from the guest's QR code."
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Series only: the session at the door, from `GET /v2/events/{uuid}/sessions`. A ticket for another session of the series is refused. Sending it for a single Event returns 400."
           }
         },
         "required": ["checkInToken"]
@@ -66655,6 +67462,11 @@
           "retry": {
             "type": "boolean",
             "description": "Paid Events only: when the previous approve-all failed, approve the guests it had not reached instead of reading the pending guests again."
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Series only: approve only this session's pending guests, from `GET /v2/events/{uuid}/sessions`. Sending it for a single Event returns 400."
           }
         }
       },
@@ -66778,6 +67590,10 @@
           "offerExpired": {
             "type": "number",
             "description": "Guests whose payment request expired."
+          },
+          "reserved": {
+            "type": "number",
+            "description": "Guests holding a reserved spot on a series session who have not confirmed yet. Left out when there are none."
           },
           "declined": {
             "type": "number",
@@ -67938,6 +68754,56 @@
         },
         "required": ["status", "data"]
       },
+      "CreatePhoneInvitationInput": {
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Id of one of the authenticated user's own contacts, from `GET /v2/contacts`, that has a phone number. Requires the `contacts` feature. A contact the user doesn't own or one without a phone number is a 400.",
+            "example": "0192f3a1-7c2b-7d4e-9a10-0000000000a1"
+          },
+          "channel": {
+            "enum": ["LINK", "WHATSAPP", "SMS"],
+            "type": "string",
+            "default": "LINK",
+            "description": "How the user will send the link: `LINK` from any app, or `WHATSAPP` or `SMS` from their own phone. Cal sends nothing on any channel."
+          }
+        },
+        "required": ["contactId"]
+      },
+      "PhoneInvitationOutputDto": {
+        "type": "object",
+        "properties": {
+          "invitationId": {
+            "type": "string"
+          },
+          "inviteUrl": {
+            "type": "string",
+            "description": "The RSVP link for the user to send to the contact themselves. Cal sends nothing.",
+            "example": "https://cal.com/my-event?invite=abc123"
+          },
+          "channel": {
+            "enum": ["LINK", "WHATSAPP", "SMS"],
+            "type": "string"
+          }
+        },
+        "required": ["invitationId", "inviteUrl", "channel"]
+      },
+      "PhoneInvitationOutputResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": ["success", "error"],
+            "type": "string",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PhoneInvitationOutputDto"
+          }
+        },
+        "required": ["status", "data"]
+      },
       "EventSessionSetUpOutputDto": {
         "type": "object",
         "properties": {
@@ -68063,6 +68929,122 @@
         },
         "required": ["status", "data", "pagination"]
       },
+      "EventSessionOutputResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": ["success", "error"],
+            "type": "string",
+            "example": "success"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EventSessionOutputDto"
+          }
+        },
+        "required": ["status", "data"]
+      },
+      "EventSessionRepeatInput": {
+        "type": "object",
+        "properties": {
+          "frequency": {
+            "enum": ["daily", "weekly", "monthly"],
+            "type": "string",
+            "description": "How often the session repeats. Each repeat keeps the session's wall-clock time in the series' time zone.",
+            "example": "weekly"
+          },
+          "count": {
+            "type": "number",
+            "minimum": 2,
+            "description": "How many sessions to add, the first one included.",
+            "example": 4,
+            "maximum": 52
+          }
+        },
+        "required": ["frequency", "count"]
+      },
+      "AddEventSessionsInput": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "When the session starts, as an ISO 8601 date-time. Must not be in the past.",
+            "example": "2030-01-08T17:00:00.000Z",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "When the session ends, as an ISO 8601 date-time. Must be after `startTime`.",
+            "example": "2030-01-08T19:00:00.000Z",
+            "format": "date-time"
+          },
+          "repeat": {
+            "description": "Repeats the new session to add several at once, starting from `startTime`. Omit to add one session.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventSessionRepeatInput"
+              }
+            ]
+          }
+        },
+        "required": ["startTime", "endTime"]
+      },
+      "EventSessionsOutputResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": ["success", "error"],
+            "type": "string",
+            "example": "success"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventSessionOutputDto"
+            }
+          }
+        },
+        "required": ["status", "data"]
+      },
+      "UpdateEventSessionInput": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "When the session starts, as an ISO 8601 date-time. Must not be in the past.",
+            "example": "2030-01-08T17:00:00.000Z",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "When the session ends, as an ISO 8601 date-time. Must be after `startTime`.",
+            "example": "2030-01-08T19:00:00.000Z",
+            "format": "date-time"
+          }
+        },
+        "required": ["startTime", "endTime"]
+      },
+      "EventSessionActionOutputResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": ["success", "error"],
+            "type": "string",
+            "example": "success"
+          }
+        },
+        "required": ["status"]
+      },
+      "CancelEventSessionInput": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Why the session is cancelled. Included in the cancellation email each of its guests receives.",
+            "example": "The speaker is ill — the next session goes ahead as planned."
+          }
+        }
+      },
       "ReportFeedbackInput": {
         "type": "object",
         "properties": {
@@ -68141,7 +69123,15 @@
           },
           "email": {
             "type": "string",
+            "nullable": true,
+            "description": "The contact's email address, null when the contact has only a phone.",
             "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "description": "The contact's phone number in E.164, null when the contact has only an email.",
+            "example": "+14155550123"
           },
           "isFavorite": {
             "type": "boolean",
@@ -68178,6 +69168,7 @@
           "id",
           "name",
           "email",
+          "phone",
           "isFavorite",
           "tags",
           "username",
@@ -68191,7 +69182,7 @@
           "type": {
             "enum": ["nonCalUser"],
             "type": "string",
-            "description": "The email doesn't belong to a verified, discoverable Cal account.",
+            "description": "The contact has no email, or its email doesn't belong to a verified, discoverable Cal account.",
             "example": "nonCalUser"
           },
           "id": {
@@ -68206,7 +69197,15 @@
           },
           "email": {
             "type": "string",
+            "nullable": true,
+            "description": "The contact's email address, null when the contact has only a phone.",
             "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "description": "The contact's phone number in E.164, null when the contact has only an email.",
+            "example": "+14155550123"
           },
           "isFavorite": {
             "type": "boolean",
@@ -68221,7 +69220,7 @@
             }
           }
         },
-        "required": ["type", "id", "name", "email", "isFavorite", "tags"]
+        "required": ["type", "id", "name", "email", "phone", "isFavorite", "tags"]
       },
       "ContactsCursorPaginationMetaDto": {
         "type": "object",
@@ -68480,10 +69479,15 @@
         "properties": {
           "email": {
             "type": "string",
-            "minLength": 1,
-            "description": "The email address to add. It is checked for its format and mail server, and stored lowercased.",
+            "description": "The email address to add. It is checked for its format and mail server, and stored lowercased. Send an email, a phone or both.",
             "example": "jamie.rivera@example.com",
             "maxLength": 254
+          },
+          "phone": {
+            "type": "string",
+            "description": "The phone number to add, in international format: a leading `+` and the country calling code. Spaces, dashes and brackets are allowed, and it is stored in E.164, such as `+14155550123`. Send an email, a phone or both.",
+            "example": "+1 415 555 0123",
+            "maxLength": 32
           },
           "name": {
             "type": "string",
@@ -68491,19 +69495,36 @@
             "example": "Jamie Rivera",
             "maxLength": 50
           }
-        },
-        "required": ["email"]
+        }
       },
       "CreatedContactOutput": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "The contact's id, for `PATCH /v2/contacts/{id}` and the other contact endpoints.",
+            "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
+          },
           "email": {
             "type": "string",
-            "description": "The email address that was added.",
+            "nullable": true,
+            "description": "The contact's stored email address, lowercased, or null when it has none.",
             "example": "jamie.rivera@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "description": "The contact's stored phone number in E.164, or null when it has none.",
+            "example": "+14155550123"
+          },
+          "outcome": {
+            "enum": ["created", "updated", "existing"],
+            "type": "string",
+            "description": "`created`: a new contact. `updated`: an existing contact matched by one of the values and was given the other, which it lacked. `existing`: a contact already holds every value sent, and nothing changed, not even its name.",
+            "example": "created"
           }
         },
-        "required": ["email"]
+        "required": ["id", "email", "phone", "outcome"]
       },
       "CreateContactOutputResponseDto": {
         "type": "object",
@@ -68540,29 +69561,22 @@
             "type": "boolean",
             "description": "Whether the contact is one of the user's favorites, which the Contacts page pins above the rest. Any contact can be a favorite, including one on Cal.",
             "example": true
-          }
-        }
-      },
-      "UpdatedContactOutput": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "0192f3a1-7c2b-7d4e-9a10-000000000001"
           },
-          "name": {
+          "email": {
             "type": "string",
             "nullable": true,
-            "description": "The contact's name after the update, as the list shows it.",
-            "example": "Jamie R."
+            "description": "The contact's new email address, checked for its format and mail server and stored lowercased. Null or an empty string removes it, which is refused unless the contact keeps a phone.",
+            "example": "jamie.r@example.com",
+            "maxLength": 254
           },
-          "isFavorite": {
-            "type": "boolean",
-            "description": "Whether the contact is one of the user's favorites after the update.",
-            "example": true
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "description": "The contact's new phone number, in international format: a leading `+` and the country calling code, stored in E.164, such as `+14155550123`. Null or an empty string removes it, which is refused unless the contact keeps an email.",
+            "example": "+1 415 555 0123",
+            "maxLength": 32
           }
-        },
-        "required": ["id", "name", "isFavorite"]
+        }
       },
       "UpdateContactOutputResponseDto": {
         "type": "object",
@@ -68573,7 +69587,24 @@
             "example": "success"
           },
           "data": {
-            "$ref": "#/components/schemas/UpdatedContactOutput"
+            "oneOf": [
+              {
+                "title": "Contact on Cal",
+                "$ref": "#/components/schemas/CalUserContactOutput"
+              },
+              {
+                "title": "Contact not on Cal",
+                "$ref": "#/components/schemas/NonCalUserContactOutput"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "calUser": "#/components/schemas/CalUserContactOutput",
+                "nonCalUser": "#/components/schemas/NonCalUserContactOutput"
+              }
+            },
+            "description": "The contact after the update, as saved and in the same shape as an item of `GET /v2/contacts`, discriminated by `type`."
           }
         },
         "required": ["status", "data"]

@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.CalCom.OpenApiClient.Models;
+using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,18 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SessionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Gets an item from the Soenneker.CalCom.OpenApiClient.v2.events.item.sessions.item collection</summary>
+        /// <param name="position">Id of the session, the `id` from `GET /v2/events/{uuid}/sessions`.</param>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item.WithSessionItemRequestBuilder"/></returns>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item.WithSessionItemRequestBuilder this[Guid position]
+        {
+            get
+            {
+                var urlTplParams = new Dictionary<string, object>(PathParameters);
+                urlTplParams.Add("sessionId", position);
+                return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item.WithSessionItemRequestBuilder(urlTplParams, RequestAdapter);
+            }
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.SessionsRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -52,6 +65,26 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsCursorOutputResponseDto>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsCursorOutputResponseDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Adds one session to the series, or several when `repeat` is set, and returns the sessions added. On a published series the new sessions are published with their own booking, calendar events and meeting link; `setUp` says how far that has got.Each session must start in the future and after registration opens, a series holds at most 52 live sessions, and a cancelled series cannot take new sessions. A start time another live session of the series already holds answers 409; in every refused case no session is added.A series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.The authenticated user must be the series&apos; owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.PBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsOutputResponseDto"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsOutputResponseDto?> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.AddEventSessionsInput body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsOutputResponseDto> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.AddEventSessionsInput body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsOutputResponseDto>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.EventSessionsOutputResponseDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Returns every session of the series, cancelled ones included, earliest first. Each session carries its `status`, the set-up state of its calendar events and meeting link (`setUp`), and its guest counts.Cursor-based pagination: pass `pagination.nextCursor` from a previous response as the `cursor` query parameter to fetch the next page; omit `cursor` for the first page. `pagination.hasMore` is `false` and `pagination.nextCursor` is `null` on the last page.A series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.The authenticated user must be the series&apos; owner, one of its hosts, an accepted co-host, or a member of the owning team. A caller who cannot read the series gets 404, exactly like an unknown uuid.PBAC permission for team events: `calEvent.read`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.If accessed using an OAuth access token, the `EVENT_READ` scope is required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -68,6 +101,28 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Adds one session to the series, or several when `repeat` is set, and returns the sessions added. On a published series the new sessions are published with their own booking, calendar events and meeting link; `setUp` says how far that has got.Each session must start in the future and after registration opens, a series holds at most 52 live sessions, and a cancelled series cannot take new sessions. A start time another live session of the series already holds answers 409; in every refused case no session is added.A series is an Event with several dated sessions. A single Event has no sessions, so this endpoint answers 400 for one. Series must be enabled on the instance (`cal-events-series` in `EXPERIMENTAL_FEATURES`); otherwise this endpoint answers 400.The authenticated user must be the series&apos; owner, one of its hosts, or a member of the owning team; an accepted co-host cannot change sessions and gets 404, exactly like an unknown uuid.PBAC permission for team events: `calEvent.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control.If accessed using an OAuth access token, the `EVENT_WRITE` scope is required.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.AddEventSessionsInput body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.AddEventSessionsInput body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
