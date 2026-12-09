@@ -8,6 +8,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Bookings.BySeat;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Force;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Verification;
+using Soenneker.CalCom.OpenApiClient.V2.Bookings.WithHost;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -35,6 +36,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Verification.VerificationRequestBuilder Verification
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Verification.VerificationRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The withHost property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.WithHost.WithHostRequestBuilder WithHost
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.WithHost.WithHostRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.CalCom.OpenApiClient.v2.bookings.item collection</summary>
         /// <param name="position">Unique identifier of the item</param>
@@ -91,11 +97,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.CreateBookingOutput20240813?> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225CreateBookingRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.CreateBookingOutput20240813?> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225BookWithHostRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.CreateBookingOutput20240813> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225CreateBookingRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.CreateBookingOutput20240813> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225BookWithHostRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -129,11 +135,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225CreateBookingRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225BookWithHostRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225CreateBookingRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225BookWithHostRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

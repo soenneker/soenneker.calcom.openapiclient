@@ -18,6 +18,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("checkInSession") is null) { _explicitNullValueCheckInSession = default!; _explicitNullProperties?.Remove("checkInSession"); }
+            else if (parseNode.GetChildNode("checkInSession") is { } nullNodeCheckInSession && nullNodeCheckInSession.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CheckInSession = null;
             if (parseNode.GetChildNode("lastSessionEndTime") is null) { _explicitNullValueLastSessionEndTime = default!; _explicitNullProperties?.Remove("lastSessionEndTime"); }
             else if (parseNode.GetChildNode("lastSessionEndTime") is { } nullNodeLastSessionEndTime && nullNodeLastSessionEndTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastSessionEndTime = null;
             if (parseNode.GetChildNode("nextSession") is null) { _explicitNullValueNextSession = default!; _explicitNullProperties?.Remove("nextSession"); }
@@ -28,6 +30,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The published session check-in applies to now: the one in progress, else the nearest whose check-in window is open, else the next to start. It changes as sessions pass; the Event&apos;s own `checkInOpensAt` and `checkInClosesAt` span the whole series. null when no session is left.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession? CheckInSession { get => _explicitNullValueCheckInSession; set { _explicitNullValueCheckInSession = value; AdditionalData?.Remove("checkInSession"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checkInSession"); else _explicitNullProperties?.Remove("checkInSession"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession? _explicitNullValueCheckInSession = default!;
+#nullable restore
+#else
+        public global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession CheckInSession { get => _explicitNullValueCheckInSession; set { _explicitNullValueCheckInSession = value; AdditionalData?.Remove("checkInSession"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checkInSession"); else _explicitNullProperties?.Remove("checkInSession"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession _explicitNullValueCheckInSession = default!;
+#endif
         /// <summary>When the last session that is not cancelled ends. null when every session is cancelled.</summary>
         public DateTimeOffset? LastSessionEndTime { get => _explicitNullValueLastSessionEndTime; set { _explicitNullValueLastSessionEndTime = value; AdditionalData?.Remove("lastSessionEndTime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastSessionEndTime"); else _explicitNullProperties?.Remove("lastSessionEndTime"); } }
         private DateTimeOffset? _explicitNullValueLastSessionEndTime = default!;
@@ -67,8 +79,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "checkInSession", n => { CheckInSession = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession>(global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession.CreateFromDiscriminatorValue); } },
                 { "lastSessionEndTime", n => { LastSessionEndTime = n.GetDateTimeOffsetValue(); } },
                 { "nextSession", n => { NextSession = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputNextSession>(global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputNextSession.CreateFromDiscriminatorValue); } },
                 { "sessionCount", n => { SessionCount = n.GetDoubleValue(); } },
@@ -81,6 +94,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputCheckInSession>("checkInSession", CheckInSession);
             writer.WriteDateTimeOffsetValue("lastSessionEndTime", LastSessionEndTime);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.EventSessionSummaryOutputNextSession>("nextSession", NextSession);
             writer.WriteDoubleValue("sessionCount", SessionCount);

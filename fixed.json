@@ -12570,6 +12570,166 @@
         ]
       }
     },
+    "/v2/bookings/with-host/{hostUserId}": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Create a booking for a selected host, using normal scheduling restrictions",
+        "operationId": "BookingsController20260225BookWithHost",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-02-25",
+              "example": "2026-02-25"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "description": "The host to book using normal scheduling restrictions",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingsController20260225BookWithHostRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225BookWithHost201Response"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225BookWithHost201Response"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-oauth-scopes": [
+          "BOOKING_WRITE"
+        ]
+      }
+    },
+    "/v2/bookings/with-host/{hostUserId}/{bookingUid}/reschedule": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Reschedule a booking for a selected host, using normal scheduling restrictions",
+        "operationId": "BookingsController20260225RescheduleWithHost",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-02-25",
+              "example": "2026-02-25"
+            }
+          },
+          {
+            "name": "bookingUid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "description": "The host to book using normal scheduling restrictions",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBookingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201Response"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201Response"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-oauth-scopes": [
+          "BOOKING_WRITE"
+        ]
+      }
+    },
     "/v2/bookings/force/{hostUserId}": {
       "post": {
         "tags": [
@@ -12621,7 +12781,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookingsController20260225CreateBookingRequest"
+                "$ref": "#/components/schemas/BookingsController20260225BookWithHostRequest"
               }
             }
           },
@@ -12798,7 +12958,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BookingsController20260225CreateBookingRequest"
+                "$ref": "#/components/schemas/BookingsController20260225BookWithHostRequest"
               }
             }
           },
@@ -26918,6 +27078,134 @@
         ]
       }
     },
+    "/v2/routing-forms/{routingFormId}/calculate-slots/with-host/{hostUserId}": {
+      "post": {
+        "tags": [
+          "Routing forms"
+        ],
+        "summary": "Calculate normal selected-host slots from routing answers",
+        "description": "Keeps the routing result and other required hosts constrained. Only authorized hosts/admins can read safe conflict reason codes.",
+        "operationId": "RoutingFormsControllerCalculateSelectedHostSlots",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "\n      Time starting from which available slots should be checked.\n    \n      Must be in UTC timezone as ISO 8601 datestring.\n      \n      You can pass date without hours which defaults to start of day or specify hours:\n      2024-08-13 (will have hours 00:00:00 aka at very beginning of the date) or you can specify hours manually like 2024-08-13T09:00:00Z\n      ",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2033-09-05"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "description": "\n      Time until which available slots should be checked.\n      \n      Must be in UTC timezone as ISO 8601 datestring.\n      \n      You can pass date without hours which defaults to end of day or specify hours:\n      2024-08-20 (will have hours 23:59:59 aka at the very end of the date) or you can specify hours manually like 2024-08-20T18:00:00Z",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2033-09-06"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "description": "Time zone in which the available slots should be returned. Defaults to UTC.",
+            "schema": {
+              "type": "string",
+              "example": "Europe/Rome"
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "description": "If event type has multiple possible durations then you can specify the desired duration here. Also, if you are fetching slots for a dynamic event then you can specify the duration her which defaults to 30, meaning that returned slots will be each 30 minutes long.",
+            "schema": {
+              "type": "number",
+              "example": "60"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "Format of slot times in response. Use \u0027range\u0027 to get start and end times.",
+            "schema": {
+              "$ref": "#/components/schemas/RoutingFormsControllerCalculateSelectedHostSlotsFormatParameter"
+            }
+          },
+          {
+            "name": "bookingUidToReschedule",
+            "in": "query",
+            "description": "The unique identifier of the booking being rescheduled. When provided will ensure that the original booking time appears within the returned available slots when rescheduling.",
+            "schema": {
+              "type": "string",
+              "example": "abc123def456"
+            }
+          },
+          {
+            "name": "rescheduleWithSameHost",
+            "in": "query",
+            "description": "Only for round robin event types that allow the person rescheduling to choose the host. True returns slots of the original host, false returns slots of any available host. Ignored for other event types.",
+            "schema": {
+              "type": "boolean",
+              "example": true
+            }
+          },
+          {
+            "name": "routingFormId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The routing form response, as a map of field identifier to answer. Answers use the option label, not the option id. Must not be empty - without answers no route can match.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutingFormsControllerCalculateSelectedHostSlotsRequestRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutingFormsControllerCalculateSelectedHostSlots200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_TYPE_READ",
+          "BOOKING_WRITE"
+        ]
+      }
+    },
     "/v2/routing-forms/{routingFormId}/calculate-host-override-slots/{hostUserId}": {
       "post": {
         "tags": [
@@ -27637,6 +27925,142 @@
         },
         "x-oauth-scopes": [
           "APPS_WRITE"
+        ]
+      }
+    },
+    "/v2/slots/with-host/{hostUserId}": {
+      "get": {
+        "tags": [
+          "Slots"
+        ],
+        "summary": "Get a selected host\u0027s available times",
+        "description": "Select a configured host under normal working hours, calendar conflicts, buffers and limits. Requires authenticated staff authority; routing and other required hosts remain enforced.",
+        "operationId": "SlotsController20240904GetSelectedHostSlots",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2024-09-04. If not set to this value, the endpoint will default to an older version.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2024-09-04",
+              "example": "2024-09-04"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "reservationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bookingUidToReschedule",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationSlug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamSlug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTypeSlug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTypeId",
+            "in": "query",
+            "description": "Persisted event ID; alternatively use eventTypeSlug with username or teamSlug.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotsController20240904GetSelectedHostSlots200Response"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_TYPE_READ",
+          "BOOKING_WRITE"
         ]
       }
     },
@@ -68127,6 +68551,36 @@
         },
         "description": "The next session that has not started and is not cancelled. null when there is none."
       },
+      "EventSessionSummaryOutputCheckInSession": {
+        "required": [
+          "startTime",
+          "endTime",
+          "checkInOpensAt",
+          "checkInClosesAt"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checkInOpensAt": {
+            "type": "string",
+            "description": "When hosts can start checking guests in to this session: 12 hours before it starts.",
+            "format": "date-time"
+          },
+          "checkInClosesAt": {
+            "type": "string",
+            "description": "When check-in to this session closes: 12 hours after it ends.",
+            "format": "date-time"
+          }
+        },
+        "description": "The published session check-in applies to now: the one in progress, else the nearest whose check-in window is open, else the next to start. It changes as sessions pass; the Event\u0027s own \u0060checkInOpensAt\u0060 and \u0060checkInClosesAt\u0060 span the whole series. null when no session is left."
+      },
       "EventOutputDtoSessionSummary": {
         "required": [
           "sessionCount",
@@ -68147,6 +68601,9 @@
             "description": "When the last session that is not cancelled ends. null when every session is cancelled.",
             "format": "date-time",
             "nullable": true
+          },
+          "checkInSession": {
+            "$ref": "#/components/schemas/EventSessionSummaryOutputCheckInSession"
           }
         },
         "description": "A series\u0027 sessions at a glance. Omitted for a single Event."
@@ -69491,6 +69948,49 @@
           }
         }
       },
+      "BookingsController20260225BookWithHostRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateBookingInput20240813"
+          },
+          {
+            "$ref": "#/components/schemas/CreateInstantBookingInput20240813"
+          },
+          {
+            "$ref": "#/components/schemas/CreateRecurringBookingInput20240813"
+          }
+        ]
+      },
+      "BookingsController20260225BookWithHost201Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseData"
+          }
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseData"
+          }
+        }
+      },
       "BookingsController20260225ForceBooking201Response": {
         "required": [
           "status",
@@ -69530,19 +70030,6 @@
             "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseData"
           }
         }
-      },
-      "BookingsController20260225CreateBookingRequest": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/CreateBookingInput20240813"
-          },
-          {
-            "$ref": "#/components/schemas/CreateInstantBookingInput20240813"
-          },
-          {
-            "$ref": "#/components/schemas/CreateRecurringBookingInput20240813"
-          }
-        ]
       },
       "BookingsController20260225CancelBookingRequest": {
         "oneOf": [
@@ -69641,6 +70128,21 @@
           }
         ]
       },
+      "RoutingFormsControllerCalculateSelectedHostSlots200Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/RoutingFormsControllerCalculateSelectedHostSlots200ResponseData"
+          }
+        }
+      },
       "RoutingFormsControllerCalculateHostOverrideSlots200Response": {
         "required": [
           "status",
@@ -69653,6 +70155,21 @@
           },
           "data": {
             "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlots200ResponseData"
+          }
+        }
+      },
+      "SlotsController20240904GetSelectedHostSlots200Response": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SlotsController20240904GetSelectedHostSlots200ResponseData"
           }
         }
       },
@@ -69714,6 +70231,16 @@
       "CreditsControllerChargeCredits200ResponseSchema": {
         "type": "object"
       },
+      "RoutingFormsControllerCalculateSelectedHostSlotsRequestRequestBody": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "email": "jane@example.com",
+          "department": "sales"
+        }
+      },
       "RoutingFormsControllerCalculateHostOverrideSlotsRequestRequestBody": {
         "type": "object",
         "additionalProperties": {
@@ -69739,6 +70266,41 @@
         "example": {
           "status": "success"
         }
+      },
+      "BookingsController20260225BookWithHost201ResponseData": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf2"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf3"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf4"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf5"
+          }
+        ]
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseData": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf2"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf3"
+          },
+          {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf4"
+          }
+        ]
       },
       "BookingsController20260225ForceBooking201ResponseData": {
         "oneOf": [
@@ -69774,6 +70336,1175 @@
             "$ref": "#/components/schemas/BookingsController20260225ForceRescheduleBooking201ResponseDataOneOf4"
           }
         ]
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf1": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf1Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf1BookingFieldsResponses"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf2": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses",
+          "instantMeetingExpiresAt",
+          "instantMeetingExpiresInSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstantBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf2Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf2BookingFieldsResponses"
+          },
+          "instantMeetingExpiresAt": {
+            "type": "string",
+            "description": "When the instant meeting request expires if no host has accepted it.",
+            "example": "2024-08-13T15:32:00.000Z"
+          },
+          "instantMeetingExpiresInSeconds": {
+            "type": "number",
+            "description": "The seconds hosts have to accept the instant meeting: the requested instantMeetingExpiresInSeconds capped to the event type\u0027s instant meeting expiry setting, or that setting when none was requested.",
+            "example": 120
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf3": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf3Item"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf4": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf4Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf5": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf5Item"
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf1": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf1Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf1BookingFieldsResponses"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf2": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/RecurringBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf2Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf2BookingFieldsResponses"
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf3": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf3Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf4": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225RescheduleWithHost201ResponseDataOneOf4Metadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
       },
       "BookingsController20260225ForceBooking201ResponseDataOneOf1": {
         "required": [
@@ -71543,6 +73274,21 @@
           }
         }
       },
+      "RoutingFormsControllerCalculateSelectedHostSlots200ResponseData": {
+        "required": [
+          "eventTypeId",
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "eventTypeId": {
+            "type": "number"
+          },
+          "slots": {
+            "$ref": "#/components/schemas/RoutingFormsControllerCalculateSelectedHostSlots200ResponseDataSlots"
+          }
+        }
+      },
       "RoutingFormsControllerCalculateHostOverrideSlots200ResponseData": {
         "required": [
           "eventTypeId",
@@ -71555,6 +73301,20 @@
           },
           "slots": {
             "$ref": "#/components/schemas/RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlots"
+          }
+        }
+      },
+      "SlotsController20240904GetSelectedHostSlots200ResponseData": {
+        "required": [
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "slots": {
+            "$ref": "#/components/schemas/SlotsController20240904GetSelectedHostSlots200ResponseDataSlots"
+          },
+          "traceId": {
+            "type": "string"
           }
         }
       },
@@ -71599,6 +73359,430 @@
             "type": "number",
             "nullable": true
           }
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf1Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf1BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf2Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf2BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf3Item": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "attendees",
+          "bookingFieldsResponses",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/RecurringBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf3ItemMetadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingAttendee"
+            }
+          },
+          "guests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ]
+          },
+          "bookingFieldsResponses": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf3ItemBookingFieldsResponses"
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf4Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf5Item": {
+        "required": [
+          "id",
+          "uid",
+          "title",
+          "description",
+          "hosts",
+          "status",
+          "start",
+          "end",
+          "duration",
+          "eventTypeId",
+          "eventType",
+          "location",
+          "absentHost",
+          "createdAt",
+          "updatedAt",
+          "seatUid",
+          "attendees",
+          "recurringBookingUid"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 123
+          },
+          "uid": {
+            "type": "string",
+            "example": "booking_uid_123"
+          },
+          "title": {
+            "type": "string",
+            "example": "Consultation"
+          },
+          "description": {
+            "type": "string",
+            "example": "Learn how to integrate scheduling into marketplace."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingHost"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput20240813Status"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "example": "User requested cancellation"
+          },
+          "cancelledByEmail": {
+            "type": "string",
+            "example": "canceller@example.com",
+            "x-client-original-format": "email"
+          },
+          "reschedulingReason": {
+            "type": "string",
+            "example": "User rescheduled the event"
+          },
+          "rescheduledByEmail": {
+            "type": "string",
+            "example": "rescheduler@example.com",
+            "x-client-original-format": "email"
+          },
+          "rescheduledFromUid": {
+            "type": "string",
+            "description": "UID of the previous booking from which this booking was rescheduled.",
+            "example": "previous_uid_123"
+          },
+          "rescheduledToUid": {
+            "type": "string",
+            "description": "UID of the new booking to which this booking was rescheduled.",
+            "example": "new_uid_456"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T16:30:00Z"
+          },
+          "duration": {
+            "type": "number",
+            "example": 60
+          },
+          "eventTypeId": {
+            "type": "number",
+            "description": "Deprecated - rely on \u0027eventType\u0027 object containing the id instead.",
+            "example": 50,
+            "deprecated": true
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "eventUuid": {
+            "type": "string",
+            "description": "UUID of the Event this booking belongs to. Pass it to \u0060GET /v2/events/{uuid}\u0060 to fetch the Event. \u0060null\u0060 when the booking is not for an Event.",
+            "nullable": true,
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "description": "Deprecated - rely on \u0027location\u0027 field instead.",
+            "example": "https://example.com/recurring-meeting",
+            "deprecated": true,
+            "x-client-original-format": "uri"
+          },
+          "location": {
+            "type": "string",
+            "example": "https://example.com/meeting"
+          },
+          "absentHost": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2024-08-13T15:30:00Z"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/BookingsController20260225BookWithHost201ResponseDataOneOf5ItemMetadata"
+          },
+          "rating": {
+            "type": "number",
+            "example": 4
+          },
+          "icsUid": {
+            "type": "string",
+            "description": "UID of ICS event.",
+            "example": "ics_uid_123"
+          },
+          "seatUid": {
+            "type": "string",
+            "example": "3be561a9-31f1-4b8e-aefc-9d9a085f0dd1"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeatedAttendee"
+            }
+          },
+          "recurringBookingUid": {
+            "type": "string",
+            "example": "recurring_uid_987"
+          },
+          "hostOverrideNotificationStatus": {
+            "$ref": "#/components/schemas/IncompleteHostOverrideNotificationStatus"
+          }
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf1Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf1BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf2Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf2BookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf3Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseDataOneOf4Metadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
         }
       },
       "BookingsController20260225ForceBooking201ResponseDataOneOf1Metadata": {
@@ -72092,6 +74276,20 @@
         },
         "nullable": true
       },
+      "RoutingFormsControllerCalculateSelectedHostSlots200ResponseDataSlots": {
+        "required": [
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "slots": {
+            "$ref": "#/components/schemas/RoutingFormsControllerCalculateSelectedHostSlots200ResponseDataSlotsSlots"
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
       "RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlots": {
         "required": [
           "slots"
@@ -72103,6 +74301,48 @@
           },
           "traceId": {
             "type": "string"
+          }
+        }
+      },
+      "SlotsController20240904GetSelectedHostSlots200ResponseDataSlots": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "required": [
+              "time"
+            ],
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "overrideReasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "overrideCalendarProviders": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bypassed": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "type": "number"
+              },
+              "bookingUid": {
+                "type": "string"
+              },
+              "held": {
+                "type": "boolean"
+              }
+            }
           }
         }
       },
@@ -72174,6 +74414,31 @@
           }
         }
       },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf3ItemMetadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf3ItemBookingFieldsResponses": {
+        "type": "object",
+        "description": "Booking field responses consisting of an object with booking field slug as keys and user response as values.",
+        "example": {
+          "customField": "customValue"
+        }
+      },
+      "BookingsController20260225BookWithHost201ResponseDataOneOf5ItemMetadata": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "example": {
+          "key": "value"
+        }
+      },
       "BookingsController20260225ForceBooking201ResponseDataOneOf3ItemMetadata": {
         "type": "object",
         "additionalProperties": {
@@ -72197,6 +74462,48 @@
         },
         "example": {
           "key": "value"
+        }
+      },
+      "RoutingFormsControllerCalculateSelectedHostSlots200ResponseDataSlotsSlots": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "required": [
+              "time"
+            ],
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "overrideReasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "overrideCalendarProviders": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bypassed": {
+                "type": "boolean"
+              },
+              "attendees": {
+                "type": "number"
+              },
+              "bookingUid": {
+                "type": "string"
+              },
+              "held": {
+                "type": "boolean"
+              }
+            }
+          }
         }
       },
       "RoutingFormsControllerCalculateHostOverrideSlots200ResponseDataSlotsSlots": {
@@ -98688,7 +100995,7 @@
           "cancelled"
         ],
         "type": "string",
-        "description": "Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, published once published, draft otherwise.",
+        "description": "Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, or once a series\u0027 cancel has started while its sessions are still being cancelled (cancelledAt stays null until that finishes), published once published, draft otherwise.",
         "x-ms-enum": {
           "name": "EventOutputDtoStatus",
           "modelAsString": false,
@@ -104601,6 +106908,48 @@
           ]
         }
       },
+      "BookingsController20260225BookWithHost201ResponseStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BookingsController20260225BookWithHost201ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "BookingsController20260225RescheduleWithHost201ResponseStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BookingsController20260225RescheduleWithHost201ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "BookingsController20260225ForceBooking201ResponseStatus": {
         "enum": [
           "success",
@@ -107629,6 +109978,28 @@
             {
               "value": "desc",
               "name": "Desc"
+            }
+          ]
+        }
+      },
+      "RoutingFormsControllerCalculateSelectedHostSlotsFormatParameter": {
+        "enum": [
+          "range",
+          "time"
+        ],
+        "type": "string",
+        "example": "range",
+        "x-ms-enum": {
+          "name": "RoutingFormsControllerCalculateSelectedHostSlotsFormatParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "range",
+              "name": "Range"
+            },
+            {
+              "value": "time",
+              "name": "Time"
             }
           ]
         }
@@ -114735,6 +117106,35 @@
         }
       }
     },
+    "EventCheckInSessionOutput": {
+      "required": [
+        "startTime",
+        "endTime",
+        "checkInOpensAt",
+        "checkInClosesAt"
+      ],
+      "type": "object",
+      "properties": {
+        "startTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checkInOpensAt": {
+          "type": "string",
+          "description": "When hosts can start checking guests in to this session: 12 hours before it starts.",
+          "format": "date-time"
+        },
+        "checkInClosesAt": {
+          "type": "string",
+          "description": "When check-in to this session closes: 12 hours after it ends.",
+          "format": "date-time"
+        }
+      }
+    },
     "EventSessionSummaryOutput": {
       "required": [
         "sessionCount",
@@ -114755,6 +117155,9 @@
           "description": "When the last session that is not cancelled ends. null when every session is cancelled.",
           "format": "date-time",
           "nullable": true
+        },
+        "checkInSession": {
+          "$ref": "#/components/schemas/EventSessionSummaryOutputCheckInSession"
         }
       }
     },
@@ -117165,7 +119568,30 @@
     "RoutedToPerPeriodInputColumnFiltersItemValueData": {
       "type": "object"
     },
+    "BookingsController20260225RescheduleWithHostRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/RescheduleBookingInput20240813"
+        },
+        {
+          "$ref": "#/components/schemas/RescheduleSeatedBookingInput20240813"
+        }
+      ]
+    },
     "BookingsController20260225ForceBookingRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/CreateBookingInput20240813"
+        },
+        {
+          "$ref": "#/components/schemas/CreateInstantBookingInput20240813"
+        },
+        {
+          "$ref": "#/components/schemas/CreateRecurringBookingInput20240813"
+        }
+      ]
+    },
+    "BookingsController20260225CreateBookingRequest": {
       "oneOf": [
         {
           "$ref": "#/components/schemas/CreateBookingInput20240813"
@@ -117229,6 +119655,16 @@
           "integration": "#/components/schemas/EventIntegrationLocationInput",
           "organizersDefaultApp": "#/components/schemas/EventOrganizersDefaultAppLocationInput"
         }
+      }
+    },
+    "RoutingFormsControllerCalculateSelectedHostSlotsRequest": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "example": {
+        "email": "jane@example.com",
+        "department": "sales"
       }
     },
     "RoutingFormsControllerCalculateHostOverrideSlotsRequest": {

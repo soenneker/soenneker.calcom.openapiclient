@@ -12967,6 +12967,334 @@
         "x-oauth-scopes": ["BOOKING_READ"]
       }
     },
+    "/v2/bookings/with-host/{hostUserId}": {
+      "post": {
+        "operationId": "BookingsController_2026_02_25_bookWithHost",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2026-02-25",
+              "default": "2026-02-25"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "required": true,
+            "in": "path",
+            "description": "The host to book using normal scheduling restrictions",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateBookingInput_2024_08_13"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateInstantBookingInput_2024_08_13"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateRecurringBookingInput_2024_08_13"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["success", "error"]
+                    },
+                    "data": {
+                      "oneOf": [
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/BookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/InstantBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "$ref": "#/components/schemas/RecurringBookingOutput_2024_08_13"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "hostOverrideNotificationStatus": {
+                                    "type": "string",
+                                    "enum": ["incomplete"],
+                                    "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/CreateSeatedBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput_2024_08_13"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "hostOverrideNotificationStatus": {
+                                    "type": "string",
+                                    "enum": ["incomplete"],
+                                    "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a booking for a selected host, using normal scheduling restrictions",
+        "tags": ["Bookings"],
+        "x-oauth-scopes": ["BOOKING_WRITE"]
+      }
+    },
+    "/v2/bookings/with-host/{hostUserId}/{bookingUid}/reschedule": {
+      "post": {
+        "operationId": "BookingsController_2026_02_25_rescheduleWithHost",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2026-02-25",
+              "default": "2026-02-25"
+            }
+          },
+          {
+            "name": "bookingUid",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Bearer API key or user access token with booking-write permission",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "required": true,
+            "in": "path",
+            "description": "The host to book using normal scheduling restrictions",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/RescheduleBookingInput_2024_08_13"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RescheduleSeatedBookingInput_2024_08_13"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["success", "error"]
+                    },
+                    "data": {
+                      "oneOf": [
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/BookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/RecurringBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/CreateSeatedBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/CreateRecurringSeatedBookingOutput_2024_08_13"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "hostOverrideNotificationStatus": {
+                                  "type": "string",
+                                  "enum": ["incomplete"],
+                                  "description": "The booking is saved, but calendar synchronization or notification delivery could not be fully confirmed. Retry only with the same Idempotency-Key and details."
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Reschedule a booking for a selected host, using normal scheduling restrictions",
+        "tags": ["Bookings"],
+        "x-oauth-scopes": ["BOOKING_WRITE"]
+      }
+    },
     "/v2/bookings/force/{hostUserId}": {
       "post": {
         "operationId": "BookingsController_2026_02_25_forceBooking",
@@ -26760,6 +27088,208 @@
         "x-oauth-scopes": ["SCHEDULE_WRITE"]
       }
     },
+    "/v2/routing-forms/{routingFormId}/calculate-slots/with-host/{hostUserId}": {
+      "post": {
+        "description": "Keeps the routing result and other required hosts constrained. Only authorized hosts/admins can read safe conflict reason codes.",
+        "operationId": "RoutingFormsController_calculateSelectedHostSlots",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "required": true,
+            "in": "query",
+            "description": "\n      Time starting from which available slots should be checked.\n    \n      Must be in UTC timezone as ISO 8601 datestring.\n      \n      You can pass date without hours which defaults to start of day or specify hours:\n      2024-08-13 (will have hours 00:00:00 aka at very beginning of the date) or you can specify hours manually like 2024-08-13T09:00:00Z\n      ",
+            "schema": {
+              "example": "2033-09-05",
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "required": true,
+            "in": "query",
+            "description": "\n      Time until which available slots should be checked.\n      \n      Must be in UTC timezone as ISO 8601 datestring.\n      \n      You can pass date without hours which defaults to end of day or specify hours:\n      2024-08-20 (will have hours 23:59:59 aka at the very end of the date) or you can specify hours manually like 2024-08-20T18:00:00Z",
+            "schema": {
+              "example": "2033-09-06",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeZone",
+            "required": false,
+            "in": "query",
+            "description": "Time zone in which the available slots should be returned. Defaults to UTC.",
+            "schema": {
+              "example": "Europe/Rome",
+              "type": "string"
+            }
+          },
+          {
+            "name": "duration",
+            "required": false,
+            "in": "query",
+            "description": "If event type has multiple possible durations then you can specify the desired duration here. Also, if you are fetching slots for a dynamic event then you can specify the duration her which defaults to 30, meaning that returned slots will be each 30 minutes long.",
+            "schema": {
+              "example": "60",
+              "type": "number"
+            }
+          },
+          {
+            "name": "format",
+            "required": false,
+            "in": "query",
+            "description": "Format of slot times in response. Use 'range' to get start and end times.",
+            "schema": {
+              "example": "range",
+              "type": "string",
+              "enum": ["range", "time"]
+            }
+          },
+          {
+            "name": "bookingUidToReschedule",
+            "required": false,
+            "in": "query",
+            "description": "The unique identifier of the booking being rescheduled. When provided will ensure that the original booking time appears within the returned available slots when rescheduling.",
+            "schema": {
+              "example": "abc123def456",
+              "type": "string"
+            }
+          },
+          {
+            "name": "rescheduleWithSameHost",
+            "required": false,
+            "in": "query",
+            "description": "Only for round robin event types that allow the person rescheduling to choose the host. True returns slots of the original host, false returns slots of any available host. Ignored for other event types.",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "routingFormId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The routing form response, as a map of field identifier to answer. Answers use the option label, not the option id. Must not be empty - without answers no route can match.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "example": {
+                  "email": "jane@example.com",
+                  "department": "sales"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["success"]
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": ["eventTypeId", "slots"],
+                      "properties": {
+                        "eventTypeId": {
+                          "type": "number"
+                        },
+                        "slots": {
+                          "type": "object",
+                          "required": ["slots"],
+                          "properties": {
+                            "slots": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "required": ["time"],
+                                  "properties": {
+                                    "time": {
+                                      "type": "string",
+                                      "format": "date-time"
+                                    },
+                                    "overrideReasons": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "overrideCalendarProviders": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "bypassed": {
+                                      "type": "boolean"
+                                    },
+                                    "attendees": {
+                                      "type": "number"
+                                    },
+                                    "bookingUid": {
+                                      "type": "string"
+                                    },
+                                    "held": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "traceId": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Calculate normal selected-host slots from routing answers",
+        "tags": ["Routing forms"],
+        "x-oauth-scopes": ["EVENT_TYPE_READ", "BOOKING_WRITE"]
+      }
+    },
     "/v2/routing-forms/{routingFormId}/calculate-host-override-slots/{hostUserId}": {
       "post": {
         "description": "Keeps the routing result and other required hosts constrained. Only authorized hosts/admins can read safe conflict reason codes.",
@@ -27513,6 +28043,202 @@
         "summary": "Delete a selected calendar",
         "tags": ["Selected Calendars"],
         "x-oauth-scopes": ["APPS_WRITE"]
+      }
+    },
+    "/v2/slots/with-host/{hostUserId}": {
+      "get": {
+        "description": "Select a configured host under normal working hours, calendar conflicts, buffers and limits. Requires authenticated staff authority; routing and other required hosts remain enforced.",
+        "operationId": "SlotsController_2024_09_04_getSelectedHostSlots",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2024-09-04. If not set to this value, the endpoint will default to an older version.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2024-09-04",
+              "default": "2024-09-04"
+            }
+          },
+          {
+            "name": "hostUserId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "reservationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bookingUidToReschedule",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "duration",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "timeZone",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "organizationSlug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamSlug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "username",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTypeSlug",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventTypeId",
+            "required": false,
+            "in": "query",
+            "description": "Persisted event ID; alternatively use eventTypeSlug with username or teamSlug.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be `Bearer <token>` where `<token>` is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["success"]
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": ["slots"],
+                      "properties": {
+                        "slots": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": ["time"],
+                              "properties": {
+                                "time": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "overrideReasons": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "overrideCalendarProviders": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "bypassed": {
+                                  "type": "boolean"
+                                },
+                                "attendees": {
+                                  "type": "number"
+                                },
+                                "bookingUid": {
+                                  "type": "string"
+                                },
+                                "held": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "traceId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a selected host's available times",
+        "tags": ["Slots"],
+        "x-oauth-scopes": ["EVENT_TYPE_READ", "BOOKING_WRITE"]
       }
     },
     "/v2/slots/host-overrides/{hostUserId}": {
@@ -65169,6 +65895,30 @@
         },
         "required": ["startTime", "endTime"]
       },
+      "EventCheckInSessionOutput": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "endTime": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "checkInOpensAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "When hosts can start checking guests in to this session: 12 hours before it starts."
+          },
+          "checkInClosesAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "When check-in to this session closes: 12 hours after it ends."
+          }
+        },
+        "required": ["startTime", "endTime", "checkInOpensAt", "checkInClosesAt"]
+      },
       "EventSessionSummaryOutput": {
         "type": "object",
         "properties": {
@@ -65191,6 +65941,16 @@
             "type": "string",
             "nullable": true,
             "description": "When the last session that is not cancelled ends. null when every session is cancelled."
+          },
+          "checkInSession": {
+            "nullable": true,
+            "description": "The published session check-in applies to now: the one in progress, else the nearest whose check-in window is open, else the next to start. It changes as sessions pass; the Event's own `checkInOpensAt` and `checkInClosesAt` span the whole series. null when no session is left.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventCheckInSessionOutput"
+              }
+            ]
           }
         },
         "required": ["sessionCount", "nextSession", "lastSessionEndTime"]
@@ -65488,7 +66248,7 @@
           },
           "status": {
             "type": "string",
-            "description": "Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, published once published, draft otherwise.",
+            "description": "Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, or once a series' cancel has started while its sessions are still being cancelled (cancelledAt stays null until that finishes), published once published, draft otherwise.",
             "enum": ["draft", "published", "cancelled"]
           },
           "kind": {

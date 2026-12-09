@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.CalCom.OpenApiClient.Models
 {
-    /// <summary>Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, published once published, draft otherwise.</summary>
+    /// <summary>Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, or once a series&apos; cancel has started while its sessions are still being cancelled (cancelledAt stays null until that finishes), published once published, draft otherwise.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum EventOutputDtoStatus
     {

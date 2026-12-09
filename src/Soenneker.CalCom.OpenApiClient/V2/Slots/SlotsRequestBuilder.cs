@@ -7,6 +7,7 @@ using Soenneker.CalCom.OpenApiClient.Models;
 using Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrideOptions;
 using Soenneker.CalCom.OpenApiClient.V2.Slots.HostOverrides;
 using Soenneker.CalCom.OpenApiClient.V2.Slots.Reservations;
+using Soenneker.CalCom.OpenApiClient.V2.Slots.WithHost;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -34,6 +35,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Slots
         public global::Soenneker.CalCom.OpenApiClient.V2.Slots.Reservations.ReservationsRequestBuilder Reservations
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Slots.Reservations.ReservationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The withHost property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Slots.WithHost.WithHostRequestBuilder WithHost
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Slots.WithHost.WithHostRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Slots.SlotsRequestBuilder"/> and sets the default values.

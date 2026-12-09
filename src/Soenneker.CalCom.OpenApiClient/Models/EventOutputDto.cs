@@ -312,7 +312,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>The startTime property</summary>
         public DateTimeOffset? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("startTime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startTime"); else _explicitNullProperties?.Remove("startTime"); } }
         private DateTimeOffset? _explicitNullValueStartTime = default!;
-        /// <summary>Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, published once published, draft otherwise.</summary>
+        /// <summary>Lifecycle status that summarises hidden, publishedAt and cancelledAt: cancelled when the Event was cancelled, or once a series&apos; cancel has started while its sessions are still being cancelled (cancelledAt stays null until that finishes), published once published, draft otherwise.</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.EventOutputDtoStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.EventOutputDtoStatus? _explicitNullValueStatus = default!;
         /// <summary>Owning team id for a team-owned Event; null for a personal one.</summary>
