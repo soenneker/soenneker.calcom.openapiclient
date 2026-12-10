@@ -22,6 +22,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Reschedule;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.RoutingTrace;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Seats;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Transcripts;
+using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.VideoTokens;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -124,6 +125,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Transcripts.TranscriptsRequestBuilder Transcripts
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Transcripts.TranscriptsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The videoTokens property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.VideoTokens.VideoTokensRequestBuilder VideoTokens
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.VideoTokens.VideoTokensRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.WithBookingUItemRequestBuilder"/> and sets the default values.

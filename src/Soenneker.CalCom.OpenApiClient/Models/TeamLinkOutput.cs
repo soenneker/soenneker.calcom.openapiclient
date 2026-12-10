@@ -59,6 +59,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("currency") is { } nullNodeCurrency && nullNodeCurrency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Currency = null;
             if (parseNode.GetChildNode("customName") is null) { _explicitNullValueCustomName = default!; _explicitNullProperties?.Remove("customName"); }
             else if (parseNode.GetChildNode("customName") is { } nullNodeCustomName && nullNodeCustomName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomName = null;
+            if (parseNode.GetChildNode("defaultGuests") is null) { _explicitNullValueDefaultGuests = default!; _explicitNullProperties?.Remove("defaultGuests"); }
+            else if (parseNode.GetChildNode("defaultGuests") is { } nullNodeDefaultGuests && nullNodeDefaultGuests.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultGuests = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("destinationCalendar") is null) { _explicitNullValueDestinationCalendar = default!; _explicitNullProperties?.Remove("destinationCalendar"); }
@@ -312,6 +314,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 #else
         public string CustomName { get => _explicitNullValueCustomName; set { _explicitNullValueCustomName = value; AdditionalData?.Remove("customName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customName"); else _explicitNullProperties?.Remove("customName"); } }
         private string _explicitNullValueCustomName = default!;
+#endif
+        /// <summary>Default guests: email addresses added as guests to every new booking of this event type, such as meeting bots or notetakers. Empty when there are none. A managed event type&apos;s copy returns its parent&apos;s list. Not used on event types with seats. Left out of public listings.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DefaultGuests { get => _explicitNullValueDefaultGuests; set { _explicitNullValueDefaultGuests = value; AdditionalData?.Remove("defaultGuests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultGuests"); else _explicitNullProperties?.Remove("defaultGuests"); } }
+        private List<string>? _explicitNullValueDefaultGuests = default!;
+#nullable restore
+#else
+        public List<string> DefaultGuests { get => _explicitNullValueDefaultGuests; set { _explicitNullValueDefaultGuests = value; AdditionalData?.Remove("defaultGuests"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultGuests"); else _explicitNullProperties?.Remove("defaultGuests"); } }
+        private List<string> _explicitNullValueDefaultGuests = default!;
 #endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -607,7 +619,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(70)
+            return new Dictionary<string, Action<IParseNode>>(71)
             {
                 { "afterEventBuffer", n => { AfterEventBuffer = n.GetDoubleValue(); } },
                 { "allowRRHostChoiceOnReschedule", n => { AllowRRHostChoiceOnReschedule = n.GetBoolValue(); } },
@@ -630,6 +642,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "crm", n => { Crm = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.TeamLinkOutputCrm>(global::Soenneker.CalCom.OpenApiClient.Models.TeamLinkOutputCrm.CreateFromDiscriminatorValue); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "customName", n => { CustomName = n.GetStringValue(); } },
+                { "defaultGuests", n => { DefaultGuests = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "destinationCalendar", n => { DestinationCalendar = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.DestinationCalendar20240614>(global::Soenneker.CalCom.OpenApiClient.Models.DestinationCalendar20240614.CreateFromDiscriminatorValue); } },
                 { "disableCancelling", n => { DisableCancelling = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.TeamLinkOutputDisableCancelling>(global::Soenneker.CalCom.OpenApiClient.Models.TeamLinkOutputDisableCancelling.CreateFromDiscriminatorValue); } },
@@ -709,6 +722,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.TeamLinkOutputCrm>("crm", Crm);
             writer.WriteStringValue("currency", Currency);
             writer.WriteStringValue("customName", CustomName);
+            writer.WriteCollectionOfPrimitiveValues<string>("defaultGuests", DefaultGuests);
             writer.WriteStringValue("description", Description);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.DestinationCalendar20240614>("destinationCalendar", DestinationCalendar);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.TeamLinkOutputDisableCancelling>("disableCancelling", DisableCancelling);

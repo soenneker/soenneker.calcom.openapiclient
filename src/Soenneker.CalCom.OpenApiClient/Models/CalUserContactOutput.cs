@@ -77,7 +77,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Whether the contact is one of the user&apos;s favorites.</summary>
         public bool? IsFavorite { get => _explicitNullValueIsFavorite; set { _explicitNullValueIsFavorite = value; AdditionalData?.Remove("isFavorite"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isFavorite"); else _explicitNullProperties?.Remove("isFavorite"); } }
         private bool? _explicitNullValueIsFavorite = default!;
-        /// <summary>The name from the contact&apos;s Cal account, or the stored name when that account has none.</summary>
+        /// <summary>The contact&apos;s stored name, or the name from their Cal account when none is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -107,7 +107,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public List<global::Soenneker.CalCom.OpenApiClient.Models.ContactTagOutput> Tags { get => _explicitNullValueTags; set { _explicitNullValueTags = value; AdditionalData?.Remove("tags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags"); else _explicitNullProperties?.Remove("tags"); } }
         private List<global::Soenneker.CalCom.OpenApiClient.Models.ContactTagOutput> _explicitNullValueTags = default!;
 #endif
-        /// <summary>The email belongs to a verified, discoverable Cal account. The contact shows the name from that account, and its name can&apos;t be changed.</summary>
+        /// <summary>The email belongs to a verified, discoverable Cal account. The contact shows the name from that account when it has no stored name.</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.CalUserType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.CalUserType? _explicitNullValueType = default!;
         /// <summary>The Cal account&apos;s username, null when the account has none yet.</summary>

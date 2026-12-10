@@ -44,7 +44,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Whether the contact is one of the user&apos;s favorites, which the Contacts page pins above the rest. Any contact can be a favorite, including one on Cal.</summary>
         public bool? IsFavorite { get => _explicitNullValueIsFavorite; set { _explicitNullValueIsFavorite = value; AdditionalData?.Remove("isFavorite"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isFavorite"); else _explicitNullProperties?.Remove("isFavorite"); } }
         private bool? _explicitNullValueIsFavorite = default!;
-        /// <summary>The contact&apos;s new name. A contact on Cal (`type: calUser`) can&apos;t have its name changed.</summary>
+        /// <summary>The contact&apos;s new name. On a contact on Cal (`type: calUser`) it replaces the name from their Cal account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

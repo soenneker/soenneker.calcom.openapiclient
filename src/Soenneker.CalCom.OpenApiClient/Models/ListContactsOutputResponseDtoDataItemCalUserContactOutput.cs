@@ -74,7 +74,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Whether the contact is one of the user&apos;s favorites.</summary>
         public bool? IsFavorite { get => _explicitNullValueIsFavorite; set { _explicitNullValueIsFavorite = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isFavorite"); else _explicitNullProperties?.Remove("isFavorite"); } }
         private bool? _explicitNullValueIsFavorite = default!;
-        /// <summary>The name from the contact&apos;s Cal account, or the stored name when that account has none.</summary>
+        /// <summary>The contact&apos;s stored name, or the name from their Cal account when none is stored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

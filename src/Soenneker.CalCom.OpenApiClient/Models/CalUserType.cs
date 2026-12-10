@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.CalCom.OpenApiClient.Models
 {
-    /// <summary>The email belongs to a verified, discoverable Cal account. The contact shows the name from that account, and its name can&apos;t be changed.</summary>
+    /// <summary>The email belongs to a verified, discoverable Cal account. The contact shows the name from that account when it has no stored name.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CalUserType
     {

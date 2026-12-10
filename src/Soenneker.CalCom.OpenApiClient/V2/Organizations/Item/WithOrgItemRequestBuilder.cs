@@ -16,6 +16,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Schedules;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.SecondaryDomains;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Users;
+using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.VideoEmbedOrigins;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Webhooks;
 using System.Collections.Generic;
 using System.IO;
@@ -98,6 +99,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Users.UsersRequestBuilder Users
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Users.UsersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The videoEmbedOrigins property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.VideoEmbedOrigins.VideoEmbedOriginsRequestBuilder VideoEmbedOrigins
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.VideoEmbedOrigins.VideoEmbedOriginsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The webhooks property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Webhooks.WebhooksRequestBuilder Webhooks

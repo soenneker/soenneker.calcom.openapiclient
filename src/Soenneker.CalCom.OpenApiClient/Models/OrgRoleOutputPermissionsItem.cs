@@ -448,6 +448,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         AppRead,
         #pragma warning restore CS1591
+        [EnumMember(Value = "app.addCalendar")]
+        #pragma warning disable CS1591
+        AppAddCalendar,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "app.addConferencing")]
+        #pragma warning disable CS1591
+        AppAddConferencing,
+        #pragma warning restore CS1591
         [EnumMember(Value = "discover.read")]
         #pragma warning disable CS1591
         DiscoverRead,

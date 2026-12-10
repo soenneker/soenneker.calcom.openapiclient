@@ -35,7 +35,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public global::Soenneker.CalCom.OpenApiClient.Models.OrganizationCalendarInvitesDataOutput Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.OrganizationCalendarInvitesDataOutput _explicitNullValueData = default!;
 #endif
-        /// <summary>The status property</summary>
+        /// <summary>Request status</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.SuccessStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.SuccessStatus? _explicitNullValueStatus = default!;
         /// <summary>

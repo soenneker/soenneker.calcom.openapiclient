@@ -38,7 +38,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Repeats every {count} week | month | year</summary>
         public double? Interval { get => _explicitNullValueInterval; set { _explicitNullValueInterval = value; AdditionalData?.Remove("interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interval"); else _explicitNullProperties?.Remove("interval"); } }
         private double? _explicitNullValueInterval = default!;
-        /// <summary>Repeats for a maximum of {count} events</summary>
+        /// <summary>Repeats for a maximum of {count} events. Above 32 is accepted only for event types that can use Recurring Booking V2.</summary>
         public double? Occurrences { get => _explicitNullValueOccurrences; set { _explicitNullValueOccurrences = value; AdditionalData?.Remove("occurrences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("occurrences"); else _explicitNullProperties?.Remove("occurrences"); } }
         private double? _explicitNullValueOccurrences = default!;
         /// <summary>
