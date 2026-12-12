@@ -9,7 +9,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class VideoTokenMintNotStartedOutputErrorDetails : IAdditionalDataHolder, IParsable
+    public partial class VideoTokenMintNotStartedDetails : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -39,21 +39,21 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public global::Soenneker.CalCom.OpenApiClient.Models.MeetingNotStartedOutcome? Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.MeetingNotStartedOutcome? _explicitNullValueOutcome = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedOutputErrorDetails"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedDetails"/> and sets the default values.
         /// </summary>
-        public VideoTokenMintNotStartedOutputErrorDetails()
+        public VideoTokenMintNotStartedDetails()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedOutputErrorDetails"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedDetails"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedOutputErrorDetails CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedDetails CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedOutputErrorDetails(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintNotStartedDetails(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model

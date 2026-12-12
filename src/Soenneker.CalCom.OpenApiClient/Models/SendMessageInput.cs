@@ -29,6 +29,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("scheduledAt") is { } nullNodeScheduledAt && nullNodeScheduledAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScheduledAt = null;
             if (parseNode.GetChildNode("segment") is null) { _explicitNullValueSegment = default!; _explicitNullProperties?.Remove("segment"); }
             else if (parseNode.GetChildNode("segment") is { } nullNodeSegment && nullNodeSegment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Segment = null;
+            if (parseNode.GetChildNode("sessionId") is null) { _explicitNullValueSessionId = default!; _explicitNullProperties?.Remove("sessionId"); }
+            else if (parseNode.GetChildNode("sessionId") is { } nullNodeSessionId && nullNodeSessionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionId = null;
             if (parseNode.GetChildNode("subject") is null) { _explicitNullValueSubject = default!; _explicitNullProperties?.Remove("subject"); }
             else if (parseNode.GetChildNode("subject") is { } nullNodeSubject && nullNodeSubject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Subject = null;
         }
@@ -61,7 +63,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public string LocationId { get => _explicitNullValueLocationId; set { _explicitNullValueLocationId = value; AdditionalData?.Remove("locationId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locationId"); else _explicitNullProperties?.Remove("locationId"); } }
         private string _explicitNullValueLocationId = default!;
 #endif
-        /// <summary>When to send the message, as an ISO 8601 date-time such as `2030-01-01T09:00:00Z`. It must be at least 5 minutes from now and earlier than 7 days after the Event ends. Omit it to send the message now. Cancel a scheduled message before this time with the cancel endpoint.</summary>
+        /// <summary>When to send the message, as an ISO 8601 date-time such as `2030-01-01T09:00:00Z`. It must be at least 5 minutes from now and earlier than 7 days after the Event ends, or for a series, before its last session ends (7 days after the chosen session ends with `sessionId`). Omit it to send the message now. Cancel a scheduled message before this time with the cancel endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ScheduledAt { get => _explicitNullValueScheduledAt; set { _explicitNullValueScheduledAt = value; AdditionalData?.Remove("scheduledAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduledAt"); else _explicitNullProperties?.Remove("scheduledAt"); } }
@@ -74,6 +76,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Which guests receive the message: `GOING` (confirmed, RSVP yes), `MAYBE` (confirmed, RSVP maybe) or `PENDING` (waiting for approval).</summary>
         public global::Soenneker.CalCom.OpenApiClient.Models.SendMessageInputSegment? Segment { get => _explicitNullValueSegment; set { _explicitNullValueSegment = value; AdditionalData?.Remove("segment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("segment"); else _explicitNullProperties?.Remove("segment"); } }
         private global::Soenneker.CalCom.OpenApiClient.Models.SendMessageInputSegment? _explicitNullValueSegment = default!;
+        /// <summary>For a series only: message the guests of this one session, from `GET /v2/events/{eventUuid}/sessions`. Omit it to message the guests of every upcoming session, each guest once. A session can be messaged until 7 days after it ends; the whole series until its last session ends.</summary>
+        public Guid? SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
+        private Guid? _explicitNullValueSessionId = default!;
         /// <summary>Email subject in plain text, up to 200 characters. HTML is refused.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -107,7 +112,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "checkedIn", n => { CheckedIn = n.GetBoolValue(); } },
@@ -115,6 +120,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "locationId", n => { LocationId = n.GetStringValue(); } },
                 { "scheduledAt", n => { ScheduledAt = n.GetStringValue(); } },
                 { "segment", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.SendMessageInputSegment>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSegment = default; _explicitNullProperties?.Remove("segment"); AdditionalData["segment"] = unknown; } else { Segment = parsed; AdditionalData.Remove("segment"); } } },
+                { "sessionId", n => { SessionId = n.GetGuidValue(); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
             };
         }
@@ -131,6 +137,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteStringValue("locationId", LocationId);
             writer.WriteStringValue("scheduledAt", ScheduledAt);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.SendMessageInputSegment>("segment", Segment);
+            writer.WriteGuidValue("sessionId", SessionId);
             writer.WriteStringValue("subject", Subject);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

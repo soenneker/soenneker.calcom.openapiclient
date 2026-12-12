@@ -116,6 +116,30 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         TeamImpersonate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "team.readProfileSettings")]
+        #pragma warning disable CS1591
+        TeamReadProfileSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readRoleSettings")]
+        #pragma warning disable CS1591
+        TeamReadRoleSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readTagSettings")]
+        #pragma warning disable CS1591
+        TeamReadTagSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readBookingLimitPoolSettings")]
+        #pragma warning disable CS1591
+        TeamReadBookingLimitPoolSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readGeneralSettings")]
+        #pragma warning disable CS1591
+        TeamReadGeneralSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readAppearanceSettings")]
+        #pragma warning disable CS1591
+        TeamReadAppearanceSettings,
+        #pragma warning restore CS1591
         [EnumMember(Value = "booking.read")]
         #pragma warning disable CS1591
         BookingRead,

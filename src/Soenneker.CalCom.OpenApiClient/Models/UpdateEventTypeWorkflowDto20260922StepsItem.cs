@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateDelayWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailAddressWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailAttendeeWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailHostWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateFilterWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateLeadEnrichmentWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePathsWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePhoneAttendeeWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePhoneNumberWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePhoneWhatsAppNumberWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateWebhookWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateAddToContactsWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateDelayWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailAddressWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailAttendeeWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailHostWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateFilterWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateLeadEnrichmentWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePathsWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePhoneAttendeeWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePhoneNumberWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdatePhoneWhatsAppNumberWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateWebhookWorkflowStepDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdateEventTypeWorkflowDto20260922StepsItem : IComposedTypeWrapper, IParsable
@@ -18,6 +18,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateAddToContactsWorkflowStepDto20260922"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.CalCom.OpenApiClient.Models.UpdateAddToContactsWorkflowStepDto20260922? UpdateAddToContactsWorkflowStepDto20260922 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.CalCom.OpenApiClient.Models.UpdateAddToContactsWorkflowStepDto20260922 UpdateAddToContactsWorkflowStepDto20260922 { get; set; }
+#endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateDelayWorkflowStepDto20260922"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -124,7 +132,11 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
             var result = new global::Soenneker.CalCom.OpenApiClient.Models.UpdateEventTypeWorkflowDto20260922StepsItem();
-            if("UpdateDelayWorkflowStepDto20260922".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            if("UpdateAddToContactsWorkflowStepDto20260922".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("UpdateDelayWorkflowStepDto20260922".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
             }
@@ -174,7 +186,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13408(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13584(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13746(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14722(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15058(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15565(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14896(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14703(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14304(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13373(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14343(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15557(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13539(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13715(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13877(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14869(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15205(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15743(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15043(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14850(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14436(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13504(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema14475(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15735(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13333(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
@@ -187,6 +199,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
             bool? matchesUnionBranch10 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![10] : (bool?)false;
             bool? matchesUnionBranch11 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![11] : (bool?)false;
+            bool? matchesUnionBranch12 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![12] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
@@ -200,7 +213,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             if (matchesUnionBranch9 != false) matchingUnionBranches++;
             if (matchesUnionBranch10 != false) matchingUnionBranches++;
             if (matchesUnionBranch11 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.UpdateDelayWorkflowStepDto20260922 == null && result.UpdateEmailAddressWorkflowStepDto20260922 == null && result.UpdateEmailAttendeeWorkflowStepDto20260922 == null && result.UpdateEmailHostWorkflowStepDto20260922 == null && result.UpdateFilterWorkflowStepDto20260922 == null && result.UpdateLeadEnrichmentWorkflowStepDto20260922 == null && result.UpdatePathsWorkflowStepDto20260922 == null && result.UpdatePhoneAttendeeWorkflowStepDto20260922 == null && result.UpdatePhoneNumberWorkflowStepDto20260922 == null && result.UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 == null && result.UpdateWebhookWorkflowStepDto20260922 == null && result.UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 == null;
+            if (matchesUnionBranch12 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.UpdateAddToContactsWorkflowStepDto20260922 == null && result.UpdateDelayWorkflowStepDto20260922 == null && result.UpdateEmailAddressWorkflowStepDto20260922 == null && result.UpdateEmailAttendeeWorkflowStepDto20260922 == null && result.UpdateEmailHostWorkflowStepDto20260922 == null && result.UpdateFilterWorkflowStepDto20260922 == null && result.UpdateLeadEnrichmentWorkflowStepDto20260922 == null && result.UpdatePathsWorkflowStepDto20260922 == null && result.UpdatePhoneAttendeeWorkflowStepDto20260922 == null && result.UpdatePhoneNumberWorkflowStepDto20260922 == null && result.UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 == null && result.UpdateWebhookWorkflowStepDto20260922 == null && result.UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.UpdateEmailAddressWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailAddressWorkflowStepDto20260922(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.UpdateEmailAttendeeWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailAttendeeWorkflowStepDto20260922(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.UpdateEmailHostWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateEmailHostWorkflowStepDto20260922(), parseNode);
@@ -213,7 +227,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.UpdateDelayWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateDelayWorkflowStepDto20260922(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch10 == true && matchingUnionBranches == 1) result.UpdateLeadEnrichmentWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateLeadEnrichmentWorkflowStepDto20260922(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch11 == true && matchingUnionBranches == 1) result.UpdateWebhookWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateWebhookWorkflowStepDto20260922(), parseNode);
-            if (result.UpdateDelayWorkflowStepDto20260922 == null && result.UpdateEmailAddressWorkflowStepDto20260922 == null && result.UpdateEmailAttendeeWorkflowStepDto20260922 == null && result.UpdateEmailHostWorkflowStepDto20260922 == null && result.UpdateFilterWorkflowStepDto20260922 == null && result.UpdateLeadEnrichmentWorkflowStepDto20260922 == null && result.UpdatePathsWorkflowStepDto20260922 == null && result.UpdatePhoneAttendeeWorkflowStepDto20260922 == null && result.UpdatePhoneNumberWorkflowStepDto20260922 == null && result.UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 == null && result.UpdateWebhookWorkflowStepDto20260922 == null && result.UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch12 == true && matchingUnionBranches == 1) result.UpdateAddToContactsWorkflowStepDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.UpdateAddToContactsWorkflowStepDto20260922(), parseNode);
+            if (result.UpdateAddToContactsWorkflowStepDto20260922 == null && result.UpdateDelayWorkflowStepDto20260922 == null && result.UpdateEmailAddressWorkflowStepDto20260922 == null && result.UpdateEmailAttendeeWorkflowStepDto20260922 == null && result.UpdateEmailHostWorkflowStepDto20260922 == null && result.UpdateFilterWorkflowStepDto20260922 == null && result.UpdateLeadEnrichmentWorkflowStepDto20260922 == null && result.UpdatePathsWorkflowStepDto20260922 == null && result.UpdatePhoneAttendeeWorkflowStepDto20260922 == null && result.UpdatePhoneNumberWorkflowStepDto20260922 == null && result.UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 == null && result.UpdateWebhookWorkflowStepDto20260922 == null && result.UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -224,7 +239,11 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(UpdateDelayWorkflowStepDto20260922 != null)
+            if(UpdateAddToContactsWorkflowStepDto20260922 != null)
+            {
+                return UpdateAddToContactsWorkflowStepDto20260922.GetFieldDeserializers();
+            }
+            else if(UpdateDelayWorkflowStepDto20260922 != null)
             {
                 return UpdateDelayWorkflowStepDto20260922.GetFieldDeserializers();
             }
@@ -281,8 +300,9 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (UpdateDelayWorkflowStepDto20260922 == null && UpdateEmailAddressWorkflowStepDto20260922 == null && UpdateEmailAttendeeWorkflowStepDto20260922 == null && UpdateEmailHostWorkflowStepDto20260922 == null && UpdateFilterWorkflowStepDto20260922 == null && UpdateLeadEnrichmentWorkflowStepDto20260922 == null && UpdatePathsWorkflowStepDto20260922 == null && UpdatePhoneAttendeeWorkflowStepDto20260922 == null && UpdatePhoneNumberWorkflowStepDto20260922 == null && UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 == null && UpdateWebhookWorkflowStepDto20260922 == null && UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (UpdateAddToContactsWorkflowStepDto20260922 == null && UpdateDelayWorkflowStepDto20260922 == null && UpdateEmailAddressWorkflowStepDto20260922 == null && UpdateEmailAttendeeWorkflowStepDto20260922 == null && UpdateEmailHostWorkflowStepDto20260922 == null && UpdateFilterWorkflowStepDto20260922 == null && UpdateLeadEnrichmentWorkflowStepDto20260922 == null && UpdatePathsWorkflowStepDto20260922 == null && UpdatePhoneAttendeeWorkflowStepDto20260922 == null && UpdatePhoneNumberWorkflowStepDto20260922 == null && UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 == null && UpdateWebhookWorkflowStepDto20260922 == null && UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
+            if (UpdateAddToContactsWorkflowStepDto20260922 != null) selectedUnionBranches++;
             if (UpdateDelayWorkflowStepDto20260922 != null) selectedUnionBranches++;
             if (UpdateEmailAddressWorkflowStepDto20260922 != null) selectedUnionBranches++;
             if (UpdateEmailAttendeeWorkflowStepDto20260922 != null) selectedUnionBranches++;
@@ -295,6 +315,7 @@ return result;
             if (UpdatePhoneWhatsAppNumberWorkflowStepDto20260922 != null) selectedUnionBranches++;
             if (UpdateWebhookWorkflowStepDto20260922 != null) selectedUnionBranches++;
             if (UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 != null) selectedUnionBranches++;
+            if (UpdateAddToContactsWorkflowStepDto20260922 != null && selectedUnionBranches == 1) { if (UpdateAddToContactsWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateAddToContactsWorkflowStepDto20260922); return; }
             if (UpdateDelayWorkflowStepDto20260922 != null && selectedUnionBranches == 1) { if (UpdateDelayWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateDelayWorkflowStepDto20260922); return; }
             if (UpdateEmailAddressWorkflowStepDto20260922 != null && selectedUnionBranches == 1) { if (UpdateEmailAddressWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateEmailAddressWorkflowStepDto20260922); return; }
             if (UpdateEmailAttendeeWorkflowStepDto20260922 != null && selectedUnionBranches == 1) { if (UpdateEmailAttendeeWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateEmailAttendeeWorkflowStepDto20260922); return; }
@@ -309,7 +330,12 @@ return result;
             if (UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 != null && selectedUnionBranches == 1) { if (UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(UpdateDelayWorkflowStepDto20260922 != null)
+            if(UpdateAddToContactsWorkflowStepDto20260922 != null)
+            {
+                if (UpdateAddToContactsWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateAddToContactsWorkflowStepDto20260922>(null, UpdateAddToContactsWorkflowStepDto20260922);
+            }
+            else if(UpdateDelayWorkflowStepDto20260922 != null)
             {
                 if (UpdateDelayWorkflowStepDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.UpdateDelayWorkflowStepDto20260922>(null, UpdateDelayWorkflowStepDto20260922);

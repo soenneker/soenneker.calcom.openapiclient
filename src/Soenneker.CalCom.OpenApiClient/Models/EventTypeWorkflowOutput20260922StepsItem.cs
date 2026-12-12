@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.DelayWorkflowStepOutputDto"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.EventTypeWorkflowStepOutputDto"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.FilterWorkflowStepOutputDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.LeadEnrichmentWorkflowStepOutputDto"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.PathsWorkflowStepOutputDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.WebhookWorkflowStepOutputDto20260922"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.AddToContactsWorkflowStepOutputDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.DelayWorkflowStepOutputDto"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.EventTypeWorkflowStepOutputDto"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.FilterWorkflowStepOutputDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.LeadEnrichmentWorkflowStepOutputDto"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.PathsWorkflowStepOutputDto20260922"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.WebhookWorkflowStepOutputDto20260922"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EventTypeWorkflowOutput20260922StepsItem : IComposedTypeWrapper, IParsable
@@ -18,6 +18,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.CalCom.OpenApiClient.Models.AddToContactsWorkflowStepOutputDto20260922"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.CalCom.OpenApiClient.Models.AddToContactsWorkflowStepOutputDto20260922? AddToContactsWorkflowStepOutputDto20260922 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.CalCom.OpenApiClient.Models.AddToContactsWorkflowStepOutputDto20260922 AddToContactsWorkflowStepOutputDto20260922 { get; set; }
+#endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.CalCom.OpenApiClient.Models.DelayWorkflowStepOutputDto"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -76,7 +84,11 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("action")?.GetStringValue();
             var result = new global::Soenneker.CalCom.OpenApiClient.Models.EventTypeWorkflowOutput20260922StepsItem();
-            if("delay".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            if("add_to_contacts".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("delay".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
             }
@@ -102,13 +114,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7072(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10610(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7236(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5007(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8684(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema15980(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7150(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10725(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7314(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5084(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8762(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema16158(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema107(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
             bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
             bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
             bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
+            bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
@@ -116,14 +129,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             if (matchesUnionBranch3 != false) matchingUnionBranches++;
             if (matchesUnionBranch4 != false) matchingUnionBranches++;
             if (matchesUnionBranch5 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.DelayWorkflowStepOutputDto == null && result.EventTypeWorkflowStepOutputDto == null && result.FilterWorkflowStepOutputDto20260922 == null && result.LeadEnrichmentWorkflowStepOutputDto == null && result.PathsWorkflowStepOutputDto20260922 == null && result.WebhookWorkflowStepOutputDto20260922 == null;
+            if (matchesUnionBranch6 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.AddToContactsWorkflowStepOutputDto20260922 == null && result.DelayWorkflowStepOutputDto == null && result.EventTypeWorkflowStepOutputDto == null && result.FilterWorkflowStepOutputDto20260922 == null && result.LeadEnrichmentWorkflowStepOutputDto == null && result.PathsWorkflowStepOutputDto20260922 == null && result.WebhookWorkflowStepOutputDto20260922 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.EventTypeWorkflowStepOutputDto = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.EventTypeWorkflowStepOutputDto(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.PathsWorkflowStepOutputDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.PathsWorkflowStepOutputDto20260922(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.FilterWorkflowStepOutputDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.FilterWorkflowStepOutputDto20260922(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.DelayWorkflowStepOutputDto = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.DelayWorkflowStepOutputDto(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.LeadEnrichmentWorkflowStepOutputDto = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.LeadEnrichmentWorkflowStepOutputDto(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.WebhookWorkflowStepOutputDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.WebhookWorkflowStepOutputDto20260922(), parseNode);
-            if (result.DelayWorkflowStepOutputDto == null && result.EventTypeWorkflowStepOutputDto == null && result.FilterWorkflowStepOutputDto20260922 == null && result.LeadEnrichmentWorkflowStepOutputDto == null && result.PathsWorkflowStepOutputDto20260922 == null && result.WebhookWorkflowStepOutputDto20260922 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.AddToContactsWorkflowStepOutputDto20260922 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.AddToContactsWorkflowStepOutputDto20260922(), parseNode);
+            if (result.AddToContactsWorkflowStepOutputDto20260922 == null && result.DelayWorkflowStepOutputDto == null && result.EventTypeWorkflowStepOutputDto == null && result.FilterWorkflowStepOutputDto20260922 == null && result.LeadEnrichmentWorkflowStepOutputDto == null && result.PathsWorkflowStepOutputDto20260922 == null && result.WebhookWorkflowStepOutputDto20260922 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -134,7 +149,11 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(DelayWorkflowStepOutputDto != null)
+            if(AddToContactsWorkflowStepOutputDto20260922 != null)
+            {
+                return AddToContactsWorkflowStepOutputDto20260922.GetFieldDeserializers();
+            }
+            else if(DelayWorkflowStepOutputDto != null)
             {
                 return DelayWorkflowStepOutputDto.GetFieldDeserializers();
             }
@@ -167,14 +186,16 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (DelayWorkflowStepOutputDto == null && EventTypeWorkflowStepOutputDto == null && FilterWorkflowStepOutputDto20260922 == null && LeadEnrichmentWorkflowStepOutputDto == null && PathsWorkflowStepOutputDto20260922 == null && WebhookWorkflowStepOutputDto20260922 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (AddToContactsWorkflowStepOutputDto20260922 == null && DelayWorkflowStepOutputDto == null && EventTypeWorkflowStepOutputDto == null && FilterWorkflowStepOutputDto20260922 == null && LeadEnrichmentWorkflowStepOutputDto == null && PathsWorkflowStepOutputDto20260922 == null && WebhookWorkflowStepOutputDto20260922 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
+            if (AddToContactsWorkflowStepOutputDto20260922 != null) selectedUnionBranches++;
             if (DelayWorkflowStepOutputDto != null) selectedUnionBranches++;
             if (EventTypeWorkflowStepOutputDto != null) selectedUnionBranches++;
             if (FilterWorkflowStepOutputDto20260922 != null) selectedUnionBranches++;
             if (LeadEnrichmentWorkflowStepOutputDto != null) selectedUnionBranches++;
             if (PathsWorkflowStepOutputDto20260922 != null) selectedUnionBranches++;
             if (WebhookWorkflowStepOutputDto20260922 != null) selectedUnionBranches++;
+            if (AddToContactsWorkflowStepOutputDto20260922 != null && selectedUnionBranches == 1) { if (AddToContactsWorkflowStepOutputDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, AddToContactsWorkflowStepOutputDto20260922); return; }
             if (DelayWorkflowStepOutputDto != null && selectedUnionBranches == 1) { if (DelayWorkflowStepOutputDto is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, DelayWorkflowStepOutputDto); return; }
             if (EventTypeWorkflowStepOutputDto != null && selectedUnionBranches == 1) { if (EventTypeWorkflowStepOutputDto is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, EventTypeWorkflowStepOutputDto); return; }
             if (FilterWorkflowStepOutputDto20260922 != null && selectedUnionBranches == 1) { if (FilterWorkflowStepOutputDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, FilterWorkflowStepOutputDto20260922); return; }
@@ -183,7 +204,12 @@ return result;
             if (WebhookWorkflowStepOutputDto20260922 != null && selectedUnionBranches == 1) { if (WebhookWorkflowStepOutputDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, WebhookWorkflowStepOutputDto20260922); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(DelayWorkflowStepOutputDto != null)
+            if(AddToContactsWorkflowStepOutputDto20260922 != null)
+            {
+                if (AddToContactsWorkflowStepOutputDto20260922 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.AddToContactsWorkflowStepOutputDto20260922>(null, AddToContactsWorkflowStepOutputDto20260922);
+            }
+            else if(DelayWorkflowStepOutputDto != null)
             {
                 if (DelayWorkflowStepOutputDto is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.DelayWorkflowStepOutputDto>(null, DelayWorkflowStepOutputDto);

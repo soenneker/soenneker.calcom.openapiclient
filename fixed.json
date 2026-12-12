@@ -10029,7 +10029,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateEventTypeWorkflowDto20260922"
+                "$ref": "#/components/schemas/CreateTeamEventTypeWorkflowDto20260922"
               }
             }
           },
@@ -10236,7 +10236,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateEventTypeWorkflowDto20260922"
+                "$ref": "#/components/schemas/UpdateTeamEventTypeWorkflowDto20260922"
               }
             }
           },
@@ -12516,7 +12516,7 @@
           "Bookings"
         ],
         "summary": "Create a customer video token",
-        "description": "Requires an API key. Booking hosts mint for themselves. PBAC permission: \u0060booking.createVideoTokens\u0060 for minting for another organization host or a guest; the caller and any target host must be accepted organization members. https://cal.com/docs/api-reference/v2/access-control",
+        "description": "Requires an API key. Booking hosts mint for themselves. PBAC permission: \u0060booking.createVideoTokens\u0060 for minting for another organization host or a guest; the caller and any target host must be accepted organization members. https://cal.com/docs/api-reference/v2/access-control\n\nYou can request a token from 60 minutes before the booking starts until four hours after it ends. An earlier request returns \u0060409\u0060 with \u0060error.details.joinableFrom\u0060. Each token lasts up to 15 minutes.",
         "operationId": "BookingVideoTokensControllerMint",
         "parameters": [
           {
@@ -20487,7 +20487,7 @@
           "Events"
         ],
         "summary": "Update an Event",
-        "description": "Updates the properties sent and leaves every other property as it is. Takes the same properties as \u0060POST /v2/events\u0060 except \u0060locations\u0060, which have their own endpoints under \u0060/v2/events/{uuid}/locations\u0060.\n\n\u0060hosts\u0060, \u0060liveStreams\u0060, \u0060registrationFields\u0060, \u0060lineup\u0060 and \u0060schedule\u0060 replace the whole stored list. \u0060lineup: null\u0060 removes the lineup. Pass \u0060null\u0060 to \u0060capacity\u0060 for unlimited guests.\n\nThe slug and the guest list can\u0027t change once the Event is published, and a cancelled Event can\u0027t be updated. A series\u0027 \u0060startTime\u0060, \u0060endTime\u0060, \u0060timeZone\u0060, \u0060registrationClosesAt\u0060 and \u0060schedule\u0060 are managed per session and can\u0027t be updated here; \u0060askToConfirmHoursBefore\u0060 applies to a series only, and \u0060null\u0060 resets it to 48 hours. New times must keep every schedule item inside the Event. An accepted co-host can update the Event but not its hosts, slug or policies such as \u0060visibility\u0060, \u0060guestList\u0060 or \u0060requiresApproval\u0060.\n\nThe authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Updates the properties sent and leaves every other property as it is. Takes the same properties as \u0060POST /v2/events\u0060 except \u0060locations\u0060, which have their own endpoints under \u0060/v2/events/{uuid}/locations\u0060.\n\n\u0060hosts\u0060, \u0060liveStreams\u0060, \u0060registrationFields\u0060, \u0060lineup\u0060 and \u0060schedule\u0060 replace the whole stored list. \u0060lineup: null\u0060 removes the lineup. Pass \u0060null\u0060 to \u0060capacity\u0060 for unlimited guests.\n\nThe slug and the guest list can\u0027t change once the Event is published, and a cancelled Event can\u0027t be updated. A series\u0027 \u0060startTime\u0060, \u0060endTime\u0060, \u0060timeZone\u0060 and \u0060registrationClosesAt\u0060 are managed per session and can\u0027t be updated here, and its \u0060schedule\u0060 items must fit inside its first live session; \u0060askToConfirmHoursBefore\u0060 applies to a series only, and \u0060null\u0060 resets it to 48 hours. New times must keep every schedule item inside the Event. An accepted co-host can update the Event but not its hosts, slug or policies such as \u0060visibility\u0060, \u0060guestList\u0060 or \u0060requiresApproval\u0060.\n\nThe authenticated user must be its owner, one of its hosts, an accepted co-host, or a member of the owning team. PBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventsControllerUpdate",
         "parameters": [
           {
@@ -20532,7 +20532,7 @@
             }
           },
           "400": {
-            "description": "Invalid input, an end time that is not after the start time, new times that leave a schedule item outside the Event, a slug change after publishing, a cancelled Event, a change to a series\u0027 dates, time zone, registration close time or schedule, or askToConfirmHoursBefore on a single Event"
+            "description": "Invalid input, an end time that is not after the start time, new times that leave a schedule item outside the Event, a slug change after publishing, a cancelled Event, a change to a series\u0027 dates, time zone or registration close time, schedule items outside a series\u0027 first live session, or askToConfirmHoursBefore on a single Event"
           },
           "401": {
             "description": "Unauthenticated"
@@ -20542,6 +20542,9 @@
           },
           "404": {
             "description": "Event not found"
+          },
+          "409": {
+            "description": "Only on a series (a recurring Event with several dated sessions), right after it is published: its sessions\u0027 calendar events and meeting links are still being created in the background, so a change to its title, description, location or hosts is refused with \u0060cal_event_edit_blocked_while_setting_up_error\u0060. \u0060error.details\u0060 carries \u0060sessionsSettingUp\u0060 and \u0060sessionsTotal\u0060; follow each session\u0027s \u0060setUp\u0060 on \u0060GET /v2/events/{uuid}/sessions\u0060 and retry once they are ready. Single Events never get this"
           }
         },
         "x-oauth-scopes": [
@@ -20611,7 +20614,7 @@
           "Events"
         ],
         "summary": "Publish an Event",
-        "description": "Takes a draft Event live: its public page becomes reachable, guests can RSVP, the occurrence lands on the hosts\u0027 calendars. Idempotent for an Event that is already published. A cancelled Event cannot be published. The authenticated user must be its owner, one of its hosts, or a member of the owning team; an external co-host gets 404, exactly like an unknown uuid. PBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Takes a draft Event live: its public page becomes reachable, guests can RSVP, the occurrence lands on the hosts\u0027 calendars. On a series, sessions that need a meeting link or a host calendar event open one by one once they are set up; follow each session\u0027s \u0060setUp\u0060 on \u0060GET /v2/events/{uuid}/sessions\u0060. Idempotent for an Event that is already published. A cancelled Event cannot be published. The authenticated user must be its owner, one of its hosts, or a member of the owning team; an external co-host gets 404, exactly like an unknown uuid. PBAC permission for team events: \u0060calEvent.update\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventsControllerPublish",
         "parameters": [
           {
@@ -22074,7 +22077,7 @@
             "description": "Event not found"
           },
           "409": {
-            "description": "The Event changed while the location was being saved"
+            "description": "The Event changed while the location was being saved. Also returned on a series (a recurring Event with several dated sessions) right after it is published, while its sessions\u0027 calendar events and meeting links are still being created in the background: a change to its title, description, location or hosts is refused with \u0060cal_event_edit_blocked_while_setting_up_error\u0060. \u0060error.details\u0060 carries \u0060sessionsSettingUp\u0060 and \u0060sessionsTotal\u0060; follow each session\u0027s \u0060setUp\u0060 on \u0060GET /v2/events/{uuid}/sessions\u0060 and retry once they are ready. Single Events never get this second case"
           },
           "200": {
             "description": "201 response",
@@ -22156,7 +22159,7 @@
             "description": "Event or location not found"
           },
           "409": {
-            "description": "The Event changed while the location was being removed"
+            "description": "The Event changed while the location was being removed. Also returned on a series (a recurring Event with several dated sessions) right after it is published, while its sessions\u0027 calendar events and meeting links are still being created in the background: a change to its title, description, location or hosts is refused with \u0060cal_event_edit_blocked_while_setting_up_error\u0060. \u0060error.details\u0060 carries \u0060sessionsSettingUp\u0060 and \u0060sessionsTotal\u0060; follow each session\u0027s \u0060setUp\u0060 on \u0060GET /v2/events/{uuid}/sessions\u0060 and retry once they are ready. Single Events never get this second case"
           }
         },
         "x-oauth-scopes": [
@@ -22234,7 +22237,7 @@
             "description": "Event or location not found"
           },
           "409": {
-            "description": "The Event changed while the location was being saved"
+            "description": "The Event changed while the location was being saved. Also returned on a series (a recurring Event with several dated sessions) right after it is published, while its sessions\u0027 calendar events and meeting links are still being created in the background: a change to its title, description, location or hosts is refused with \u0060cal_event_edit_blocked_while_setting_up_error\u0060. \u0060error.details\u0060 carries \u0060sessionsSettingUp\u0060 and \u0060sessionsTotal\u0060; follow each session\u0027s \u0060setUp\u0060 on \u0060GET /v2/events/{uuid}/sessions\u0060 and retry once they are ready. Single Events never get this second case"
           }
         },
         "x-oauth-scopes": [
@@ -22319,7 +22322,7 @@
           "Events"
         ],
         "summary": "Message an Event\u0027s guests",
-        "description": "Emails one segment of the Event\u0027s guests, optionally narrowed to one location, to guests who did or did not check in, or to guests among your contacts with one of your contact tags. Guests who have only a phone number are texted instead when texting is available; \u0060textRecipientCount\u0060 says how many. The message is queued and sent in the background, or at \u0060scheduledAt\u0060 when you give one; list the Event\u0027s messages to follow its status. The authenticated user must be the Event\u0027s owner, one of its hosts, or a member of the owning team. Co-hosts cannot message guests. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
+        "description": "Emails one segment of the Event\u0027s guests, optionally narrowed to one location, to guests who did or did not check in, or to guests among your contacts with one of your contact tags. On a series it emails the guests of every upcoming session, each once, or of one session with \u0060sessionId\u0060; filtering by check-in needs a session. Guests who have only a phone number are texted instead when texting is available; \u0060textRecipientCount\u0060 says how many. The message is queued and sent in the background, or at \u0060scheduledAt\u0060 when you give one; list the Event\u0027s messages to follow its status. The authenticated user must be the Event\u0027s owner, one of its hosts, or a member of the owning team. Co-hosts cannot message guests. PBAC permission for team events: \u0060calEvent.update\u0060. If accessed using an OAuth access token, the \u0060EVENT_WRITE\u0060 scope is required.",
         "operationId": "EventMessagesControllerSendMessage",
         "parameters": [
           {
@@ -22364,7 +22367,7 @@
             }
           },
           "400": {
-            "description": "Invalid Event UUID or body, the segment has no guests to email, the Event no longer accepts messages, \u0060scheduledAt\u0060 is too soon or after messages close, or \u0060contactTagId\u0060 is not one of your contact tags"
+            "description": "Invalid Event UUID or body, the segment has no guests to email, the Event no longer accepts messages, \u0060scheduledAt\u0060 is too soon or after messages close, \u0060contactTagId\u0060 is not one of your contact tags, \u0060sessionId\u0060 is given for an Event that is not a series, or \u0060checkedIn\u0060 is given for a whole series"
           },
           "401": {
             "description": "Unauthenticated"
@@ -22373,7 +22376,7 @@
             "description": "Insufficient permissions"
           },
           "404": {
-            "description": "Event not found"
+            "description": "Event or session not found"
           },
           "429": {
             "description": "Rate limit exceeded"
@@ -43407,6 +43410,47 @@
           }
         }
       },
+      "AddToContactsWorkflowStepOutputDto20260922": {
+        "required": [
+          "id",
+          "stepNumber",
+          "action",
+          "tagIds"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Workflow step id",
+            "example": 123
+          },
+          "stepNumber": {
+            "type": "number",
+            "description": "Step number in the workflow sequence",
+            "example": 1
+          },
+          "action": {
+            "$ref": "#/components/schemas/AddToContactsAction"
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ids of the contact tags put on each contact this step creates.",
+            "example": [
+              "3f4c11a2-9b7e-4d15-8f0a-2f7de41b6c01"
+            ]
+          },
+          "pathId": {
+            "type": "string",
+            "description": "Id of the conditional path this step belongs to, so it only runs when that path\u0027s conditions match.",
+            "format": "uuid",
+            "example": "3f4c11a2-9b7e-4d15-8f0a-2f7de41b6c01"
+          }
+        }
+      },
       "EventTypeWorkflowOutput20260922": {
         "required": [
           "id",
@@ -44221,6 +44265,42 @@
           }
         }
       },
+      "WorkflowAddToContactsStepDto20260922": {
+        "required": [
+          "action",
+          "stepNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/AddToContactsAction"
+          },
+          "stepNumber": {
+            "type": "number",
+            "description": "Step number in the workflow sequence",
+            "example": 1
+          },
+          "tagIds": {
+            "maxItems": 10,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ids of your own contact tags to put on each contact this step creates.",
+            "example": [
+              "3f4c11a2-9b7e-4d15-8f0a-2f7de41b6c01"
+            ]
+          },
+          "pathId": {
+            "type": "string",
+            "description": "Id of the conditional path this step belongs to, so it only runs when that path\u0027s conditions match. It must name a path defined in this request or already persisted on an echoed gate. Omit it for a step that always runs.",
+            "format": "uuid",
+            "example": "3f4c11a2-9b7e-4d15-8f0a-2f7de41b6c01"
+          }
+        }
+      },
       "CreateEventTypeWorkflowDto20260922": {
         "required": [
           "name",
@@ -44246,6 +44326,36 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CreateEventTypeWorkflowDto20260922StepsItem"
+            },
+            "description": "Steps to execute as part of the event-type workflow, allowed steps are email_host,email_attendee,email_address,sms_attendee,sms_number,whatsapp_attendee,whatsapp_number,cal_ai_phone_call,paths,filter"
+          }
+        }
+      },
+      "CreateTeamEventTypeWorkflowDto20260922": {
+        "required": [
+          "name",
+          "activation",
+          "trigger",
+          "steps"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the workflow",
+            "example": "Platform Test Workflow"
+          },
+          "activation": {
+            "$ref": "#/components/schemas/CreateTeamEventTypeWorkflowDto20260922Activation"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/CreateEventTypeWorkflowDto20260922Trigger"
+          },
+          "steps": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateTeamEventTypeWorkflowDto20260922StepsItem"
             },
             "description": "Steps to execute as part of the event-type workflow, allowed steps are email_host,email_attendee,email_address,sms_attendee,sms_number,whatsapp_attendee,whatsapp_number,cal_ai_phone_call,paths,filter"
           }
@@ -44840,6 +44950,47 @@
           }
         }
       },
+      "UpdateAddToContactsWorkflowStepDto20260922": {
+        "required": [
+          "action",
+          "stepNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/AddToContactsAction"
+          },
+          "stepNumber": {
+            "type": "number",
+            "description": "Step number in the workflow sequence",
+            "example": 1
+          },
+          "id": {
+            "type": "number",
+            "description": "Workflow step id. Omit it when creating a new add to contacts step.",
+            "example": 123
+          },
+          "tagIds": {
+            "maxItems": 10,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ids of your own contact tags to put on each contact this step creates. Omission keeps the saved tags, and an empty array removes them.",
+            "example": [
+              "3f4c11a2-9b7e-4d15-8f0a-2f7de41b6c01"
+            ]
+          },
+          "pathId": {
+            "type": "string",
+            "description": "Id of the conditional path this step belongs to, so it only runs when that path\u0027s conditions match. It must name a path defined in this request or already persisted on an echoed gate. Omit it for a step that always runs.",
+            "format": "uuid",
+            "example": "3f4c11a2-9b7e-4d15-8f0a-2f7de41b6c01"
+          }
+        }
+      },
       "UpdateEventTypeWorkflowDto20260922": {
         "type": "object",
         "properties": {
@@ -44859,6 +45010,30 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/UpdateEventTypeWorkflowDto20260922StepsItem"
+            },
+            "description": "Steps to execute. This is the complete desired step list: omitted steps are deleted and omitted pathId makes a sending step unconditional. Omit steps entirely to preserve the graph. Existing delays and lead enrichment must still be echoed by id and keep their relative order."
+          }
+        }
+      },
+      "UpdateTeamEventTypeWorkflowDto20260922": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the workflow",
+            "example": "Platform Test Workflow"
+          },
+          "activation": {
+            "$ref": "#/components/schemas/UpdateTeamEventTypeWorkflowDto20260922Activation"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/CreateEventTypeWorkflowDto20260922Trigger"
+          },
+          "steps": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateTeamEventTypeWorkflowDto20260922StepsItem"
             },
             "description": "Steps to execute. This is the complete desired step list: omitted steps are deleted and omitted pathId makes a sending step unconditional. Omit steps entirely to preserve the graph. Existing delays and lead enrichment must still be echoed by id and keep their relative order."
           }
@@ -50510,6 +50685,23 @@
           }
         }
       },
+      "VideoTokenMintNotStartedDetails": {
+        "required": [
+          "outcome",
+          "joinableFrom"
+        ],
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/MeetingNotStartedOutcome"
+          },
+          "joinableFrom": {
+            "type": "string",
+            "description": "The join window opens at this ISO timestamp",
+            "example": "2026-12-01T12:00:00.000Z"
+          }
+        }
+      },
       "VideoTokenMintNotStartedOutput": {
         "required": [
           "status",
@@ -50537,6 +50729,17 @@
           }
         }
       },
+      "VideoTokenMintEndedDetails": {
+        "required": [
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/MeetingEndedOutcome"
+          }
+        }
+      },
       "VideoTokenMintEndedOutput": {
         "required": [
           "status",
@@ -50561,6 +50764,17 @@
           },
           "error": {
             "$ref": "#/components/schemas/VideoTokenMintEndedOutputError"
+          }
+        }
+      },
+      "VideoTokenMintUnavailableDetails": {
+        "required": [
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/CalVideoUnavailableOutcome"
           }
         }
       },
@@ -57727,7 +57941,7 @@
           },
           "scheduledAt": {
             "type": "string",
-            "description": "When to send the message, as an ISO 8601 date-time such as \u00602030-01-01T09:00:00Z\u0060. It must be at least 5 minutes from now and earlier than 7 days after the Event ends. Omit it to send the message now. Cancel a scheduled message before this time with the cancel endpoint.",
+            "description": "When to send the message, as an ISO 8601 date-time such as \u00602030-01-01T09:00:00Z\u0060. It must be at least 5 minutes from now and earlier than 7 days after the Event ends, or for a series, before its last session ends (7 days after the chosen session ends with \u0060sessionId\u0060). Omit it to send the message now. Cancel a scheduled message before this time with the cancel endpoint.",
             "example": "2030-01-01T09:00:00Z"
           },
           "locationId": {
@@ -57742,6 +57956,11 @@
           "contactTagId": {
             "type": "string",
             "description": "Only message guests whose email is among your contacts with this tag. It must be one of your own contact tags, from \u0060GET /v2/contacts/tags\u0060.",
+            "format": "uuid"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "For a series only: message the guests of this one session, from \u0060GET /v2/events/{eventUuid}/sessions\u0060. Omit it to message the guests of every upcoming session, each guest once. A session can be messaged until 7 days after it ends; the whole series until its last session ends.",
             "format": "uuid"
           }
         }
@@ -57767,6 +57986,10 @@
             "type": "string",
             "description": "When the message will be sent. Present only for a scheduled message.",
             "format": "date-time"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "The session of a series the message goes to. Absent for a whole series or an Event that is not a series."
           },
           "recipientCount": {
             "type": "number",
@@ -57857,6 +58080,10 @@
             "type": "string",
             "description": "When a scheduled message goes out, or was meant to. Absent for a message sent at once.",
             "format": "date-time"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "The session of a series this message went to. Absent when it went to a whole series or to an Event that is not a series."
           },
           "counts": {
             "$ref": "#/components/schemas/MessageOutputDtoCounts"
@@ -64624,6 +64851,9 @@
           },
           {
             "$ref": "#/components/schemas/WebhookWorkflowStepOutputDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/AddToContactsWorkflowStepOutputDto20260922"
           }
         ],
         "discriminator": {
@@ -64641,7 +64871,8 @@
             "filter": "#/components/schemas/FilterWorkflowStepOutputDto20260922",
             "delay": "#/components/schemas/DelayWorkflowStepOutputDto",
             "lead_enrichment": "#/components/schemas/LeadEnrichmentWorkflowStepOutputDto",
-            "webhook": "#/components/schemas/WebhookWorkflowStepOutputDto20260922"
+            "webhook": "#/components/schemas/WebhookWorkflowStepOutputDto20260922",
+            "add_to_contacts": "#/components/schemas/AddToContactsWorkflowStepOutputDto20260922"
           }
         }
       },
@@ -65005,6 +65236,69 @@
           },
           {
             "$ref": "#/components/schemas/WorkflowWebhookStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowAddToContactsStepDto20260922"
+          }
+        ]
+      },
+      "CreateTeamEventTypeWorkflowDto20260922Activation": {
+        "required": [
+          "isActiveOnAllEventTypes"
+        ],
+        "type": "object",
+        "properties": {
+          "isActiveOnAllEventTypes": {
+            "type": "boolean",
+            "description": "Whether the workflow is active for all the event-types",
+            "default": false,
+            "example": false
+          },
+          "activeOnEventTypeIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "List of event-types IDs the workflow applies to, required if isActiveOnAllEventTypes is false",
+            "default": [],
+            "example": [
+              698191
+            ]
+          }
+        },
+        "description": "Activation settings for the workflow"
+      },
+      "CreateTeamEventTypeWorkflowDto20260922StepsItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreatePathsWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/CreateFilterWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowEmailAddressStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowEmailAttendeeStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowEmailHostStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowPhoneWhatsAppAttendeeStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowPhoneWhatsAppNumberStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowPhoneNumberStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowPhoneAttendeeStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/WorkflowWebhookStepDto20260922"
           }
         ]
       },
@@ -65175,6 +65469,75 @@
         "description": "Activation settings for the workflow"
       },
       "UpdateEventTypeWorkflowDto20260922StepsItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateEmailAddressWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateEmailAttendeeWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateEmailHostWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdatePhoneAttendeeWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdatePhoneWhatsAppNumberWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateWhatsAppAttendeePhoneWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdatePhoneNumberWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdatePathsWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateFilterWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateDelayWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateLeadEnrichmentWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateWebhookWorkflowStepDto20260922"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateAddToContactsWorkflowStepDto20260922"
+          }
+        ]
+      },
+      "UpdateTeamEventTypeWorkflowDto20260922Activation": {
+        "required": [
+          "isActiveOnAllEventTypes"
+        ],
+        "type": "object",
+        "properties": {
+          "isActiveOnAllEventTypes": {
+            "type": "boolean",
+            "description": "Whether the workflow is active for all the event-types",
+            "default": false,
+            "example": false
+          },
+          "activeOnEventTypeIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "List of event-types IDs the workflow applies to, required if isActiveOnAllEventTypes is false",
+            "default": [],
+            "example": [
+              698191
+            ]
+          }
+        },
+        "description": "Activation settings for the workflow"
+      },
+      "UpdateTeamEventTypeWorkflowDto20260922StepsItem": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/UpdateEmailAddressWorkflowStepDto20260922"
@@ -67650,45 +68013,6 @@
         "example": {
           "videoToken": "eyJ\u2026",
           "expiresAt": "2026-12-01T15:10:00.000Z"
-        }
-      },
-      "VideoTokenMintNotStartedOutputErrorDetails": {
-        "required": [
-          "outcome",
-          "joinableFrom"
-        ],
-        "type": "object",
-        "properties": {
-          "outcome": {
-            "$ref": "#/components/schemas/MeetingNotStartedOutcome"
-          },
-          "joinableFrom": {
-            "type": "string",
-            "description": "The join window opens at this ISO timestamp",
-            "example": "2026-12-01T12:00:00.000Z"
-          }
-        }
-      },
-      "VideoTokenMintEndedOutputErrorDetails": {
-        "required": [
-          "outcome"
-        ],
-        "type": "object",
-        "properties": {
-          "outcome": {
-            "$ref": "#/components/schemas/MeetingEndedOutcome"
-          }
-        }
-      },
-      "VideoTokenMintUnavailableOutputErrorDetails": {
-        "required": [
-          "outcome"
-        ],
-        "type": "object",
-        "properties": {
-          "outcome": {
-            "$ref": "#/components/schemas/CalVideoUnavailableOutcome"
-          }
         }
       },
       "CreateBookingInput20240813Attendee": {
@@ -70235,7 +70559,7 @@
             "example": "Conflict"
           },
           "details": {
-            "$ref": "#/components/schemas/VideoTokenMintNotStartedOutputErrorDetails"
+            "$ref": "#/components/schemas/VideoTokenMintNotStartedDetails"
           }
         },
         "description": "Video token refusal and machine-readable details",
@@ -70264,7 +70588,7 @@
             "example": "Gone"
           },
           "details": {
-            "$ref": "#/components/schemas/VideoTokenMintEndedOutputErrorDetails"
+            "$ref": "#/components/schemas/VideoTokenMintEndedDetails"
           }
         },
         "description": "Video token refusal and machine-readable details",
@@ -70292,7 +70616,7 @@
             "example": "Unprocessable Entity"
           },
           "details": {
-            "$ref": "#/components/schemas/VideoTokenMintUnavailableOutputErrorDetails"
+            "$ref": "#/components/schemas/VideoTokenMintUnavailableDetails"
           }
         },
         "description": "Video token refusal and machine-readable details",
@@ -84784,6 +85108,24 @@
           ]
         }
       },
+      "AddToContactsAction": {
+        "enum": [
+          "add_to_contacts"
+        ],
+        "type": "string",
+        "description": "Adds the people who booked to the workflow owner\u0027s contacts.",
+        "example": "add_to_contacts",
+        "x-ms-enum": {
+          "name": "AddToContactsAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "add_to_contacts",
+              "name": "AddToContacts"
+            }
+          ]
+        }
+      },
       "EventTypeWorkflowTriggerOutputDtoType": {
         "enum": [
           "beforeEvent",
@@ -90909,6 +91251,7 @@
           "eventType.read",
           "eventType.readTeamEventTypes",
           "eventType.readOrgEventTypes",
+          "eventType.viewTeamEventTypes",
           "eventType.update",
           "eventType.delete",
           "calEvent.create",
@@ -90930,6 +91273,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "organization.create",
           "organization.read",
           "organization.readMemberships",
@@ -90947,6 +91296,14 @@
           "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
+          "organization.readImportSettings",
+          "organization.readImpersonationSettings",
+          "organization.readTwoFactorSettings",
+          "organization.readComplianceSettings",
+          "organization.readWebhookSettings",
+          "organization.readOAuthSettings",
+          "organization.readApiKeySettings",
+          "organization.readMcpSettings",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -91068,6 +91425,10 @@
               "name": "EventTypeReadOrgEventTypes"
             },
             {
+              "value": "eventType.viewTeamEventTypes",
+              "name": "EventTypeViewTeamEventTypes"
+            },
+            {
               "value": "eventType.update",
               "name": "EventTypeUpdate"
             },
@@ -91152,6 +91513,30 @@
               "name": "TeamImpersonate"
             },
             {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
+            },
+            {
               "value": "organization.create",
               "name": "OrganizationCreate"
             },
@@ -91218,6 +91603,38 @@
             {
               "value": "organization.useApiKeys",
               "name": "OrganizationUseApiKeys"
+            },
+            {
+              "value": "organization.readImportSettings",
+              "name": "OrganizationReadImportSettings"
+            },
+            {
+              "value": "organization.readImpersonationSettings",
+              "name": "OrganizationReadImpersonationSettings"
+            },
+            {
+              "value": "organization.readTwoFactorSettings",
+              "name": "OrganizationReadTwoFactorSettings"
+            },
+            {
+              "value": "organization.readComplianceSettings",
+              "name": "OrganizationReadComplianceSettings"
+            },
+            {
+              "value": "organization.readWebhookSettings",
+              "name": "OrganizationReadWebhookSettings"
+            },
+            {
+              "value": "organization.readOAuthSettings",
+              "name": "OrganizationReadOAuthSettings"
+            },
+            {
+              "value": "organization.readApiKeySettings",
+              "name": "OrganizationReadApiKeySettings"
+            },
+            {
+              "value": "organization.readMcpSettings",
+              "name": "OrganizationReadMcpSettings"
             },
             {
               "value": "organization.update",
@@ -91537,6 +91954,7 @@
           "eventType.read",
           "eventType.readTeamEventTypes",
           "eventType.readOrgEventTypes",
+          "eventType.viewTeamEventTypes",
           "eventType.update",
           "eventType.delete",
           "calEvent.create",
@@ -91558,6 +91976,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "organization.create",
           "organization.read",
           "organization.readMemberships",
@@ -91575,6 +91999,14 @@
           "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
+          "organization.readImportSettings",
+          "organization.readImpersonationSettings",
+          "organization.readTwoFactorSettings",
+          "organization.readComplianceSettings",
+          "organization.readWebhookSettings",
+          "organization.readOAuthSettings",
+          "organization.readApiKeySettings",
+          "organization.readMcpSettings",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -91696,6 +92128,10 @@
               "name": "EventTypeReadOrgEventTypes"
             },
             {
+              "value": "eventType.viewTeamEventTypes",
+              "name": "EventTypeViewTeamEventTypes"
+            },
+            {
               "value": "eventType.update",
               "name": "EventTypeUpdate"
             },
@@ -91780,6 +92216,30 @@
               "name": "TeamImpersonate"
             },
             {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
+            },
+            {
               "value": "organization.create",
               "name": "OrganizationCreate"
             },
@@ -91846,6 +92306,38 @@
             {
               "value": "organization.useApiKeys",
               "name": "OrganizationUseApiKeys"
+            },
+            {
+              "value": "organization.readImportSettings",
+              "name": "OrganizationReadImportSettings"
+            },
+            {
+              "value": "organization.readImpersonationSettings",
+              "name": "OrganizationReadImpersonationSettings"
+            },
+            {
+              "value": "organization.readTwoFactorSettings",
+              "name": "OrganizationReadTwoFactorSettings"
+            },
+            {
+              "value": "organization.readComplianceSettings",
+              "name": "OrganizationReadComplianceSettings"
+            },
+            {
+              "value": "organization.readWebhookSettings",
+              "name": "OrganizationReadWebhookSettings"
+            },
+            {
+              "value": "organization.readOAuthSettings",
+              "name": "OrganizationReadOAuthSettings"
+            },
+            {
+              "value": "organization.readApiKeySettings",
+              "name": "OrganizationReadApiKeySettings"
+            },
+            {
+              "value": "organization.readMcpSettings",
+              "name": "OrganizationReadMcpSettings"
             },
             {
               "value": "organization.update",
@@ -92209,6 +92701,7 @@
           "eventType.read",
           "eventType.readTeamEventTypes",
           "eventType.readOrgEventTypes",
+          "eventType.viewTeamEventTypes",
           "eventType.update",
           "eventType.delete",
           "calEvent.create",
@@ -92230,6 +92723,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "organization.create",
           "organization.read",
           "organization.readMemberships",
@@ -92247,6 +92746,14 @@
           "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
+          "organization.readImportSettings",
+          "organization.readImpersonationSettings",
+          "organization.readTwoFactorSettings",
+          "organization.readComplianceSettings",
+          "organization.readWebhookSettings",
+          "organization.readOAuthSettings",
+          "organization.readApiKeySettings",
+          "organization.readMcpSettings",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -92368,6 +92875,10 @@
               "name": "EventTypeReadOrgEventTypes"
             },
             {
+              "value": "eventType.viewTeamEventTypes",
+              "name": "EventTypeViewTeamEventTypes"
+            },
+            {
               "value": "eventType.update",
               "name": "EventTypeUpdate"
             },
@@ -92452,6 +92963,30 @@
               "name": "TeamImpersonate"
             },
             {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
+            },
+            {
               "value": "organization.create",
               "name": "OrganizationCreate"
             },
@@ -92518,6 +93053,38 @@
             {
               "value": "organization.useApiKeys",
               "name": "OrganizationUseApiKeys"
+            },
+            {
+              "value": "organization.readImportSettings",
+              "name": "OrganizationReadImportSettings"
+            },
+            {
+              "value": "organization.readImpersonationSettings",
+              "name": "OrganizationReadImpersonationSettings"
+            },
+            {
+              "value": "organization.readTwoFactorSettings",
+              "name": "OrganizationReadTwoFactorSettings"
+            },
+            {
+              "value": "organization.readComplianceSettings",
+              "name": "OrganizationReadComplianceSettings"
+            },
+            {
+              "value": "organization.readWebhookSettings",
+              "name": "OrganizationReadWebhookSettings"
+            },
+            {
+              "value": "organization.readOAuthSettings",
+              "name": "OrganizationReadOAuthSettings"
+            },
+            {
+              "value": "organization.readApiKeySettings",
+              "name": "OrganizationReadApiKeySettings"
+            },
+            {
+              "value": "organization.readMcpSettings",
+              "name": "OrganizationReadMcpSettings"
             },
             {
               "value": "organization.update",
@@ -92859,6 +93426,7 @@
           "eventType.read",
           "eventType.readTeamEventTypes",
           "eventType.readOrgEventTypes",
+          "eventType.viewTeamEventTypes",
           "eventType.update",
           "eventType.delete",
           "calEvent.create",
@@ -92880,6 +93448,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "organization.create",
           "organization.read",
           "organization.readMemberships",
@@ -92897,6 +93471,14 @@
           "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
+          "organization.readImportSettings",
+          "organization.readImpersonationSettings",
+          "organization.readTwoFactorSettings",
+          "organization.readComplianceSettings",
+          "organization.readWebhookSettings",
+          "organization.readOAuthSettings",
+          "organization.readApiKeySettings",
+          "organization.readMcpSettings",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -93018,6 +93600,10 @@
               "name": "EventTypeReadOrgEventTypes"
             },
             {
+              "value": "eventType.viewTeamEventTypes",
+              "name": "EventTypeViewTeamEventTypes"
+            },
+            {
               "value": "eventType.update",
               "name": "EventTypeUpdate"
             },
@@ -93102,6 +93688,30 @@
               "name": "TeamImpersonate"
             },
             {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
+            },
+            {
               "value": "organization.create",
               "name": "OrganizationCreate"
             },
@@ -93168,6 +93778,38 @@
             {
               "value": "organization.useApiKeys",
               "name": "OrganizationUseApiKeys"
+            },
+            {
+              "value": "organization.readImportSettings",
+              "name": "OrganizationReadImportSettings"
+            },
+            {
+              "value": "organization.readImpersonationSettings",
+              "name": "OrganizationReadImpersonationSettings"
+            },
+            {
+              "value": "organization.readTwoFactorSettings",
+              "name": "OrganizationReadTwoFactorSettings"
+            },
+            {
+              "value": "organization.readComplianceSettings",
+              "name": "OrganizationReadComplianceSettings"
+            },
+            {
+              "value": "organization.readWebhookSettings",
+              "name": "OrganizationReadWebhookSettings"
+            },
+            {
+              "value": "organization.readOAuthSettings",
+              "name": "OrganizationReadOAuthSettings"
+            },
+            {
+              "value": "organization.readApiKeySettings",
+              "name": "OrganizationReadApiKeySettings"
+            },
+            {
+              "value": "organization.readMcpSettings",
+              "name": "OrganizationReadMcpSettings"
             },
             {
               "value": "organization.update",
@@ -93481,6 +94123,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "booking.read",
           "booking.readTeamBookings",
           "booking.readTeamMemberBookings",
@@ -93639,6 +94287,30 @@
             {
               "value": "team.impersonate",
               "name": "TeamImpersonate"
+            },
+            {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
             },
             {
               "value": "booking.read",
@@ -93874,6 +94546,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "booking.read",
           "booking.readTeamBookings",
           "booking.readTeamMemberBookings",
@@ -94032,6 +94710,30 @@
             {
               "value": "team.impersonate",
               "name": "TeamImpersonate"
+            },
+            {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
             },
             {
               "value": "booking.read",
@@ -94311,6 +95013,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "booking.read",
           "booking.readTeamBookings",
           "booking.readTeamMemberBookings",
@@ -94469,6 +95177,30 @@
             {
               "value": "team.impersonate",
               "name": "TeamImpersonate"
+            },
+            {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
             },
             {
               "value": "booking.read",
@@ -94726,6 +95458,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "booking.read",
           "booking.readTeamBookings",
           "booking.readTeamMemberBookings",
@@ -94884,6 +95622,30 @@
             {
               "value": "team.impersonate",
               "name": "TeamImpersonate"
+            },
+            {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
             },
             {
               "value": "booking.read",
@@ -108218,6 +108980,7 @@
           "eventType.read",
           "eventType.readTeamEventTypes",
           "eventType.readOrgEventTypes",
+          "eventType.viewTeamEventTypes",
           "eventType.update",
           "eventType.delete",
           "calEvent.create",
@@ -108239,6 +109002,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "organization.create",
           "organization.read",
           "organization.readMemberships",
@@ -108256,6 +109025,14 @@
           "organization.resetTwoFactor",
           "organization.editUsers",
           "organization.useApiKeys",
+          "organization.readImportSettings",
+          "organization.readImpersonationSettings",
+          "organization.readTwoFactorSettings",
+          "organization.readComplianceSettings",
+          "organization.readWebhookSettings",
+          "organization.readOAuthSettings",
+          "organization.readApiKeySettings",
+          "organization.readMcpSettings",
           "organization.update",
           "organization.delete",
           "booking.read",
@@ -108377,6 +109154,10 @@
               "name": "EventTypeReadOrgEventTypes"
             },
             {
+              "value": "eventType.viewTeamEventTypes",
+              "name": "EventTypeViewTeamEventTypes"
+            },
+            {
               "value": "eventType.update",
               "name": "EventTypeUpdate"
             },
@@ -108461,6 +109242,30 @@
               "name": "TeamImpersonate"
             },
             {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
+            },
+            {
               "value": "organization.create",
               "name": "OrganizationCreate"
             },
@@ -108527,6 +109332,38 @@
             {
               "value": "organization.useApiKeys",
               "name": "OrganizationUseApiKeys"
+            },
+            {
+              "value": "organization.readImportSettings",
+              "name": "OrganizationReadImportSettings"
+            },
+            {
+              "value": "organization.readImpersonationSettings",
+              "name": "OrganizationReadImpersonationSettings"
+            },
+            {
+              "value": "organization.readTwoFactorSettings",
+              "name": "OrganizationReadTwoFactorSettings"
+            },
+            {
+              "value": "organization.readComplianceSettings",
+              "name": "OrganizationReadComplianceSettings"
+            },
+            {
+              "value": "organization.readWebhookSettings",
+              "name": "OrganizationReadWebhookSettings"
+            },
+            {
+              "value": "organization.readOAuthSettings",
+              "name": "OrganizationReadOAuthSettings"
+            },
+            {
+              "value": "organization.readApiKeySettings",
+              "name": "OrganizationReadApiKeySettings"
+            },
+            {
+              "value": "organization.readMcpSettings",
+              "name": "OrganizationReadMcpSettings"
             },
             {
               "value": "organization.update",
@@ -109269,6 +110106,12 @@
           "team.listMembersPrivate",
           "team.changeMemberRole",
           "team.impersonate",
+          "team.readProfileSettings",
+          "team.readRoleSettings",
+          "team.readTagSettings",
+          "team.readBookingLimitPoolSettings",
+          "team.readGeneralSettings",
+          "team.readAppearanceSettings",
           "booking.read",
           "booking.readTeamBookings",
           "booking.readTeamMemberBookings",
@@ -109427,6 +110270,30 @@
             {
               "value": "team.impersonate",
               "name": "TeamImpersonate"
+            },
+            {
+              "value": "team.readProfileSettings",
+              "name": "TeamReadProfileSettings"
+            },
+            {
+              "value": "team.readRoleSettings",
+              "name": "TeamReadRoleSettings"
+            },
+            {
+              "value": "team.readTagSettings",
+              "name": "TeamReadTagSettings"
+            },
+            {
+              "value": "team.readBookingLimitPoolSettings",
+              "name": "TeamReadBookingLimitPoolSettings"
+            },
+            {
+              "value": "team.readGeneralSettings",
+              "name": "TeamReadGeneralSettings"
+            },
+            {
+              "value": "team.readAppearanceSettings",
+              "name": "TeamReadAppearanceSettings"
             },
             {
               "value": "booking.read",
@@ -117585,45 +118452,6 @@
         }
       }
     },
-    "VideoTokenMintNotStartedDetails": {
-      "required": [
-        "outcome",
-        "joinableFrom"
-      ],
-      "type": "object",
-      "properties": {
-        "outcome": {
-          "$ref": "#/components/schemas/MeetingNotStartedOutcome"
-        },
-        "joinableFrom": {
-          "type": "string",
-          "description": "The join window opens at this ISO timestamp",
-          "example": "2026-12-01T12:00:00.000Z"
-        }
-      }
-    },
-    "VideoTokenMintEndedDetails": {
-      "required": [
-        "outcome"
-      ],
-      "type": "object",
-      "properties": {
-        "outcome": {
-          "$ref": "#/components/schemas/MeetingEndedOutcome"
-        }
-      }
-    },
-    "VideoTokenMintUnavailableDetails": {
-      "required": [
-        "outcome"
-      ],
-      "type": "object",
-      "properties": {
-        "outcome": {
-          "$ref": "#/components/schemas/CalVideoUnavailableOutcome"
-        }
-      }
-    },
     "CreateBookingAttendee": {
       "required": [
         "name",
@@ -119478,7 +120306,123 @@
         }
       }
     },
+    "CreateTeamEventTypeWorkflowDto20260922Trigger": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/OnBeforeEventTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnAfterEventTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnCancelTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnCreationTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnRescheduleTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnAfterCalVideoGuestsNoShowTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnAfterCalVideoHostsNoShowTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnRejectedTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnRequestedTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnPaidTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnPaymentInitiatedTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnNoShowUpdateTriggerDto"
+        }
+      ],
+      "description": "Trigger configuration for the event-type workflow, allowed triggers are beforeEvent,eventCancelled,newEvent,afterEvent,rescheduleEvent,afterHostsCalVideoNoShow,afterGuestsCalVideoNoShow,bookingRejected,bookingRequested,bookingPaymentInitiated,bookingPaid,bookingNoShowUpdated",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "beforeEvent": "#/components/schemas/OnBeforeEventTriggerDto",
+          "afterEvent": "#/components/schemas/OnAfterEventTriggerDto",
+          "eventCancelled": "#/components/schemas/OnCancelTriggerDto",
+          "newEvent": "#/components/schemas/OnCreationTriggerDto",
+          "rescheduleEvent": "#/components/schemas/OnRescheduleTriggerDto",
+          "afterGuestsCalVideoNoShow": "#/components/schemas/OnAfterCalVideoGuestsNoShowTriggerDto",
+          "afterHostsCalVideoNoShow": "#/components/schemas/OnAfterCalVideoHostsNoShowTriggerDto",
+          "bookingRejected": "#/components/schemas/OnRejectedTriggerDto",
+          "bookingRequested": "#/components/schemas/OnRequestedTriggerDto",
+          "bookingPaid": "#/components/schemas/OnPaidTriggerDto",
+          "bookingPaymentInitiated": "#/components/schemas/OnPaymentInitiatedTriggerDto",
+          "bookingNoShowUpdated": "#/components/schemas/OnNoShowUpdateTriggerDto"
+        }
+      }
+    },
     "UpdateEventTypeWorkflowDto20260922Trigger": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/OnBeforeEventTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnAfterEventTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnCancelTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnCreationTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnRescheduleTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnAfterCalVideoGuestsNoShowTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnAfterCalVideoHostsNoShowTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnRejectedTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnRequestedTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnPaidTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnPaymentInitiatedTriggerDto"
+        },
+        {
+          "$ref": "#/components/schemas/OnNoShowUpdateTriggerDto"
+        }
+      ],
+      "description": "Trigger configuration for the event-type workflow, allowed triggers are beforeEvent,eventCancelled,newEvent,afterEvent,rescheduleEvent,afterHostsCalVideoNoShow,afterGuestsCalVideoNoShow,bookingRejected,bookingRequested,bookingPaymentInitiated,bookingPaid,bookingNoShowUpdated",
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "beforeEvent": "#/components/schemas/OnBeforeEventTriggerDto",
+          "afterEvent": "#/components/schemas/OnAfterEventTriggerDto",
+          "eventCancelled": "#/components/schemas/OnCancelTriggerDto",
+          "newEvent": "#/components/schemas/OnCreationTriggerDto",
+          "rescheduleEvent": "#/components/schemas/OnRescheduleTriggerDto",
+          "afterGuestsCalVideoNoShow": "#/components/schemas/OnAfterCalVideoGuestsNoShowTriggerDto",
+          "afterHostsCalVideoNoShow": "#/components/schemas/OnAfterCalVideoHostsNoShowTriggerDto",
+          "bookingRejected": "#/components/schemas/OnRejectedTriggerDto",
+          "bookingRequested": "#/components/schemas/OnRequestedTriggerDto",
+          "bookingPaid": "#/components/schemas/OnPaidTriggerDto",
+          "bookingPaymentInitiated": "#/components/schemas/OnPaymentInitiatedTriggerDto",
+          "bookingNoShowUpdated": "#/components/schemas/OnNoShowUpdateTriggerDto"
+        }
+      }
+    },
+    "UpdateTeamEventTypeWorkflowDto20260922Trigger": {
       "oneOf": [
         {
           "$ref": "#/components/schemas/OnBeforeEventTriggerDto"

@@ -9,7 +9,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class VideoTokenMintEndedOutputErrorDetails : IAdditionalDataHolder, IParsable
+    public partial class VideoTokenMintUnavailableDetails : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -23,25 +23,25 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The booking is past its join deadline</summary>
-        public global::Soenneker.CalCom.OpenApiClient.Models.MeetingEndedOutcome? Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
-        private global::Soenneker.CalCom.OpenApiClient.Models.MeetingEndedOutcome? _explicitNullValueOutcome = default!;
+        /// <summary>The booking cannot use Cal Video 2.0 embeds</summary>
+        public global::Soenneker.CalCom.OpenApiClient.Models.CalVideoUnavailableOutcome? Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
+        private global::Soenneker.CalCom.OpenApiClient.Models.CalVideoUnavailableOutcome? _explicitNullValueOutcome = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintEndedOutputErrorDetails"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintUnavailableDetails"/> and sets the default values.
         /// </summary>
-        public VideoTokenMintEndedOutputErrorDetails()
+        public VideoTokenMintUnavailableDetails()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintEndedOutputErrorDetails"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintUnavailableDetails"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintEndedOutputErrorDetails CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintUnavailableDetails CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintEndedOutputErrorDetails(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.VideoTokenMintUnavailableDetails(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -51,7 +51,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "outcome", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.MeetingEndedOutcome>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOutcome = default; _explicitNullProperties?.Remove("outcome"); AdditionalData["outcome"] = unknown; } else { Outcome = parsed; AdditionalData.Remove("outcome"); } } },
+                { "outcome", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CalVideoUnavailableOutcome>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOutcome = default; _explicitNullProperties?.Remove("outcome"); AdditionalData["outcome"] = unknown; } else { Outcome = parsed; AdditionalData.Remove("outcome"); } } },
             };
         }
         /// <summary>
@@ -61,7 +61,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.MeetingEndedOutcome>("outcome", Outcome);
+            writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.CalVideoUnavailableOutcome>("outcome", Outcome);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

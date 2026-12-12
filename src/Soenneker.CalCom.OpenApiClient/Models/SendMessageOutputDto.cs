@@ -23,6 +23,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("recipientCount") is { } nullNodeRecipientCount && nullNodeRecipientCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecipientCount = null;
             if (parseNode.GetChildNode("scheduledAt") is null) { _explicitNullValueScheduledAt = default!; _explicitNullProperties?.Remove("scheduledAt"); }
             else if (parseNode.GetChildNode("scheduledAt") is { } nullNodeScheduledAt && nullNodeScheduledAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScheduledAt = null;
+            if (parseNode.GetChildNode("sessionId") is null) { _explicitNullValueSessionId = default!; _explicitNullProperties?.Remove("sessionId"); }
+            else if (parseNode.GetChildNode("sessionId") is { } nullNodeSessionId && nullNodeSessionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionId = null;
             if (parseNode.GetChildNode("skippedPhoneCount") is null) { _explicitNullValueSkippedPhoneCount = default!; _explicitNullProperties?.Remove("skippedPhoneCount"); }
             else if (parseNode.GetChildNode("skippedPhoneCount") is { } nullNodeSkippedPhoneCount && nullNodeSkippedPhoneCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedPhoneCount = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -49,6 +51,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>When the message will be sent. Present only for a scheduled message.</summary>
         public DateTimeOffset? ScheduledAt { get => _explicitNullValueScheduledAt; set { _explicitNullValueScheduledAt = value; AdditionalData?.Remove("scheduledAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduledAt"); else _explicitNullProperties?.Remove("scheduledAt"); } }
         private DateTimeOffset? _explicitNullValueScheduledAt = default!;
+        /// <summary>The session of a series the message goes to. Absent for a whole series or an Event that is not a series.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
+        private string? _explicitNullValueSessionId = default!;
+#nullable restore
+#else
+        public string SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
+        private string _explicitNullValueSessionId = default!;
+#endif
         /// <summary>Guests in the segment who have only a phone number and will not be texted.</summary>
         public double? SkippedPhoneCount { get => _explicitNullValueSkippedPhoneCount; set { _explicitNullValueSkippedPhoneCount = value; AdditionalData?.Remove("skippedPhoneCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skippedPhoneCount"); else _explicitNullProperties?.Remove("skippedPhoneCount"); } }
         private double? _explicitNullValueSkippedPhoneCount = default!;
@@ -81,11 +93,12 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "recipientCount", n => { RecipientCount = n.GetDoubleValue(); } },
                 { "scheduledAt", n => { ScheduledAt = n.GetDateTimeOffsetValue(); } },
+                { "sessionId", n => { SessionId = n.GetStringValue(); } },
                 { "skippedPhoneCount", n => { SkippedPhoneCount = n.GetDoubleValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.SendMessageOutputDtoStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "textRecipientCount", n => { TextRecipientCount = n.GetDoubleValue(); } },
@@ -101,6 +114,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteDoubleValue("recipientCount", RecipientCount);
             writer.WriteDateTimeOffsetValue("scheduledAt", ScheduledAt);
+            writer.WriteStringValue("sessionId", SessionId);
             writer.WriteDoubleValue("skippedPhoneCount", SkippedPhoneCount);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.SendMessageOutputDtoStatus>("status", Status);
             writer.WriteDoubleValue("textRecipientCount", TextRecipientCount);

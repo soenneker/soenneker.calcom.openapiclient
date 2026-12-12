@@ -52,6 +52,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         EventTypeReadOrgEventTypes,
         #pragma warning restore CS1591
+        [EnumMember(Value = "eventType.viewTeamEventTypes")]
+        #pragma warning disable CS1591
+        EventTypeViewTeamEventTypes,
+        #pragma warning restore CS1591
         [EnumMember(Value = "eventType.update")]
         #pragma warning disable CS1591
         EventTypeUpdate,
@@ -136,6 +140,30 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         TeamImpersonate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "team.readProfileSettings")]
+        #pragma warning disable CS1591
+        TeamReadProfileSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readRoleSettings")]
+        #pragma warning disable CS1591
+        TeamReadRoleSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readTagSettings")]
+        #pragma warning disable CS1591
+        TeamReadTagSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readBookingLimitPoolSettings")]
+        #pragma warning disable CS1591
+        TeamReadBookingLimitPoolSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readGeneralSettings")]
+        #pragma warning disable CS1591
+        TeamReadGeneralSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "team.readAppearanceSettings")]
+        #pragma warning disable CS1591
+        TeamReadAppearanceSettings,
+        #pragma warning restore CS1591
         [EnumMember(Value = "organization.create")]
         #pragma warning disable CS1591
         OrganizationCreate,
@@ -203,6 +231,38 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         [EnumMember(Value = "organization.useApiKeys")]
         #pragma warning disable CS1591
         OrganizationUseApiKeys,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readImportSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadImportSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readImpersonationSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadImpersonationSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readTwoFactorSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadTwoFactorSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readComplianceSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadComplianceSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readWebhookSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadWebhookSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readOAuthSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadOAuthSettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readApiKeySettings")]
+        #pragma warning disable CS1591
+        OrganizationReadApiKeySettings,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization.readMcpSettings")]
+        #pragma warning disable CS1591
+        OrganizationReadMcpSettings,
         #pragma warning restore CS1591
         [EnumMember(Value = "organization.update")]
         #pragma warning disable CS1591

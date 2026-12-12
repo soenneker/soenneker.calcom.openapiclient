@@ -34,7 +34,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.VideoTokens
         {
         }
         /// <summary>
-        /// Requires an API key. Booking hosts mint for themselves. PBAC permission: `booking.createVideoTokens` for minting for another organization host or a guest; the caller and any target host must be accepted organization members. https://cal.com/docs/api-reference/v2/access-control
+        /// Requires an API key. Booking hosts mint for themselves. PBAC permission: `booking.createVideoTokens` for minting for another organization host or a guest; the caller and any target host must be accepted organization members. https://cal.com/docs/api-reference/v2/access-controlYou can request a token from 60 minutes before the booking starts until four hours after it ends. An earlier request returns `409` with `error.details.joinableFrom`. Each token lasts up to 15 minutes.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.VideoTokensOutput"/></returns>
         /// <param name="body">The request body</param>
@@ -65,7 +65,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.VideoTokens
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.VideoTokensOutput>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.VideoTokensOutput.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Requires an API key. Booking hosts mint for themselves. PBAC permission: `booking.createVideoTokens` for minting for another organization host or a guest; the caller and any target host must be accepted organization members. https://cal.com/docs/api-reference/v2/access-control
+        /// Requires an API key. Booking hosts mint for themselves. PBAC permission: `booking.createVideoTokens` for minting for another organization host or a guest; the caller and any target host must be accepted organization members. https://cal.com/docs/api-reference/v2/access-controlYou can request a token from 60 minutes before the booking starts until four hours after it ends. An earlier request returns `409` with `error.details.joinableFrom`. Each token lasts up to 15 minutes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
