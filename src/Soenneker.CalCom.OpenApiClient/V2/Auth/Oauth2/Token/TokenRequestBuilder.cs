@@ -34,7 +34,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Auth.Oauth2.Token
         {
         }
         /// <summary>
-        /// RFC 6749-compliant token endpoint. Pass client_id in the request body (Section 2.3.1). Use grant_type &apos;authorization_code&apos; to exchange an auth code for tokens, or &apos;refresh_token&apos; to refresh an access token. Accepts both application/x-www-form-urlencoded (standard per RFC 6749 Section 4.1.3) and application/json content types.
+        /// RFC 6749-compliant token endpoint. Pass client_id in the request body (Section 2.3.1). Use grant_type &apos;authorization_code&apos; to exchange an auth code for tokens, or &apos;refresh_token&apos; to refresh an access token. Use grant_type &apos;urn:ietf:params:oauth:grant-type:jwt-bearer&apos; (RFC 7523) with a signed assertion to get a one-hour token acting as a member of an organization that granted the client delegation; its response has the OAuth2DelegatedTokensDto shape, with no refresh_token. Accepts both application/x-www-form-urlencoded (standard per RFC 6749 Section 4.1.3) and application/json content types.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2TokensDto"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Auth.Oauth2.Token
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.OAuth2TokensDto>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.OAuth2TokensDto.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// RFC 6749-compliant token endpoint. Pass client_id in the request body (Section 2.3.1). Use grant_type &apos;authorization_code&apos; to exchange an auth code for tokens, or &apos;refresh_token&apos; to refresh an access token. Accepts both application/x-www-form-urlencoded (standard per RFC 6749 Section 4.1.3) and application/json content types.
+        /// RFC 6749-compliant token endpoint. Pass client_id in the request body (Section 2.3.1). Use grant_type &apos;authorization_code&apos; to exchange an auth code for tokens, or &apos;refresh_token&apos; to refresh an access token. Use grant_type &apos;urn:ietf:params:oauth:grant-type:jwt-bearer&apos; (RFC 7523) with a signed assertion to get a one-hour token acting as a member of an organization that granted the client delegation; its response has the OAuth2DelegatedTokensDto shape, with no refresh_token. Accepts both application/x-www-form-urlencoded (standard per RFC 6749 Section 4.1.3) and application/json content types.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

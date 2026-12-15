@@ -64,6 +64,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         CalEventDelete,
         #pragma warning restore CS1591
+        [EnumMember(Value = "calEvent.readTeamAuditLogs")]
+        #pragma warning disable CS1591
+        CalEventReadTeamAuditLogs,
+        #pragma warning restore CS1591
         [EnumMember(Value = "team.read")]
         #pragma warning disable CS1591
         TeamRead,

@@ -80,6 +80,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         CalEventDelete,
         #pragma warning restore CS1591
+        [EnumMember(Value = "calEvent.readOrgAuditLogs")]
+        #pragma warning disable CS1591
+        CalEventReadOrgAuditLogs,
+        #pragma warning restore CS1591
         [EnumMember(Value = "team.create")]
         #pragma warning disable CS1591
         TeamCreate,
@@ -543,6 +547,18 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         [EnumMember(Value = "savedView.delete")]
         #pragma warning disable CS1591
         SavedViewDelete,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "oauthDelegation.create")]
+        #pragma warning disable CS1591
+        OAuthDelegationCreate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "oauthDelegation.read")]
+        #pragma warning disable CS1591
+        OAuthDelegationRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "oauthDelegation.delete")]
+        #pragma warning disable CS1591
+        OAuthDelegationDelete,
         #pragma warning restore CS1591
     }
 }

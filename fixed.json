@@ -2749,6 +2749,165 @@
         "x-platform-plan": "ESSENTIALS"
       }
     },
+    "/v2/organizations/{orgId}/oauth-delegations": {
+      "get": {
+        "tags": [
+          "Orgs / OAuth Delegations"
+        ],
+        "summary": "List the OAuth clients allowed to act for organization members",
+        "description": "Required membership role: \u0060org admin\u0060. PBAC permission: \u0060oauthDelegation.read\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control",
+        "operationId": "OrganizationsOAuthDelegationsControllerListDelegations",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "For non-platform customers - value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "Maximum number of items to return",
+            "schema": {
+              "maximum": 250,
+              "minimum": 1,
+              "type": "number",
+              "default": 250,
+              "example": 25
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "Number of items to skip",
+            "schema": {
+              "minimum": 0,
+              "type": "number",
+              "default": 0,
+              "example": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthDelegationsResponseOutput"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Orgs / OAuth Delegations"
+        ],
+        "summary": "Let an OAuth client act for organization members",
+        "description": "The client, which must be eligible (a confidential client owned by a member of the organization that Cal.com hasn\u0027t rejected), can then use the JWT bearer grant (RFC 7523) on \u0060/v2/auth/oauth2/token\u0060 to get one-hour tokens acting as any plain member (no owner, admin or custom role in the organization or its sub-teams), within \u0060scopes\u0060. Granting the same client again replaces its scopes. The organization must be reviewed. Required membership role: \u0060org admin\u0060. PBAC permission: \u0060oauthDelegation.create\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control",
+        "operationId": "OrganizationsOAuthDelegationsControllerGrantDelegation",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "For non-platform customers - value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantOAuthDelegationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthDelegationResponseOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/organizations/{orgId}/oauth-delegations/{delegationId}": {
+      "delete": {
+        "tags": [
+          "Orgs / OAuth Delegations"
+        ],
+        "summary": "Stop an OAuth client acting for organization members",
+        "description": "Tokens the client already obtained stop working within a minute. Required membership role: \u0060org admin\u0060. PBAC permission: \u0060oauthDelegation.delete\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control",
+        "operationId": "OrganizationsOAuthDelegationsControllerRevokeDelegation",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "For non-platform customers - value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "delegationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthDelegationResponseOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/organizations/{orgId}/roles": {
       "post": {
         "tags": [
@@ -4624,6 +4783,14 @@
             }
           },
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -4637,14 +4804,6 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -24753,10 +24912,10 @@
           "OAuth2"
         ],
         "summary": "Exchange authorization code or refresh token for tokens",
-        "description": "RFC 6749-compliant token endpoint. Pass client_id in the request body (Section 2.3.1). Use grant_type \u0027authorization_code\u0027 to exchange an auth code for tokens, or \u0027refresh_token\u0027 to refresh an access token. Accepts both application/x-www-form-urlencoded (standard per RFC 6749 Section 4.1.3) and application/json content types.",
+        "description": "RFC 6749-compliant token endpoint. Pass client_id in the request body (Section 2.3.1). Use grant_type \u0027authorization_code\u0027 to exchange an auth code for tokens, or \u0027refresh_token\u0027 to refresh an access token. Use grant_type \u0027urn:ietf:params:oauth:grant-type:jwt-bearer\u0027 (RFC 7523) with a signed assertion to get a one-hour token acting as a member of an organization that granted the client delegation; its response has the OAuth2DelegatedTokensDto shape, with no refresh_token. Accepts both application/x-www-form-urlencoded (standard per RFC 6749 Section 4.1.3) and application/json content types.",
         "operationId": "OAuth2ControllerToken",
         "requestBody": {
-          "description": "Token request body. client_id is required. Accepts application/x-www-form-urlencoded (RFC 6749 standard) or application/json. Use grant_type \u0027authorization_code\u0027 with client_secret (confidential) or code_verifier (public/PKCE), or grant_type \u0027refresh_token\u0027 with client_secret (confidential) or just the refresh_token (public).",
+          "description": "Token request body. client_id is required, except for the JWT bearer grant. Accepts application/x-www-form-urlencoded (RFC 6749 standard) or application/json. Use grant_type \u0027authorization_code\u0027 with client_secret (confidential) or code_verifier (public/PKCE), or grant_type \u0027refresh_token\u0027 with client_secret (confidential) or just the refresh_token (public).",
           "content": {
             "application/json": {
               "schema": {
@@ -24893,7 +25052,7 @@
           "Organization Event Types"
         ],
         "summary": "List organization team event types",
-        "description": "\u003CNote\u003EPlease make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.\u003C/Note\u003E\n\nHidden event types and hidden booking fields are returned only to team administrators or owners, and parent-organization administrators or owners. Other callers see public event types and visible booking fields. Authentication is optional.",
+        "description": "\u003CNote\u003EPlease make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.\u003C/Note\u003E\n\nHidden event types and hidden booking fields are returned only to team administrators or owners, and parent-organization administrators or owners. Other callers see public event types and visible booking fields. Authentication is optional.\n\nWith \u0060cal-api-version: 2026-12-10\u0060, the hosts of a private team, or of a team whose organization is private, are returned only to callers with the \u0060team.read\u0060 permission on the team or its organization. Other callers receive an empty \u0060hosts\u0060 array.",
         "operationId": "OrganizationsEventTypesController20260612GetTeamEventTypes",
         "parameters": [
           {
@@ -29158,7 +29317,7 @@
           "Team Event Types"
         ],
         "summary": "List team event types",
-        "description": "\u003CNote\u003EPlease make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.\u003C/Note\u003E\n\nHidden event types and hidden booking fields are returned only to team administrators or owners, and parent-organization administrators or owners. Other callers see public event types and visible booking fields. Authentication is optional.",
+        "description": "\u003CNote\u003EPlease make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.\u003C/Note\u003E\n\nHidden event types and hidden booking fields are returned only to team administrators or owners, and parent-organization administrators or owners. Other callers see public event types and visible booking fields. Authentication is optional.\n\nWith \u0060cal-api-version: 2026-12-10\u0060, the hosts of a private team, or of a team whose organization is private, are returned only to callers with the \u0060team.read\u0060 permission on the team or its organization. Other callers receive an empty \u0060hosts\u0060 array.",
         "operationId": "TeamsEventTypesController20260612GetTeamEventTypes",
         "parameters": [
           {
@@ -33980,6 +34139,176 @@
         ]
       }
     },
+    "/v2/webhooks/{webhookId}/deliveries": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "List a webhook\u2019s deliveries",
+        "description": "Returns delivery summaries in a range of at most 30 calendar days, newest first. Invisible or missing webhooks return an empty list. Team access still requires webhook.read and booking.read. If accessed using a third-party OAuth access token, the token must include \u0060BOOKING_READ\u0060 and the scope matching the webhook\u0027s owner (\u0060WEBHOOK_READ\u0060 for personal webhooks, \u0060EVENT_TYPE_READ\u0060 for personal event-type webhooks, \u0060TEAM_EVENT_TYPE_READ\u0060 for team event-type webhooks, \u0060ORG_EVENT_TYPE_READ\u0060 for organization event-type webhooks, and \u0060ORG_WEBHOOK_READ\u0060 for organization or team webhooks).",
+        "operationId": "WebhooksControllerGetWebhookDeliveries",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "webhookId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Inclusive ISO 8601 date-time range start",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Exclusive ISO 8601 date-time range end; at most 30 calendar days after from",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "UTC"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number",
+              "default": 25
+            }
+          },
+          {
+            "name": "cursorAt",
+            "in": "query",
+            "description": "Creation time from nextCursor.at; requires cursorId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursorId",
+            "in": "query",
+            "description": "Delivery ID from nextCursor.id; requires cursorAt",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookDeliveriesOutput"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": []
+      }
+    },
+    "/v2/webhooks/{webhookId}/deliveries/{deliveryId}/attempts": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "List a webhook delivery\u0027s attempts",
+        "description": "Returns paginated attempts for one delivery the caller can read, including HTTP status, error kind, duration and timestamp. Request bodies and Trigger run ids are omitted. If accessed using a third-party OAuth access token, the required scope matches the webhook\u0027s owner (\u0060WEBHOOK_READ\u0060 for personal webhooks, \u0060EVENT_TYPE_READ\u0060 for personal event-type webhooks, \u0060TEAM_EVENT_TYPE_READ\u0060 for team event-type webhooks, \u0060ORG_EVENT_TYPE_READ\u0060 for organization event-type webhooks, and \u0060ORG_WEBHOOK_READ\u0060 for organization or team webhooks).",
+        "operationId": "WebhookDeliveryAttemptsControllerListAttempts",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "webhookId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deliveryId",
+            "in": "path",
+            "description": "Id of one stored webhook delivery. API v2 does not list deliveries; the id is the delivery row from webhook history.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "take",
+            "in": "query",
+            "description": "Maximum number of items to return",
+            "schema": {
+              "maximum": 250,
+              "minimum": 1,
+              "type": "number",
+              "default": 250,
+              "example": 25
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "description": "Number of items to skip",
+            "schema": {
+              "minimum": 0,
+              "type": "number",
+              "default": 0,
+              "example": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookDeliveryAttemptsOutputResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "x-oauth-scopes": []
+      }
+    },
     "/v2/workflows": {
       "get": {
         "tags": [
@@ -34493,6 +34822,36 @@
           }
         }
       },
+      "OAuth2JwtBearerInput": {
+        "required": [
+          "grant_type",
+          "assertion"
+        ],
+        "type": "object",
+        "properties": {
+          "grant_type": {
+            "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonGrantTypeColonJwtBearerGrantType"
+          },
+          "assertion": {
+            "maxLength": 8192,
+            "type": "string",
+            "description": "A JWT signed with one of the client\u0027s registered keys (RS256 or ES256): \u0060iss\u0060 is the client id, \u0060sub\u0060 the member\u0027s user uuid, \u0060aud\u0060 this token endpoint\u0027s URL, \u0060exp\u0060 at most five minutes ahead and \u0060jti\u0060 unique."
+          },
+          "scope": {
+            "type": "string",
+            "description": "Space-delimited scopes within the organization\u0027s grant. Defaults to all of the grant\u0027s scopes.",
+            "example": "BOOKING_READ EVENT_TYPE_READ"
+          },
+          "client_id": {
+            "type": "string",
+            "description": "When sent, it must be the assertion\u0027s \u0060iss\u0060."
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "When sent, it must be one of the client\u0027s secrets."
+          }
+        }
+      },
       "OAuth2TokensDto": {
         "required": [
           "access_token",
@@ -34527,6 +34886,11 @@
             "type": "string",
             "description": "The granted scopes (space-delimited per RFC 6749)",
             "example": "BOOKING_READ BOOKING_WRITE"
+          },
+          "id_token": {
+            "type": "string",
+            "description": "OpenID Connect ID token (RS256), present when the authorization code was granted the openid scope. Verify it with the keys at /v2/auth/oauth2/jwks.",
+            "example": "eyJhbGciOiJSUzI1NiIsImtpZCI6IksxIiwidHlwIjoiSldUIn0..."
           }
         }
       },
@@ -46096,6 +46460,156 @@
           }
         }
       },
+      "OAuthDelegationWithClientOutput": {
+        "required": [
+          "id",
+          "clientId",
+          "scopes",
+          "createdAt",
+          "updatedAt",
+          "clientName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "4b6f3a52-9d0e-4f2a-8c1b-1e2d3c4b5a69"
+          },
+          "clientId": {
+            "type": "string",
+            "example": "8f3c2b1a-client"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "BOOKING_READ",
+              "EVENT_TYPE_READ"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T09:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T09:00:00.000Z"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Agency Sync"
+          }
+        }
+      },
+      "OAuthDelegationsResponseOutput": {
+        "required": [
+          "status",
+          "data",
+          "pagination"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/OAuthDelegationsResponseOutputStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OAuthDelegationWithClientOutput"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        }
+      },
+      "GrantOAuthDelegationInput": {
+        "required": [
+          "clientId",
+          "scopes"
+        ],
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The OAuth client\u0027s id. Its owner must be a member of the organization.",
+            "example": "8f3c2b1a-client"
+          },
+          "scopes": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GrantOAuthDelegationInputScopesItem"
+            },
+            "description": "What the client may do as each member. Member-level scopes only, and only scopes the client itself was registered with. Granting again replaces the scopes.",
+            "example": [
+              "BOOKING_READ",
+              "EVENT_TYPE_READ"
+            ]
+          }
+        }
+      },
+      "OAuthDelegationOutput": {
+        "required": [
+          "id",
+          "clientId",
+          "scopes",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "4b6f3a52-9d0e-4f2a-8c1b-1e2d3c4b5a69"
+          },
+          "clientId": {
+            "type": "string",
+            "example": "8f3c2b1a-client"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "BOOKING_READ",
+              "EVENT_TYPE_READ"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T09:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-11T09:00:00.000Z"
+          }
+        }
+      },
+      "OAuthDelegationResponseOutput": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/OAuthDelegationResponseOutputStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/OAuthDelegationOutput"
+          }
+        }
+      },
       "OrganizationSecondaryDomainOutput": {
         "required": [
           "id",
@@ -54197,6 +54711,79 @@
           }
         }
       },
+      "WebhookDeliveryOutput": {
+        "required": [
+          "id",
+          "webhookId",
+          "triggerEvent",
+          "bookingUid",
+          "status",
+          "attemptCount",
+          "lastStatusCode",
+          "lastErrorKind",
+          "createdAt",
+          "lastAttemptAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "webhookId": {
+            "type": "string"
+          },
+          "triggerEvent": {
+            "$ref": "#/components/schemas/WebhookDeliveryOutputTriggerEvent"
+          },
+          "bookingUid": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/WebhookDeliveryOutputStatus"
+          },
+          "attemptCount": {
+            "type": "number"
+          },
+          "lastStatusCode": {
+            "type": "number",
+            "nullable": true
+          },
+          "lastErrorKind": {
+            "$ref": "#/components/schemas/WebhookDeliveryOutputLastErrorKind"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastAttemptAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "WebhookDeliveriesOutput": {
+        "required": [
+          "status",
+          "data",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookDeliveryOutput"
+            }
+          },
+          "nextCursor": {
+            "$ref": "#/components/schemas/WebhookDeliveriesOutputNextCursor"
+          }
+        }
+      },
       "UserWebhooksOutputResponseDto": {
         "required": [
           "status",
@@ -54211,6 +54798,60 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/UserWebhookOutputDto"
+            }
+          }
+        }
+      },
+      "WebhookDeliveryAttemptOutputDto": {
+        "required": [
+          "attempt",
+          "outcome",
+          "statusCode",
+          "errorKind",
+          "durationMs",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "type": "number",
+            "example": 1
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/WebhookDeliveryAttemptOutputDtoOutcome"
+          },
+          "statusCode": {
+            "type": "number",
+            "nullable": true,
+            "example": 200
+          },
+          "errorKind": {
+            "$ref": "#/components/schemas/WebhookDeliveryAttemptOutputDtoErrorKind"
+          },
+          "durationMs": {
+            "type": "number",
+            "example": 42
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-01-01T00:00:00.000Z"
+          }
+        }
+      },
+      "WebhookDeliveryAttemptsOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WebhookDeliveryAttemptsOutputResponseDtoStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookDeliveryAttemptOutputDto"
             }
           }
         }
@@ -68517,6 +69158,22 @@
           }
         }
       },
+      "WebhookDeliveriesOutputNextCursor": {
+        "required": [
+          "at",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
       "BookingInsightsMemberStatDtoUser": {
         "required": [
           "id",
@@ -71285,6 +71942,9 @@
           },
           {
             "$ref": "#/components/schemas/OAuth2RefreshPublicInput"
+          },
+          {
+            "$ref": "#/components/schemas/OAuth2JwtBearerInput"
           }
         ]
       },
@@ -75785,6 +76445,24 @@
             {
               "value": "refresh_token",
               "name": "RefreshToken"
+            }
+          ]
+        }
+      },
+      "UrnColonIetfColonParamsColonOAuthColonGrantTypeColonJwtBearerGrantType": {
+        "enum": [
+          "urn:ietf:params:oauth:grant-type:jwt-bearer"
+        ],
+        "type": "string",
+        "description": "The grant type \u2014 must be \u0027urn:ietf:params:oauth:grant-type:jwt-bearer\u0027",
+        "example": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        "x-ms-enum": {
+          "name": "UrnColonIetfColonParamsColonOAuthColonGrantTypeColonJwtBearerGrantType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+              "name": "UrnColonIetfColonParamsColonOauthColonGrantTypeColonJwtBearer"
             }
           ]
         }
@@ -91177,6 +91855,131 @@
           ]
         }
       },
+      "OAuthDelegationsResponseOutputStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "OAuthDelegationsResponseOutputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "GrantOAuthDelegationInputScopesItem": {
+        "enum": [
+          "EVENT_TYPE_READ",
+          "EVENT_TYPE_WRITE",
+          "BOOKING_READ",
+          "BOOKING_WRITE",
+          "SCHEDULE_READ",
+          "SCHEDULE_WRITE",
+          "APPS_READ",
+          "APPS_WRITE",
+          "PROFILE_READ",
+          "PROFILE_WRITE",
+          "WEBHOOK_READ",
+          "WEBHOOK_WRITE",
+          "CALENDAR_READ",
+          "CALENDAR_WRITE"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GrantOAuthDelegationInputScopesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "EVENT_TYPE_READ",
+              "name": "EventTypeRead"
+            },
+            {
+              "value": "EVENT_TYPE_WRITE",
+              "name": "EventTypeWrite"
+            },
+            {
+              "value": "BOOKING_READ",
+              "name": "BookingRead"
+            },
+            {
+              "value": "BOOKING_WRITE",
+              "name": "BookingWrite"
+            },
+            {
+              "value": "SCHEDULE_READ",
+              "name": "ScheduleRead"
+            },
+            {
+              "value": "SCHEDULE_WRITE",
+              "name": "ScheduleWrite"
+            },
+            {
+              "value": "APPS_READ",
+              "name": "AppsRead"
+            },
+            {
+              "value": "APPS_WRITE",
+              "name": "AppsWrite"
+            },
+            {
+              "value": "PROFILE_READ",
+              "name": "ProfileRead"
+            },
+            {
+              "value": "PROFILE_WRITE",
+              "name": "ProfileWrite"
+            },
+            {
+              "value": "WEBHOOK_READ",
+              "name": "WebhookRead"
+            },
+            {
+              "value": "WEBHOOK_WRITE",
+              "name": "WebhookWrite"
+            },
+            {
+              "value": "CALENDAR_READ",
+              "name": "CalendarRead"
+            },
+            {
+              "value": "CALENDAR_WRITE",
+              "name": "CalendarWrite"
+            }
+          ]
+        }
+      },
+      "OAuthDelegationResponseOutputStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "OAuthDelegationResponseOutputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "TxtType": {
         "enum": [
           "TXT"
@@ -91258,6 +92061,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readOrgAuditLogs",
           "team.create",
           "team.read",
           "team.readOrgTeams",
@@ -91373,7 +92177,10 @@
           "tag.delete",
           "savedView.create",
           "savedView.update",
-          "savedView.delete"
+          "savedView.delete",
+          "oauthDelegation.create",
+          "oauthDelegation.read",
+          "oauthDelegation.delete"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -91453,6 +92260,10 @@
               "name": "CalEventDelete"
             },
             {
+              "value": "calEvent.readOrgAuditLogs",
+              "name": "CalEventReadOrgAuditLogs"
+            },
+            {
               "value": "team.create",
               "name": "TeamCreate"
             },
@@ -91915,6 +92726,18 @@
             {
               "value": "savedView.delete",
               "name": "SavedViewDelete"
+            },
+            {
+              "value": "oauthDelegation.create",
+              "name": "OAuthDelegationCreate"
+            },
+            {
+              "value": "oauthDelegation.read",
+              "name": "OAuthDelegationRead"
+            },
+            {
+              "value": "oauthDelegation.delete",
+              "name": "OAuthDelegationDelete"
             }
           ]
         }
@@ -91961,6 +92784,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readOrgAuditLogs",
           "team.create",
           "team.read",
           "team.readOrgTeams",
@@ -92076,7 +92900,10 @@
           "tag.delete",
           "savedView.create",
           "savedView.update",
-          "savedView.delete"
+          "savedView.delete",
+          "oauthDelegation.create",
+          "oauthDelegation.read",
+          "oauthDelegation.delete"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -92154,6 +92981,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readOrgAuditLogs",
+              "name": "CalEventReadOrgAuditLogs"
             },
             {
               "value": "team.create",
@@ -92618,6 +93449,18 @@
             {
               "value": "savedView.delete",
               "name": "SavedViewDelete"
+            },
+            {
+              "value": "oauthDelegation.create",
+              "name": "OAuthDelegationCreate"
+            },
+            {
+              "value": "oauthDelegation.read",
+              "name": "OAuthDelegationRead"
+            },
+            {
+              "value": "oauthDelegation.delete",
+              "name": "OAuthDelegationDelete"
             }
           ]
         }
@@ -92708,6 +93551,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readOrgAuditLogs",
           "team.create",
           "team.read",
           "team.readOrgTeams",
@@ -92823,7 +93667,10 @@
           "tag.delete",
           "savedView.create",
           "savedView.update",
-          "savedView.delete"
+          "savedView.delete",
+          "oauthDelegation.create",
+          "oauthDelegation.read",
+          "oauthDelegation.delete"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -92903,6 +93750,10 @@
               "name": "CalEventDelete"
             },
             {
+              "value": "calEvent.readOrgAuditLogs",
+              "name": "CalEventReadOrgAuditLogs"
+            },
+            {
               "value": "team.create",
               "name": "TeamCreate"
             },
@@ -93365,6 +94216,18 @@
             {
               "value": "savedView.delete",
               "name": "SavedViewDelete"
+            },
+            {
+              "value": "oauthDelegation.create",
+              "name": "OAuthDelegationCreate"
+            },
+            {
+              "value": "oauthDelegation.read",
+              "name": "OAuthDelegationRead"
+            },
+            {
+              "value": "oauthDelegation.delete",
+              "name": "OAuthDelegationDelete"
             }
           ]
         }
@@ -93433,6 +94296,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readOrgAuditLogs",
           "team.create",
           "team.read",
           "team.readOrgTeams",
@@ -93548,7 +94412,10 @@
           "tag.delete",
           "savedView.create",
           "savedView.update",
-          "savedView.delete"
+          "savedView.delete",
+          "oauthDelegation.create",
+          "oauthDelegation.read",
+          "oauthDelegation.delete"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -93626,6 +94493,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readOrgAuditLogs",
+              "name": "CalEventReadOrgAuditLogs"
             },
             {
               "value": "team.create",
@@ -94090,6 +94961,18 @@
             {
               "value": "savedView.delete",
               "name": "SavedViewDelete"
+            },
+            {
+              "value": "oauthDelegation.create",
+              "name": "OAuthDelegationCreate"
+            },
+            {
+              "value": "oauthDelegation.read",
+              "name": "OAuthDelegationRead"
+            },
+            {
+              "value": "oauthDelegation.delete",
+              "name": "OAuthDelegationDelete"
             }
           ]
         }
@@ -94110,6 +94993,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readTeamAuditLogs",
           "team.read",
           "team.readTeamSettings",
           "team.readConferencing",
@@ -94235,6 +95119,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readTeamAuditLogs",
+              "name": "CalEventReadTeamAuditLogs"
             },
             {
               "value": "team.read",
@@ -94533,6 +95421,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readTeamAuditLogs",
           "team.read",
           "team.readTeamSettings",
           "team.readConferencing",
@@ -94658,6 +95547,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readTeamAuditLogs",
+              "name": "CalEventReadTeamAuditLogs"
             },
             {
               "value": "team.read",
@@ -95000,6 +95893,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readTeamAuditLogs",
           "team.read",
           "team.readTeamSettings",
           "team.readConferencing",
@@ -95125,6 +96019,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readTeamAuditLogs",
+              "name": "CalEventReadTeamAuditLogs"
             },
             {
               "value": "team.read",
@@ -95445,6 +96343,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readTeamAuditLogs",
           "team.read",
           "team.readTeamSettings",
           "team.readConferencing",
@@ -95570,6 +96469,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readTeamAuditLogs",
+              "name": "CalEventReadTeamAuditLogs"
             },
             {
               "value": "team.read",
@@ -101188,6 +102091,260 @@
           ]
         }
       },
+      "WebhookDeliveryOutputTriggerEvent": {
+        "enum": [
+          "BOOKING_CREATED",
+          "BOOKING_PAYMENT_INITIATED",
+          "BOOKING_PAID",
+          "BOOKING_RESCHEDULED",
+          "BOOKING_REQUESTED",
+          "BOOKING_CANCELLED",
+          "BOOKING_REJECTED",
+          "BOOKING_SEAT_REJECTED",
+          "BOOKING_NO_SHOW_UPDATED",
+          "BOOKING_LOCATION_UPDATED",
+          "BOOKING_TITLE_UPDATED",
+          "BOOKING_REASSIGNED",
+          "BOOKING_SEAT_ACCEPTED",
+          "FORM_SUBMITTED",
+          "MEETING_ENDED",
+          "MEETING_STARTED",
+          "RECORDING_READY",
+          "INSTANT_MEETING",
+          "INSTANT_MEETING_ACCEPTED",
+          "RECORDING_TRANSCRIPTION_GENERATED",
+          "OOO_CREATED",
+          "AFTER_HOSTS_CAL_VIDEO_NO_SHOW",
+          "AFTER_GUESTS_CAL_VIDEO_NO_SHOW",
+          "FORM_SUBMITTED_NO_EVENT",
+          "ROUTING_FORM_FALLBACK_HIT",
+          "DELEGATION_CREDENTIAL_ERROR",
+          "WRONG_ASSIGNMENT_REPORT",
+          "DELEGATION_CREDENTIAL_SECRET_ROTATION_FAILED",
+          "DELEGATION_CREDENTIAL_ROTATION_REQUIRED",
+          "DELEGATION_CREDENTIAL_SECRET_ROTATED",
+          "CALENDAR_ENTRY_REJECTED",
+          "WORKFLOW_REMINDER",
+          "CAL_EVENT_REGISTRATION_REQUESTED",
+          "CAL_EVENT_REGISTRATION_CONFIRMED",
+          "CAL_EVENT_REGISTRATION_WAITLISTED",
+          "CAL_EVENT_REGISTRATION_DECLINED",
+          "CAL_EVENT_REGISTRATION_CANCELLED",
+          "SEQUENCE_BOOKING_CREATED"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "WebhookDeliveryOutputTriggerEvent",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "BOOKING_CREATED",
+              "name": "BookingCreated"
+            },
+            {
+              "value": "BOOKING_PAYMENT_INITIATED",
+              "name": "BookingPaymentInitiated"
+            },
+            {
+              "value": "BOOKING_PAID",
+              "name": "BookingPaid"
+            },
+            {
+              "value": "BOOKING_RESCHEDULED",
+              "name": "BookingRescheduled"
+            },
+            {
+              "value": "BOOKING_REQUESTED",
+              "name": "BookingRequested"
+            },
+            {
+              "value": "BOOKING_CANCELLED",
+              "name": "BookingCancelled"
+            },
+            {
+              "value": "BOOKING_REJECTED",
+              "name": "BookingRejected"
+            },
+            {
+              "value": "BOOKING_SEAT_REJECTED",
+              "name": "BookingSeatRejected"
+            },
+            {
+              "value": "BOOKING_NO_SHOW_UPDATED",
+              "name": "BookingNoShowUpdated"
+            },
+            {
+              "value": "BOOKING_LOCATION_UPDATED",
+              "name": "BookingLocationUpdated"
+            },
+            {
+              "value": "BOOKING_TITLE_UPDATED",
+              "name": "BookingTitleUpdated"
+            },
+            {
+              "value": "BOOKING_REASSIGNED",
+              "name": "BookingReassigned"
+            },
+            {
+              "value": "BOOKING_SEAT_ACCEPTED",
+              "name": "BookingSeatAccepted"
+            },
+            {
+              "value": "FORM_SUBMITTED",
+              "name": "FormSubmitted"
+            },
+            {
+              "value": "MEETING_ENDED",
+              "name": "MeetingEnded"
+            },
+            {
+              "value": "MEETING_STARTED",
+              "name": "MeetingStarted"
+            },
+            {
+              "value": "RECORDING_READY",
+              "name": "RecordingReady"
+            },
+            {
+              "value": "INSTANT_MEETING",
+              "name": "InstantMeeting"
+            },
+            {
+              "value": "INSTANT_MEETING_ACCEPTED",
+              "name": "InstantMeetingAccepted"
+            },
+            {
+              "value": "RECORDING_TRANSCRIPTION_GENERATED",
+              "name": "RecordingTranscriptionGenerated"
+            },
+            {
+              "value": "OOO_CREATED",
+              "name": "OooCreated"
+            },
+            {
+              "value": "AFTER_HOSTS_CAL_VIDEO_NO_SHOW",
+              "name": "AfterHostsCalVideoNoShow"
+            },
+            {
+              "value": "AFTER_GUESTS_CAL_VIDEO_NO_SHOW",
+              "name": "AfterGuestsCalVideoNoShow"
+            },
+            {
+              "value": "FORM_SUBMITTED_NO_EVENT",
+              "name": "FormSubmittedNoEvent"
+            },
+            {
+              "value": "ROUTING_FORM_FALLBACK_HIT",
+              "name": "RoutingFormFallbackHit"
+            },
+            {
+              "value": "DELEGATION_CREDENTIAL_ERROR",
+              "name": "DelegationCredentialError"
+            },
+            {
+              "value": "WRONG_ASSIGNMENT_REPORT",
+              "name": "WrongAssignmentReport"
+            },
+            {
+              "value": "DELEGATION_CREDENTIAL_SECRET_ROTATION_FAILED",
+              "name": "DelegationCredentialSecretRotationFailed"
+            },
+            {
+              "value": "DELEGATION_CREDENTIAL_ROTATION_REQUIRED",
+              "name": "DelegationCredentialRotationRequired"
+            },
+            {
+              "value": "DELEGATION_CREDENTIAL_SECRET_ROTATED",
+              "name": "DelegationCredentialSecretRotated"
+            },
+            {
+              "value": "CALENDAR_ENTRY_REJECTED",
+              "name": "CalendarEntryRejected"
+            },
+            {
+              "value": "WORKFLOW_REMINDER",
+              "name": "WorkflowReminder"
+            },
+            {
+              "value": "CAL_EVENT_REGISTRATION_REQUESTED",
+              "name": "CalEventRegistrationRequested"
+            },
+            {
+              "value": "CAL_EVENT_REGISTRATION_CONFIRMED",
+              "name": "CalEventRegistrationConfirmed"
+            },
+            {
+              "value": "CAL_EVENT_REGISTRATION_WAITLISTED",
+              "name": "CalEventRegistrationWaitlisted"
+            },
+            {
+              "value": "CAL_EVENT_REGISTRATION_DECLINED",
+              "name": "CalEventRegistrationDeclined"
+            },
+            {
+              "value": "CAL_EVENT_REGISTRATION_CANCELLED",
+              "name": "CalEventRegistrationCancelled"
+            },
+            {
+              "value": "SEQUENCE_BOOKING_CREATED",
+              "name": "SequenceBookingCreated"
+            }
+          ]
+        }
+      },
+      "WebhookDeliveryOutputStatus": {
+        "enum": [
+          "RETRYING",
+          "DELIVERED",
+          "FAILED"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "WebhookDeliveryOutputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "RETRYING",
+              "name": "Retrying"
+            },
+            {
+              "value": "DELIVERED",
+              "name": "Delivered"
+            },
+            {
+              "value": "FAILED",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "WebhookDeliveryOutputLastErrorKind": {
+        "enum": [
+          "TIMEOUT",
+          "NETWORK",
+          "BLOCKED_URL"
+        ],
+        "type": "string",
+        "nullable": true,
+        "x-ms-enum": {
+          "name": "WebhookDeliveryOutputLastErrorKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "TIMEOUT",
+              "name": "Timeout"
+            },
+            {
+              "value": "NETWORK",
+              "name": "Network"
+            },
+            {
+              "value": "BLOCKED_URL",
+              "name": "BlockedUrl"
+            }
+          ]
+        }
+      },
       "UserWebhooksOutputResponseDtoStatus": {
         "enum": [
           "success",
@@ -101197,6 +102354,90 @@
         "example": "success",
         "x-ms-enum": {
           "name": "UserWebhooksOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "WebhookDeliveryAttemptOutputDtoOutcome": {
+        "enum": [
+          "SUCCEEDED",
+          "RETRYABLE_FAILURE",
+          "FAILED"
+        ],
+        "type": "string",
+        "example": "SUCCEEDED",
+        "x-ms-enum": {
+          "name": "WebhookDeliveryAttemptOutputDtoOutcome",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "SUCCEEDED",
+              "name": "Succeeded"
+            },
+            {
+              "value": "RETRYABLE_FAILURE",
+              "name": "RetryableFailure"
+            },
+            {
+              "value": "FAILED",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "WebhookDeliveryAttemptOutputDtoErrorKind": {
+        "example": null,
+        "anyOf": [
+          {
+            "enum": [
+              "TIMEOUT",
+              "NETWORK",
+              "BLOCKED_URL"
+            ],
+            "type": "string",
+            "example": null,
+            "x-ms-enum": {
+              "name": "WebhookDeliveryAttemptOutputDtoErrorKind",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "TIMEOUT",
+                  "name": "Timeout"
+                },
+                {
+                  "value": "NETWORK",
+                  "name": "Network"
+                },
+                {
+                  "value": "BLOCKED_URL",
+                  "name": "BlockedUrl"
+                }
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/schemas/OpenApiNullValue"
+          }
+        ]
+      },
+      "WebhookDeliveryAttemptsOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "WebhookDeliveryAttemptsOutputResponseDtoStatus",
           "modelAsString": false,
           "values": [
             {
@@ -108987,6 +110228,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readOrgAuditLogs",
           "team.create",
           "team.read",
           "team.readOrgTeams",
@@ -109102,7 +110344,10 @@
           "tag.delete",
           "savedView.create",
           "savedView.update",
-          "savedView.delete"
+          "savedView.delete",
+          "oauthDelegation.create",
+          "oauthDelegation.read",
+          "oauthDelegation.delete"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -109180,6 +110425,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readOrgAuditLogs",
+              "name": "CalEventReadOrgAuditLogs"
             },
             {
               "value": "team.create",
@@ -109644,6 +110893,18 @@
             {
               "value": "savedView.delete",
               "name": "SavedViewDelete"
+            },
+            {
+              "value": "oauthDelegation.create",
+              "name": "OAuthDelegationCreate"
+            },
+            {
+              "value": "oauthDelegation.read",
+              "name": "OAuthDelegationRead"
+            },
+            {
+              "value": "oauthDelegation.delete",
+              "name": "OAuthDelegationDelete"
             }
           ]
         }
@@ -110093,6 +111354,7 @@
           "calEvent.read",
           "calEvent.update",
           "calEvent.delete",
+          "calEvent.readTeamAuditLogs",
           "team.read",
           "team.readTeamSettings",
           "team.readConferencing",
@@ -110218,6 +111480,10 @@
             {
               "value": "calEvent.delete",
               "name": "CalEventDelete"
+            },
+            {
+              "value": "calEvent.readTeamAuditLogs",
+              "name": "CalEventReadTeamAuditLogs"
             },
             {
               "value": "team.read",
@@ -113331,6 +114597,14 @@
           }
         }
       },
+      "OpenApiNullValue": {
+        "type": "object",
+        "nullable": true,
+        "not": {
+          "type": "object"
+        },
+        "x-client-untyped-value": true
+      },
       "RoutingFormWorkflowOutputStepsItemRoutingFormWorkflowStepOutputDto": {
         "allOf": [
           {
@@ -114954,6 +116228,37 @@
     }
   },
   "x-client-unused-schemas": {
+    "OAuth2DelegatedTokensDto": {
+      "required": [
+        "access_token",
+        "token_type",
+        "expires_in",
+        "scope"
+      ],
+      "type": "object",
+      "properties": {
+        "access_token": {
+          "type": "string",
+          "description": "The access token",
+          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        },
+        "token_type": {
+          "type": "string",
+          "description": "The token type",
+          "example": "bearer"
+        },
+        "expires_in": {
+          "type": "number",
+          "description": "The number of seconds until the access token expires",
+          "example": 3600
+        },
+        "scope": {
+          "type": "string",
+          "description": "The granted scopes (space-delimited per RFC 6749)",
+          "example": "BOOKING_READ EVENT_TYPE_READ"
+        }
+      }
+    },
     "CreateOAuthClientOutput": {
       "required": [
         "clientId",
@@ -118527,6 +119832,22 @@
           "items": {
             "$ref": "#/components/schemas/RoutingTraceFormResponseOutput20240813"
           }
+        }
+      }
+    },
+    "WebhookDeliveryCursorOutput": {
+      "required": [
+        "at",
+        "id"
+      ],
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "id": {
+          "type": "string"
         }
       }
     },

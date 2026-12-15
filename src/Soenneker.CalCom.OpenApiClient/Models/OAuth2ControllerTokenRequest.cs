@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangeConfidentialInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangePublicInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshConfidentialInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshPublicInput"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangeConfidentialInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangePublicInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2JwtBearerInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshConfidentialInput"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshPublicInput"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class OAuth2ControllerTokenRequest : IComposedTypeWrapper, IParsable
@@ -33,6 +33,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 #nullable restore
 #else
         public global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangePublicInput OAuth2ExchangePublicInput { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2JwtBearerInput"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.CalCom.OpenApiClient.Models.OAuth2JwtBearerInput? OAuth2JwtBearerInput { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.CalCom.OpenApiClient.Models.OAuth2JwtBearerInput OAuth2JwtBearerInput { get; set; }
 #endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshConfidentialInput"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -68,6 +76,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             {
                 
             }
+            else if("OAuth2JwtBearerInput".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             else if("OAuth2RefreshConfidentialInput".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
@@ -78,22 +90,25 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9355(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9362(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9369(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9375(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9387(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9394(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9408(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9414(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema9401(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
             bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
+            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
             if (matchesUnionBranch2 != false) matchingUnionBranches++;
             if (matchesUnionBranch3 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.OAuth2ExchangeConfidentialInput == null && result.OAuth2ExchangePublicInput == null && result.OAuth2RefreshConfidentialInput == null && result.OAuth2RefreshPublicInput == null;
+            if (matchesUnionBranch4 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.OAuth2ExchangeConfidentialInput == null && result.OAuth2ExchangePublicInput == null && result.OAuth2JwtBearerInput == null && result.OAuth2RefreshConfidentialInput == null && result.OAuth2RefreshPublicInput == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.OAuth2ExchangeConfidentialInput = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangeConfidentialInput(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.OAuth2ExchangePublicInput = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangePublicInput(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.OAuth2RefreshConfidentialInput = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshConfidentialInput(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.OAuth2RefreshPublicInput = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.OAuth2RefreshPublicInput(), parseNode);
-            if (result.OAuth2ExchangeConfidentialInput == null && result.OAuth2ExchangePublicInput == null && result.OAuth2RefreshConfidentialInput == null && result.OAuth2RefreshPublicInput == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.OAuth2JwtBearerInput = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.OAuth2JwtBearerInput(), parseNode);
+            if (result.OAuth2ExchangeConfidentialInput == null && result.OAuth2ExchangePublicInput == null && result.OAuth2JwtBearerInput == null && result.OAuth2RefreshConfidentialInput == null && result.OAuth2RefreshPublicInput == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -112,6 +127,10 @@ return result;
             {
                 return OAuth2ExchangePublicInput.GetFieldDeserializers();
             }
+            else if(OAuth2JwtBearerInput != null)
+            {
+                return OAuth2JwtBearerInput.GetFieldDeserializers();
+            }
             else if(OAuth2RefreshConfidentialInput != null)
             {
                 return OAuth2RefreshConfidentialInput.GetFieldDeserializers();
@@ -129,14 +148,16 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (OAuth2ExchangeConfidentialInput == null && OAuth2ExchangePublicInput == null && OAuth2RefreshConfidentialInput == null && OAuth2RefreshPublicInput == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (OAuth2ExchangeConfidentialInput == null && OAuth2ExchangePublicInput == null && OAuth2JwtBearerInput == null && OAuth2RefreshConfidentialInput == null && OAuth2RefreshPublicInput == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (OAuth2ExchangeConfidentialInput != null) selectedUnionBranches++;
             if (OAuth2ExchangePublicInput != null) selectedUnionBranches++;
+            if (OAuth2JwtBearerInput != null) selectedUnionBranches++;
             if (OAuth2RefreshConfidentialInput != null) selectedUnionBranches++;
             if (OAuth2RefreshPublicInput != null) selectedUnionBranches++;
             if (OAuth2ExchangeConfidentialInput != null && selectedUnionBranches == 1) { if (OAuth2ExchangeConfidentialInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, OAuth2ExchangeConfidentialInput); return; }
             if (OAuth2ExchangePublicInput != null && selectedUnionBranches == 1) { if (OAuth2ExchangePublicInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, OAuth2ExchangePublicInput); return; }
+            if (OAuth2JwtBearerInput != null && selectedUnionBranches == 1) { if (OAuth2JwtBearerInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, OAuth2JwtBearerInput); return; }
             if (OAuth2RefreshConfidentialInput != null && selectedUnionBranches == 1) { if (OAuth2RefreshConfidentialInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, OAuth2RefreshConfidentialInput); return; }
             if (OAuth2RefreshPublicInput != null && selectedUnionBranches == 1) { if (OAuth2RefreshPublicInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, OAuth2RefreshPublicInput); return; }
 
@@ -150,6 +171,11 @@ return result;
             {
                 if (OAuth2ExchangePublicInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.OAuth2ExchangePublicInput>(null, OAuth2ExchangePublicInput);
+            }
+            else if(OAuth2JwtBearerInput != null)
+            {
+                if (OAuth2JwtBearerInput is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.OAuth2JwtBearerInput>(null, OAuth2JwtBearerInput);
             }
             else if(OAuth2RefreshConfidentialInput != null)
             {

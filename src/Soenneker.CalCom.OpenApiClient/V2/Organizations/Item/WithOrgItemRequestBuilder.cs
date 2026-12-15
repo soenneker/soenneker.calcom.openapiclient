@@ -8,6 +8,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.CalendarInvites;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Conferencing;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.DelegationCredentials;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Memberships;
+using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.OauthDelegations;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Ooo;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Organizations;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Roles;
@@ -59,6 +60,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Memberships.MembershipsRequestBuilder Memberships
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Memberships.MembershipsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The oauthDelegations property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.OauthDelegations.OauthDelegationsRequestBuilder OauthDelegations
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.OauthDelegations.OauthDelegationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The ooo property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Ooo.OooRequestBuilder Ooo
