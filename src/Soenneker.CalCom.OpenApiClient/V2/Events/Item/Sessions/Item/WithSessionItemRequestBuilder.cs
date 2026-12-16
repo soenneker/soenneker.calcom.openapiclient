@@ -13,7 +13,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}\sessions\{sessionId}
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}\sessions\{sessionId}
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithSessionItemRequestBuilder : BaseRequestBuilder
@@ -28,7 +28,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithSessionItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/sessions/{sessionId}", pathParameters)
+        public WithSessionItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/sessions/{sessionId}", pathParameters)
         {
         }
         /// <summary>
@@ -36,7 +36,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithSessionItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/sessions/{sessionId}", rawUrl)
+        public WithSessionItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/sessions/{sessionId}", rawUrl)
         {
         }
         /// <summary>

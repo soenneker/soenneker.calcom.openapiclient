@@ -12,7 +12,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Item.Approve
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}\registrations\{registrationId}\approve
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}\registrations\{registrationId}\approve
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApproveRequestBuilder : BaseRequestBuilder
@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Item.Appro
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ApproveRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/{registrationId}/approve", pathParameters)
+        public ApproveRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/registrations/{registrationId}/approve", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Item.Appro
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ApproveRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/{registrationId}/approve", rawUrl)
+        public ApproveRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/registrations/{registrationId}/approve", rawUrl)
         {
         }
         /// <summary>

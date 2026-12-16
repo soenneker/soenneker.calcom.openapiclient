@@ -12,7 +12,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.Phone
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}\invitations\phone
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}\invitations\phone
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PhoneRequestBuilder : BaseRequestBuilder
@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.Phone
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PhoneRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/invitations/phone", pathParameters)
+        public PhoneRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/invitations/phone", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations.Phone
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PhoneRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/invitations/phone", rawUrl)
+        public PhoneRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/invitations/phone", rawUrl)
         {
         }
         /// <summary>

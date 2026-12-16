@@ -12,7 +12,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Item.CheckIn
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}\registrations\{registrationId}\check-in
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}\registrations\{registrationId}\check-in
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CheckInRequestBuilder : BaseRequestBuilder
@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Item.Check
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CheckInRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/{registrationId}/check-in", pathParameters)
+        public CheckInRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/registrations/{registrationId}/check-in", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Registrations.Item.Check
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public CheckInRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/registrations/{registrationId}/check-in", rawUrl)
+        public CheckInRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/registrations/{registrationId}/check-in", rawUrl)
         {
         }
         /// <summary>

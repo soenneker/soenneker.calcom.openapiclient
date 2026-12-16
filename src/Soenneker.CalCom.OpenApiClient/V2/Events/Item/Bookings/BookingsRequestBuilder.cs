@@ -12,7 +12,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}\bookings
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}\bookings
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BookingsRequestBuilder : BaseRequestBuilder
@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BookingsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,sessionId*,status*}", pathParameters)
+        public BookingsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,sessionId*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BookingsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,sessionId*,status*}", rawUrl)
+        public BookingsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/bookings{?cursor*,limit*,locationId*,rsvpResponse*,search*,sessionId*,status*}", rawUrl)
         {
         }
         /// <summary>

@@ -12,7 +12,7 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoHosts.Item
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}\co-hosts\{coHostId}
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}\co-hosts\{coHostId}
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithCoHostItemRequestBuilder : BaseRequestBuilder
@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoHosts.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithCoHostItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/co-hosts/{coHostId}", pathParameters)
+        public WithCoHostItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/co-hosts/{coHostId}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoHosts.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithCoHostItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}/co-hosts/{coHostId}", rawUrl)
+        public WithCoHostItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}/co-hosts/{coHostId}", rawUrl)
         {
         }
         /// <summary>

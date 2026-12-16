@@ -20,14 +20,14 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events
     {
         /// <summary>Gets an item from the Soenneker.CalCom.OpenApiClient.v2.events.item collection</summary>
         /// <param name="position">Event UUID. Accepts the canonical UUID (e.g. `018ff5cd-6dc4-7d57-bcbc-374702ca8b38`) or its short-uuid (Flickr Base58) form (e.g. `1cbZYoAFoJdwqN4tixezd5`).</param>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder"/></returns>
-        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder this[string position]
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder"/></returns>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder this[string position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("uuid", position);
-                return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder(urlTplParams, RequestAdapter);
+                urlTplParams.Add("eventUuid", position);
+                return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
         /// <summary>

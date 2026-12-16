@@ -21,6 +21,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("canChooseHost") is { } nullNodeCanChooseHost && nullNodeCanChooseHost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CanChooseHost = null;
             if (parseNode.GetChildNode("defaultHostUserId") is null) { _explicitNullValueDefaultHostUserId = default!; _explicitNullProperties?.Remove("defaultHostUserId"); }
             else if (parseNode.GetChildNode("defaultHostUserId") is { } nullNodeDefaultHostUserId && nullNodeDefaultHostUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultHostUserId = null;
+            if (parseNode.GetChildNode("hostGroups") is null) { _explicitNullValueHostGroups = default!; _explicitNullProperties?.Remove("hostGroups"); }
+            else if (parseNode.GetChildNode("hostGroups") is { } nullNodeHostGroups && nullNodeHostGroups.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HostGroups = null;
             if (parseNode.GetChildNode("hosts") is null) { _explicitNullValueHosts = default!; _explicitNullProperties?.Remove("hosts"); }
             else if (parseNode.GetChildNode("hosts") is { } nullNodeHosts && nullNodeHosts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hosts = null;
             if (parseNode.GetChildNode("nextCursor") is null) { _explicitNullValueNextCursor = default!; _explicitNullProperties?.Remove("nextCursor"); }
@@ -35,6 +37,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>The defaultHostUserId property</summary>
         public double? DefaultHostUserId { get => _explicitNullValueDefaultHostUserId; set { _explicitNullValueDefaultHostUserId = value; AdditionalData?.Remove("defaultHostUserId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultHostUserId"); else _explicitNullProperties?.Remove("defaultHostUserId"); } }
         private double? _explicitNullValueDefaultHostUserId = default!;
+        /// <summary>The hostGroups property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem>? HostGroups { get => _explicitNullValueHostGroups; set { _explicitNullValueHostGroups = value; AdditionalData?.Remove("hostGroups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hostGroups"); else _explicitNullProperties?.Remove("hostGroups"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem>? _explicitNullValueHostGroups = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem> HostGroups { get => _explicitNullValueHostGroups; set { _explicitNullValueHostGroups = value; AdditionalData?.Remove("hostGroups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hostGroups"); else _explicitNullProperties?.Remove("hostGroups"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem> _explicitNullValueHostGroups = default!;
+#endif
         /// <summary>The hosts property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,10 +83,11 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "canChooseHost", n => { CanChooseHost = n.GetBoolValue(); } },
                 { "defaultHostUserId", n => { DefaultHostUserId = n.GetDoubleValue(); } },
+                { "hostGroups", n => { HostGroups = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem>(global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "hosts", n => { Hosts = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostsItem>(global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "nextCursor", n => { NextCursor = n.GetDoubleValue(); } },
             };
@@ -88,6 +101,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("canChooseHost", CanChooseHost);
             writer.WriteDoubleValue("defaultHostUserId", DefaultHostUserId);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem>("hostGroups", HostGroups);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.SlotsController20240904GetHostOverrideOptions200ResponseDataHostsItem>("hosts", Hosts);
             writer.WriteDoubleValue("nextCursor", NextCursor);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

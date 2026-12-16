@@ -5479,6 +5479,14 @@
         "operationId": "OrganizationsConferencingControllerListTeamConferencingApps",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -5492,14 +5500,6 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -5531,6 +5531,14 @@
         "operationId": "OrganizationsConferencingControllerSetTeamDefaultApp",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "app",
             "in": "path",
             "description": "Conferencing application type",
@@ -5553,14 +5561,6 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -5592,6 +5592,14 @@
         "operationId": "OrganizationsConferencingControllerGetTeamDefaultApp",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -5605,14 +5613,6 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -5644,6 +5644,14 @@
         "operationId": "OrganizationsConferencingControllerDisconnectTeamApp",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "app",
             "in": "path",
             "description": "Conferencing application type",
@@ -5666,14 +5674,6 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -9108,6 +9108,14 @@
             }
           },
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "routingFormId",
             "in": "path",
             "required": true,
@@ -9137,14 +9145,6 @@
                   "type": "string"
                 }
               ]
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -13977,7 +13977,7 @@
           "Bookings"
         ],
         "summary": "Reassign a booking",
-        "description": "Reassigns the host of a round robin or managed event type booking. The provided authorization header refers to the owner of the booking.\n\n      Without \u0060userUuid\u0060 in the body, an available round robin host is picked automatically.\n\n      With \u0060userUuid\u0060, the booking is reassigned to that user. For a **round robin** booking, the user must be one of the booking\u0027s hosts and the booking keeps its \u0060uid\u0060. For a **managed event** booking, the user must be one of the users the managed event is assigned to \u2014 list them, along with their availability for the booking\u0027s slot, with \u0060GET /v2/bookings/{bookingUid}/reassignment-candidates\u0060. Reassignment moves the booking onto the new host\u0027s own child event type, so the original booking is cancelled and **the returned booking has a new \u0060uid\u0060** which you must store in place of the old one. Recurring managed bookings cannot be reassigned yet.\n\n      If the booking is part of an event type sequence, hosts who already host another accepted or pending part of the same sequence are skipped by automatic reassignment, and naming one with \u0060userUuid\u0060 on a booking that has not ended returns 409 \u0060reassignment_loop_member_conflict\u0060.\n\n       \u003CNote\u003EPlease make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.\u003C/Note\u003E\n\nIf accessed using an OAuth access token, the \u0060BOOKING_WRITE\u0060 scope is required.\n      ",
+        "description": "Reassigns the host of a round robin or managed event type booking. The provided authorization header refers to the owner of the booking.\n\n      Without \u0060userUuid\u0060 in the body, an available round robin host is picked automatically.\n\n      With \u0060userUuid\u0060, the booking is reassigned to that user. For a **round robin** booking, the user must be one of the booking\u0027s hosts and the booking keeps its \u0060uid\u0060. For a **managed event** booking, the user must be one of the users the managed event is assigned to \u2014 list them, along with their availability for the booking\u0027s slot, with \u0060GET /v2/bookings/{bookingUid}/reassignment-options\u0060. Reassignment moves the booking onto the new host\u0027s own child event type, so the original booking is cancelled and **the returned booking has a new \u0060uid\u0060** which you must store in place of the old one. Recurring managed bookings cannot be reassigned yet.\n\n      If the booking is part of an event type sequence, hosts who already host another accepted or pending part of the same sequence are skipped by automatic reassignment, and naming one with \u0060userUuid\u0060 on a booking that has not ended returns 409 \u0060reassignment_loop_member_conflict\u0060.\n\n       \u003CNote\u003EPlease make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.\u003C/Note\u003E\n\nIf accessed using an OAuth access token, the \u0060BOOKING_WRITE\u0060 scope is required.\n      ",
         "operationId": "BookingsController20260225ReassignBooking",
         "parameters": [
           {
@@ -14028,6 +14028,13 @@
                 }
               }
             }
+          }
+        },
+        "x-mcp": {
+          "name": "reassign_booking_host",
+          "guidance": "Reassign a round-robin or managed booking to another host; the old and new hosts and the attendees are notified. Without \u0060userUuid\u0060, a round-robin booking goes to the next available round-robin host. With \u0060userUuid\u0060, it goes to that user: for a managed booking take the \u0060uuid\u0060 from get_booking_reassignment_options. A managed booking is cancelled and recreated, so use the returned \u0060data.bookingUid\u0060 from then on. Confirm the booking and new host with the user first. If the call fails or times out, read the booking with get_booking before calling again; never repeat it blindly.",
+          "hints": {
+            "destructive": true
           }
         },
         "x-oauth-scopes": [
@@ -14679,6 +14686,96 @@
         },
         "x-oauth-scopes": [
           "BOOKING_WRITE"
+        ]
+      }
+    },
+    "/v2/bookings/{bookingUid}/reassignment-options": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "List who can take over a booking",
+        "description": "Lists the users a managed or collective booking can be reassigned to, each marked \u0060available\u0060 or \u0060unavailable\u0060 at the booking\u0027s time. 20 per page by default; pass \u0060nextCursor\u0060 back as \u0060cursor\u0060 for the next page.\n\n      - For a **managed** booking: the users the managed event is assigned to, without the current host. Reassign to one with \u0060POST /v2/bookings/{bookingUid}/reassign\u0060 and their \u0060uuid\u0060 as \u0060userUuid\u0060.\n      - For a **collective** booking: the accepted members of the owning team, current hosts included.\n      - Round-robin bookings answer 400; reassign them with \u0060POST /v2/bookings/{bookingUid}/reassign\u0060 without a body.\n\n      The authenticated user needs read access to the booking (team admin or owner, or PBAC \u0060booking.read\u0060). If accessed using an OAuth access token, the \u0060BOOKING_READ\u0060 scope is required.\n\n      \u003CNote\u003EThe cal-api-version header is required for this endpoint.\u003C/Note\u003E",
+        "operationId": "ReassignmentOptionsController20260225GetReassignmentOptions",
+        "parameters": [
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "description": "Must be set to 2026-02-25.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-02-25",
+              "example": "2026-02-25"
+            }
+          },
+          {
+            "name": "bookingUid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Filter by part of a member\u0027s name or username (case-insensitive).",
+            "schema": {
+              "maxLength": 100,
+              "type": "string",
+              "example": "jane"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque pagination cursor \u2014 pass the \u0060nextCursor\u0060 returned by the previous page. Omit for the first page.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of candidates per page. Defaults to 20, maximum 100.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "number",
+              "example": 20
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetReassignmentOptionsOutput20260225"
+                }
+              }
+            }
+          }
+        },
+        "x-mcp": {
+          "name": "get_booking_reassignment_options",
+          "guidance": "List who a managed or collective booking can be reassigned to, each with a \u0060uuid\u0060 and whether they are \u0060available\u0060 at the booking\u0027s time. For a managed booking, pass the chosen \u0060uuid\u0060 as \u0060userUuid\u0060 to reassign_booking_host. Round-robin bookings are not listed here: reassign them with reassign_booking_host and no \u0060userUuid\u0060, which picks the next host. Collective bookings cannot be reassigned through reassign_booking_host. Pass \u0060nextCursor\u0060 back as \u0060cursor\u0060 for more. Never guess a \u0060uuid\u0060."
+        },
+        "x-oauth-scopes": [
+          "BOOKING_READ"
         ]
       }
     },
@@ -20413,6 +20510,91 @@
         ]
       }
     },
+    "/v2/events/{eventUuid}/history": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Get Event History",
+        "description": "Read an organization Cal Event\u2019s audit History, newest first. Requires EVENT_READ for OAuth, the organization\u2019s cal-event-history feature, accepted organization membership and owner access or the scoped calEvent.readTeamAuditLogs or calEvent.readOrgAuditLogs permission. General Event read access does not grant History access. Disabled History, missing events and denied access return 404. See https://cal.com/docs/api-reference/v2/access-control.",
+        "operationId": "EventsControllerGetHistory",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of entries, newest first. Defaults to 25.",
+            "schema": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "number",
+              "example": 25
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The previous page\u2019s pagination.nextCursor.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "019a0210-0000-7000-8000-000000000003"
+            }
+          },
+          {
+            "name": "eventUuid",
+            "in": "path",
+            "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cal-api-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "2026-09-22",
+              "example": "2026-09-22"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventHistoryResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid UUID or pagination"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Event not found or History unavailable"
+          }
+        },
+        "x-oauth-scopes": [
+          "EVENT_READ"
+        ]
+      }
+    },
     "/v2/events": {
       "get": {
         "tags": [
@@ -20575,7 +20757,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}": {
+    "/v2/events/{eventUuid}": {
       "get": {
         "tags": [
           "Events"
@@ -20585,7 +20767,7 @@
         "operationId": "EventsControllerGet",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -20644,7 +20826,7 @@
         "operationId": "EventsControllerUpdate",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -20713,7 +20895,7 @@
         "operationId": "EventsControllerDelete",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -20761,7 +20943,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/publish": {
+    "/v2/events/{eventUuid}/publish": {
       "post": {
         "tags": [
           "Events"
@@ -20771,7 +20953,7 @@
         "operationId": "EventsControllerPublish",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -20819,7 +21001,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/cancel": {
+    "/v2/events/{eventUuid}/cancel": {
       "post": {
         "tags": [
           "Events"
@@ -20829,7 +21011,7 @@
         "operationId": "EventsControllerCancel",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -20887,7 +21069,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/bookings": {
+    "/v2/events/{eventUuid}/bookings": {
       "get": {
         "tags": [
           "Events"
@@ -20968,7 +21150,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21016,7 +21198,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/registrations/{registrationId}/check-in": {
+    "/v2/events/{eventUuid}/registrations/{registrationId}/check-in": {
       "post": {
         "tags": [
           "Events"
@@ -21034,7 +21216,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21101,7 +21283,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21152,7 +21334,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/check-ins": {
+    "/v2/events/{eventUuid}/check-ins": {
       "post": {
         "tags": [
           "Events"
@@ -21162,7 +21344,7 @@
         "operationId": "EventRegistrationsControllerCheckInByToken",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21223,7 +21405,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/registrations/approve-all": {
+    "/v2/events/{eventUuid}/registrations/approve-all": {
       "post": {
         "tags": [
           "Events"
@@ -21233,7 +21415,7 @@
         "operationId": "EventRegistrationsControllerApproveAll",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21294,7 +21476,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/registrations/{registrationId}/approve": {
+    "/v2/events/{eventUuid}/registrations/{registrationId}/approve": {
       "post": {
         "tags": [
           "Events"
@@ -21312,7 +21494,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21363,7 +21545,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/registrations/{registrationId}/decline": {
+    "/v2/events/{eventUuid}/registrations/{registrationId}/decline": {
       "post": {
         "tags": [
           "Events"
@@ -21381,7 +21563,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21429,7 +21611,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/registrations/counts": {
+    "/v2/events/{eventUuid}/registrations/counts": {
       "get": {
         "tags": [
           "Events"
@@ -21448,7 +21630,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21496,7 +21678,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/co-hosts": {
+    "/v2/events/{eventUuid}/co-hosts": {
       "get": {
         "tags": [
           "Events"
@@ -21506,7 +21688,7 @@
         "operationId": "EventCoHostsControllerList",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21562,7 +21744,7 @@
         "operationId": "EventCoHostsControllerInvite",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21634,7 +21816,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/co-hosts/order": {
+    "/v2/events/{eventUuid}/co-hosts/order": {
       "patch": {
         "tags": [
           "Events"
@@ -21644,7 +21826,7 @@
         "operationId": "EventCoHostsControllerReorder",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21702,7 +21884,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/co-hosts/{coHostId}": {
+    "/v2/events/{eventUuid}/co-hosts/{coHostId}": {
       "delete": {
         "tags": [
           "Events"
@@ -21722,7 +21904,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21770,7 +21952,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/host-candidates": {
+    "/v2/events/{eventUuid}/host-candidates": {
       "get": {
         "tags": [
           "Events"
@@ -21809,7 +21991,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21857,7 +22039,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/coordinates": {
+    "/v2/events/{eventUuid}/coordinates": {
       "get": {
         "tags": [
           "Events"
@@ -21867,7 +22049,7 @@
         "operationId": "EventCoordinatesControllerGet",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21923,7 +22105,7 @@
         "operationId": "EventCoordinatesControllerUpdate",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -21984,7 +22166,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/cover-image": {
+    "/v2/events/{eventUuid}/cover-image": {
       "post": {
         "tags": [
           "Events"
@@ -21994,7 +22176,7 @@
         "operationId": "EventCoverImageControllerUpload",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22063,7 +22245,7 @@
         "operationId": "EventCoverImageControllerRemove",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22111,7 +22293,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/locations": {
+    "/v2/events/{eventUuid}/locations": {
       "get": {
         "tags": [
           "Events"
@@ -22121,7 +22303,7 @@
         "operationId": "EventLocationsControllerList",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22177,7 +22359,7 @@
         "operationId": "EventLocationsControllerAdd",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22249,7 +22431,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/locations/{locationId}": {
+    "/v2/events/{eventUuid}/locations/{locationId}": {
       "delete": {
         "tags": [
           "Events"
@@ -22269,7 +22451,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22337,7 +22519,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22398,7 +22580,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/person-avatar": {
+    "/v2/events/{eventUuid}/person-avatar": {
       "post": {
         "tags": [
           "Events"
@@ -22408,7 +22590,7 @@
         "operationId": "EventPersonAvatarControllerUpload",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22469,7 +22651,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/messages": {
+    "/v2/events/{eventUuid}/messages": {
       "post": {
         "tags": [
           "Events"
@@ -22479,7 +22661,7 @@
         "operationId": "EventMessagesControllerSendMessage",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22556,7 +22738,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22604,7 +22786,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/messages/{messageId}/cancel": {
+    "/v2/events/{eventUuid}/messages/{messageId}/cancel": {
       "post": {
         "tags": [
           "Events"
@@ -22624,7 +22806,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22672,7 +22854,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/invitations": {
+    "/v2/events/{eventUuid}/invitations": {
       "post": {
         "tags": [
           "Events"
@@ -22682,7 +22864,7 @@
         "operationId": "EventInvitationsControllerInviteGuests",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22746,7 +22928,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/invitations/phone": {
+    "/v2/events/{eventUuid}/invitations/phone": {
       "post": {
         "tags": [
           "Events"
@@ -22756,7 +22938,7 @@
         "operationId": "EventInvitationsControllerCreatePhoneInvitation",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "Event UUID. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22821,7 +23003,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/sessions": {
+    "/v2/events/{eventUuid}/sessions": {
       "get": {
         "tags": [
           "Events"
@@ -22851,7 +23033,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22911,7 +23093,7 @@
         "operationId": "EventSessionsControllerAdd",
         "parameters": [
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -22983,7 +23165,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/sessions/{sessionId}": {
+    "/v2/events/{eventUuid}/sessions/{sessionId}": {
       "get": {
         "tags": [
           "Events"
@@ -23003,7 +23185,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -23073,7 +23255,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -23152,7 +23334,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -23200,7 +23382,7 @@
         ]
       }
     },
-    "/v2/events/{uuid}/sessions/{sessionId}/cancel": {
+    "/v2/events/{eventUuid}/sessions/{sessionId}/cancel": {
       "post": {
         "tags": [
           "Events"
@@ -23220,7 +23402,7 @@
             }
           },
           {
-            "name": "uuid",
+            "name": "eventUuid",
             "in": "path",
             "description": "UUID of the Event series. Accepts the canonical UUID (e.g. \u0060018ff5cd-6dc4-7d57-bcbc-374702ca8b38\u0060) or its short-uuid (Flickr Base58) form (e.g. \u00601cbZYoAFoJdwqN4tixezd5\u0060).",
             "required": true,
@@ -55524,7 +55706,7 @@
         "properties": {
           "userUuid": {
             "type": "string",
-            "description": "UUID of the user to reassign the booking to. Omit it to let Cal.com pick an available round robin host. For a managed event booking, list the eligible users with \u0060GET /v2/bookings/{bookingUid}/reassignment-candidates\u0060 and pass a candidate\u0027s \u0060uuid\u0060.",
+            "description": "UUID of the user to reassign the booking to. Omit it to let Cal.com pick an available round robin host. For a managed event booking, list the eligible users with \u0060GET /v2/bookings/{bookingUid}/reassignment-options\u0060 and pass an option\u0027s \u0060uuid\u0060.",
             "format": "uuid",
             "example": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
           },
@@ -55598,6 +55780,83 @@
           },
           "data": {
             "$ref": "#/components/schemas/ReassignedBookingOutput20260225"
+          }
+        }
+      },
+      "ReassignmentOptionOutput20260225": {
+        "required": [
+          "uuid",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "description": "The candidate user\u0027s UUID. Pass it as \u0060userUuid\u0060 to \u0060POST /v2/bookings/{bookingUid}/reassign\u0060.",
+            "format": "uuid",
+            "example": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+          },
+          "name": {
+            "type": "string",
+            "description": "The candidate user\u0027s display name. Null when the user has not set a name.",
+            "nullable": true,
+            "example": "Jane Doe"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "URL of the candidate user\u0027s avatar image. Null when the user has no avatar.",
+            "nullable": true,
+            "example": "https://cal.com/avatar/42.png"
+          },
+          "username": {
+            "type": "string",
+            "description": "The candidate user\u0027s username. Null when the user has no username.",
+            "nullable": true,
+            "example": "janedoe"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReassignmentOptionOutput20260225Status"
+          }
+        }
+      },
+      "ReassignmentOptionsListOutput20260225": {
+        "required": [
+          "hasMore",
+          "options"
+        ],
+        "type": "object",
+        "properties": {
+          "nextCursor": {
+            "type": "string",
+            "description": "Opaque cursor: pass it as \u0060cursor\u0060 to fetch the next page. It is not a candidate identifier. Absent when there are no more results.",
+            "format": "uuid",
+            "example": "0199b5d2-7c1e-7f3a-9b4d-2e6f8a1c3d5e"
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Whether more candidates are available beyond this page. Use \u0060nextCursor\u0060 to fetch them.",
+            "example": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReassignmentOptionOutput20260225"
+            }
+          }
+        }
+      },
+      "GetReassignmentOptionsOutput20260225": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/GetReassignmentOptionsOutput20260225Status"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReassignmentOptionsListOutput20260225"
           }
         }
       },
@@ -57732,6 +57991,138 @@
           },
           "status": {
             "$ref": "#/components/schemas/UpdateUnifiedCalendarEventInputStatus"
+          }
+        }
+      },
+      "EventHistoryChangeDto": {
+        "required": [
+          "field",
+          "label",
+          "kind",
+          "previous",
+          "next"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "The changed field\u2019s identifier.",
+            "example": "capacity"
+          },
+          "label": {
+            "type": "string",
+            "description": "The changed field\u2019s display label.",
+            "example": "Capacity"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EventHistoryChangeDtoKind"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/EventHistoryChangeDtoPrevious"
+          },
+          "next": {
+            "$ref": "#/components/schemas/EventHistoryChangeDtoNext"
+          }
+        }
+      },
+      "EventHistoryEntryDto": {
+        "required": [
+          "id",
+          "action",
+          "timestamp",
+          "source",
+          "actor",
+          "session",
+          "changes",
+          "unavailable",
+          "truncated"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The audit entry\u2019s identifier.",
+            "example": "019a0210-0000-7000-8000-000000000003"
+          },
+          "action": {
+            "type": "string",
+            "description": "The recorded action.",
+            "example": "CAL_EVENT_MODIFIED"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "When the action occurred, in ISO 8601 format.",
+            "example": "2026-12-12T10:00:00Z"
+          },
+          "source": {
+            "type": "string",
+            "description": "The surface that performed the action.",
+            "example": "WEBAPP"
+          },
+          "actor": {
+            "$ref": "#/components/schemas/EventHistoryEntryDtoActor"
+          },
+          "session": {
+            "$ref": "#/components/schemas/EventHistoryEntryDtoSession"
+          },
+          "registration": {
+            "$ref": "#/components/schemas/EventHistoryEntryDtoRegistration"
+          },
+          "guestDisplayName": {
+            "type": "string",
+            "description": "The guest or attendee\u2019s current display name, with email fallback; null when unavailable.",
+            "nullable": true,
+            "example": "Example guest"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "The event\u2019s IANA timezone, used as a fallback for dates without recorded timezone context.",
+            "example": "Europe/London"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventHistoryChangeDto"
+            },
+            "description": "Recorded changes with typed JSON values and a kind discriminator. Internal record fields are excluded; absent values are null.",
+            "example": [
+              {
+                "field": "capacity",
+                "label": "Capacity",
+                "kind": "valueChange",
+                "previous": 10,
+                "next": 20
+              }
+            ]
+          },
+          "unavailable": {
+            "type": "boolean",
+            "description": "Whether the stored entry cannot be interpreted.",
+            "example": false
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "Whether the stored changes were truncated.",
+            "example": false
+          }
+        }
+      },
+      "EventHistoryResponseDto": {
+        "required": [
+          "status",
+          "data",
+          "pagination"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SuccessStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/EventHistoryResponseDtoData"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/EventHistoryResponseDtoPagination"
           }
         }
       },
@@ -72177,6 +72568,242 @@
           ]
         }
       },
+      "EventHistoryChangeDtoPrevious": {
+        "oneOf": [
+          {
+            "title": "Absent value",
+            "type": "object",
+            "nullable": true,
+            "x-client-original-enum": [
+              null
+            ],
+            "x-client-untyped-value": true,
+            "not": {
+              "type": "object"
+            }
+          },
+          {
+            "title": "Text",
+            "type": "string"
+          },
+          {
+            "title": "Number",
+            "type": "number"
+          },
+          {
+            "title": "Boolean",
+            "type": "boolean"
+          },
+          {
+            "title": "Array",
+            "type": "array",
+            "items": {}
+          },
+          {
+            "title": "Object",
+            "type": "object"
+          }
+        ],
+        "description": "The typed previous JSON value, or null when absent.",
+        "example": 10
+      },
+      "EventHistoryChangeDtoNext": {
+        "oneOf": [
+          {
+            "title": "Absent value",
+            "type": "object",
+            "nullable": true,
+            "x-client-original-enum": [
+              null
+            ],
+            "x-client-untyped-value": true,
+            "not": {
+              "type": "object"
+            }
+          },
+          {
+            "title": "Text",
+            "type": "string"
+          },
+          {
+            "title": "Number",
+            "type": "number"
+          },
+          {
+            "title": "Boolean",
+            "type": "boolean"
+          },
+          {
+            "title": "Array",
+            "type": "array",
+            "items": {}
+          },
+          {
+            "title": "Object",
+            "type": "object"
+          }
+        ],
+        "description": "The typed new JSON value, or null when absent.",
+        "example": 20
+      },
+      "EventHistoryEntryDtoActor": {
+        "required": [
+          "type",
+          "displayName"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The kind of actor that performed the action.",
+            "example": "USER"
+          },
+          "displayName": {
+            "type": "string",
+            "description": "The actor\u2019s current display name, when available.",
+            "nullable": true,
+            "example": "Example host"
+          }
+        },
+        "description": "The actor resolved at read time.",
+        "example": {
+          "type": "USER",
+          "displayName": "Example host"
+        }
+      },
+      "EventHistoryEntryDtoSession": {
+        "required": [
+          "startTime",
+          "endTime",
+          "timeZone"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string",
+            "description": "The session\u2019s start time in ISO 8601 format.",
+            "example": "2030-01-01T10:00:00Z"
+          },
+          "endTime": {
+            "type": "string",
+            "description": "The session\u2019s end time in ISO 8601 format.",
+            "example": "2030-01-01T11:00:00Z"
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "The session\u2019s IANA timezone.",
+            "example": "Europe/London"
+          }
+        },
+        "description": "Historical session times when recorded, otherwise current session times; null for entries without session context.",
+        "example": {
+          "startTime": "2030-01-01T10:00:00Z",
+          "endTime": "2030-01-01T11:00:00Z",
+          "timeZone": "UTC"
+        }
+      },
+      "EventHistoryEntryDtoRegistration": {
+        "required": [
+          "status",
+          "checkedIn",
+          "noShow"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "The recorded registration status.",
+            "nullable": true,
+            "example": "CONFIRMED"
+          },
+          "previousStatus": {
+            "type": "string",
+            "description": "The previous registration status.",
+            "nullable": true,
+            "example": "PENDING"
+          },
+          "checkedIn": {
+            "type": "boolean",
+            "description": "The recorded check-in state when changed, otherwise null.",
+            "nullable": true,
+            "example": true
+          },
+          "noShow": {
+            "type": "boolean",
+            "description": "The recorded no-show state when changed, otherwise null.",
+            "nullable": true,
+            "example": false
+          },
+          "registrationAction": {
+            "$ref": "#/components/schemas/EventHistoryRegistrationDtoRegistrationAction"
+          }
+        },
+        "description": "Recorded registration context for registration entries.",
+        "example": {
+          "status": "CONFIRMED",
+          "previousStatus": null,
+          "checkedIn": null,
+          "noShow": null,
+          "registrationAction": "host_added"
+        }
+      },
+      "EventHistoryResponseDtoData": {
+        "required": [
+          "eventUuid",
+          "entries",
+          "referenceNames"
+        ],
+        "type": "object",
+        "properties": {
+          "eventUuid": {
+            "type": "string",
+            "description": "The event\u2019s canonical UUID.",
+            "example": "019a0210-0000-7000-8000-000000000003"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventHistoryEntryDto"
+            },
+            "description": "History entries, newest first.",
+            "example": []
+          },
+          "referenceNames": {
+            "$ref": "#/components/schemas/EventHistoryResponseDtoDataReferenceNames"
+          }
+        },
+        "description": "The event\u2019s History.",
+        "example": {
+          "eventUuid": "019a0210-0000-7000-8000-000000000003",
+          "entries": [],
+          "referenceNames": {}
+        }
+      },
+      "EventHistoryResponseDtoPagination": {
+        "required": [
+          "nextCursor",
+          "hasMore"
+        ],
+        "type": "object",
+        "properties": {
+          "nextCursor": {
+            "type": "string",
+            "description": "The cursor for the next page, or null on the last page.",
+            "nullable": true,
+            "example": null
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Whether more entries exist.",
+            "example": false
+          }
+        },
+        "description": "Cursor pagination metadata.",
+        "example": {
+          "nextCursor": null,
+          "hasMore": false
+        }
+      },
       "EventSessionSummaryOutputNextSession": {
         "required": [
           "startTime",
@@ -76873,6 +77500,17 @@
         "type": "object",
         "readOnly": true
       },
+      "EventHistoryResponseDtoDataReferenceNames": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Resolved display names for the references on this page, keyed by host:\u003Cid\u003E, coHost:\u003Cid\u003E, tag:\u003Cid\u003E or slackChannel:\u003Cid\u003E. Missing keys represent unavailable references.",
+        "example": {
+          "host:7": "Example host",
+          "slackChannel:C1": "events"
+        }
+      },
       "BookingInsightsInputColumnFiltersItemValueDataProperty": {
         "type": "object"
       },
@@ -77123,6 +77761,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideOptions200ResponseDataHostsItem"
+            }
+          },
+          "hostGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem"
             }
           },
           "nextCursor": {
@@ -78185,6 +78829,25 @@
           "avatarUrl": {
             "type": "string",
             "nullable": true
+          },
+          "groupId": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "SlotsController20240904GetHostOverrideOptions200ResponseDataHostGroupsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -104524,6 +105187,51 @@
           ]
         }
       },
+      "ReassignmentOptionOutput20260225Status": {
+        "enum": [
+          "available",
+          "unavailable"
+        ],
+        "type": "string",
+        "description": "Whether the candidate is available for the requested slot. \u0060available\u0060 means free; \u0060unavailable\u0060 means busy or outside their working hours.",
+        "example": "available",
+        "x-ms-enum": {
+          "name": "ReassignmentOptionOutput20260225Status",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "available",
+              "name": "Available"
+            },
+            {
+              "value": "unavailable",
+              "name": "Unavailable"
+            }
+          ]
+        }
+      },
+      "GetReassignmentOptionsOutput20260225Status": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "GetReassignmentOptionsOutput20260225Status",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "GetBookingsOutput20260501Status": {
         "enum": [
           "success",
@@ -106660,6 +107368,52 @@
             {
               "value": "error",
               "name": "Error"
+            }
+          ]
+        }
+      },
+      "EventHistoryRegistrationDtoRegistrationAction": {
+        "enum": [
+          "host_added",
+          "host_removed"
+        ],
+        "type": "string",
+        "description": "The host\u2019s registration intent when state alone does not distinguish it.",
+        "example": "host_added",
+        "x-ms-enum": {
+          "name": "EventHistoryRegistrationDtoRegistrationAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "host_added",
+              "name": "HostAdded"
+            },
+            {
+              "value": "host_removed",
+              "name": "HostRemoved"
+            }
+          ]
+        }
+      },
+      "EventHistoryChangeDtoKind": {
+        "enum": [
+          "valueChange",
+          "diff"
+        ],
+        "type": "string",
+        "description": "Primitive changes use valueChange; changes involving arrays or objects use diff.",
+        "example": "valueChange",
+        "x-ms-enum": {
+          "name": "EventHistoryChangeDtoKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "valueChange",
+              "name": "ValueChange"
+            },
+            {
+              "value": "diff",
+              "name": "Diff"
             }
           ]
         }
@@ -123375,6 +124129,134 @@
         ]
       }
     },
+    "EventHistoryActorDto": {
+      "required": [
+        "type",
+        "displayName"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The kind of actor that performed the action.",
+          "example": "USER"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The actor\u2019s current display name, when available.",
+          "nullable": true,
+          "example": "Example host"
+        }
+      }
+    },
+    "EventHistorySessionDto": {
+      "required": [
+        "startTime",
+        "endTime",
+        "timeZone"
+      ],
+      "type": "object",
+      "properties": {
+        "startTime": {
+          "type": "string",
+          "description": "The session\u2019s start time in ISO 8601 format.",
+          "example": "2030-01-01T10:00:00Z"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The session\u2019s end time in ISO 8601 format.",
+          "example": "2030-01-01T11:00:00Z"
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "The session\u2019s IANA timezone.",
+          "example": "Europe/London"
+        }
+      }
+    },
+    "EventHistoryRegistrationDto": {
+      "required": [
+        "status",
+        "checkedIn",
+        "noShow"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "The recorded registration status.",
+          "nullable": true,
+          "example": "CONFIRMED"
+        },
+        "previousStatus": {
+          "type": "string",
+          "description": "The previous registration status.",
+          "nullable": true,
+          "example": "PENDING"
+        },
+        "checkedIn": {
+          "type": "boolean",
+          "description": "The recorded check-in state when changed, otherwise null.",
+          "nullable": true,
+          "example": true
+        },
+        "noShow": {
+          "type": "boolean",
+          "description": "The recorded no-show state when changed, otherwise null.",
+          "nullable": true,
+          "example": false
+        },
+        "registrationAction": {
+          "$ref": "#/components/schemas/EventHistoryRegistrationDtoRegistrationAction"
+        }
+      }
+    },
+    "EventHistoryDataDto": {
+      "required": [
+        "eventUuid",
+        "entries",
+        "referenceNames"
+      ],
+      "type": "object",
+      "properties": {
+        "eventUuid": {
+          "type": "string",
+          "description": "The event\u2019s canonical UUID.",
+          "example": "019a0210-0000-7000-8000-000000000003"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/EventHistoryEntryDto"
+          },
+          "description": "History entries, newest first.",
+          "example": []
+        },
+        "referenceNames": {
+          "$ref": "#/components/schemas/EventHistoryDataDtoReferenceNamesProperty"
+        }
+      }
+    },
+    "EventHistoryPaginationDto": {
+      "required": [
+        "nextCursor",
+        "hasMore"
+      ],
+      "type": "object",
+      "properties": {
+        "nextCursor": {
+          "type": "string",
+          "description": "The cursor for the next page, or null on the last page.",
+          "nullable": true,
+          "example": null
+        },
+        "hasMore": {
+          "type": "boolean",
+          "description": "Whether more entries exist.",
+          "example": false
+        }
+      }
+    },
     "EventSessionTimesOutput": {
       "required": [
         "startTime",
@@ -126353,6 +127235,17 @@
         }
       }
     },
+    "EventHistoryDataDtoReferenceNames": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Resolved display names for the references on this page, keyed by host:\u003Cid\u003E, coHost:\u003Cid\u003E, tag:\u003Cid\u003E or slackChannel:\u003Cid\u003E. Missing keys represent unavailable references.",
+      "example": {
+        "host:7": "Example host",
+        "slackChannel:C1": "events"
+      }
+    },
     "UpdateEventInputDescription": {
       "maxLength": 5000,
       "type": "object",
@@ -126555,6 +127448,17 @@
     "ExamplePayload": {
       "type": "object",
       "description": "Placeholder schema for path example refs"
+    },
+    "EventHistoryDataDtoReferenceNamesProperty": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Resolved display names for the references on this page, keyed by host:\u003Cid\u003E, coHost:\u003Cid\u003E, tag:\u003Cid\u003E or slackChannel:\u003Cid\u003E. Missing keys represent unavailable references.",
+      "example": {
+        "host:7": "Example host",
+        "slackChannel:C1": "events"
+      }
     },
     "RoutingFormWorkflowTriggerDtoType": {
       "enum": [

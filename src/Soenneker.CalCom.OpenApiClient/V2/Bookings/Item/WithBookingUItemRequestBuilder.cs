@@ -15,6 +15,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Guests;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Location;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.MarkAbsent;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Reassign;
+using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.ReassignmentOptions;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Recordings;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.References;
 using Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.RequestReschedule;
@@ -90,6 +91,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Bookings.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Reassign.ReassignRequestBuilder Reassign
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Reassign.ReassignRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The reassignmentOptions property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.ReassignmentOptions.ReassignmentOptionsRequestBuilder ReassignmentOptions
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.ReassignmentOptions.ReassignmentOptionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The recordings property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Bookings.Item.Recordings.RecordingsRequestBuilder Recordings

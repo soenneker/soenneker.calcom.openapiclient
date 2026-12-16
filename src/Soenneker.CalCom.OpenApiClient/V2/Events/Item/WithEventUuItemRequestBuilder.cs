@@ -10,6 +10,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Events.Item.CheckIns;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoHosts;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Coordinates;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoverImage;
+using Soenneker.CalCom.OpenApiClient.V2.Events.Item.History;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.HostCandidates;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Invitations;
 using Soenneker.CalCom.OpenApiClient.V2.Events.Item.Locations;
@@ -26,10 +27,10 @@ using System;
 namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item
 {
     /// <summary>
-    /// Builds and executes requests for operations under \v2\events\{uuid}
+    /// Builds and executes requests for operations under \v2\events\{eventUuid}
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class WithUuItemRequestBuilder : BaseRequestBuilder
+    public partial class WithEventUuItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The bookings property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Bookings.BookingsRequestBuilder Bookings
@@ -60,6 +61,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item
         public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoverImage.CoverImageRequestBuilder CoverImage
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.CoverImage.CoverImageRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The history property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.History.HistoryRequestBuilder History
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.History.HistoryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The hostCandidates property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.HostCandidates.HostCandidatesRequestBuilder HostCandidates
@@ -102,19 +108,19 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.Sessions.SessionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithUuItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}", pathParameters)
+        public WithEventUuItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}", pathParameters)
         {
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithUuItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{uuid}", rawUrl)
+        public WithEventUuItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/events/{eventUuid}", rawUrl)
         {
         }
         /// <summary>
@@ -236,11 +242,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Events.Item
         /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
-        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder WithUrl(string rawUrl)
+        public global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder WithUrl(string rawUrl)
         {
-            return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithUuItemRequestBuilder(rawUrl, RequestAdapter);
+            return new global::Soenneker.CalCom.OpenApiClient.V2.Events.Item.WithEventUuItemRequestBuilder(rawUrl, RequestAdapter);
         }
     }
 }
