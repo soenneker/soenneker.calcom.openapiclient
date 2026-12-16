@@ -391,12 +391,12 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>Locations where the event will take place. If not provided, cal video link will be used as the location. Note: Setting a location to a conferencing app does not install the app - the app must already be installed. Via API, only Google Meet (google-meet), Microsoft Teams (office365-video), and Zoom (zoom) can be installed. Cal Video (cal-video) is installed by default. All other conferencing apps must be connected via the Cal.com web app and are not available for Platform plan customers. You can only set an event type location to an app that has already been installed or connected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem>? Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
-        private List<global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem>? _explicitNullValueLocations = default!;
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem>? Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem>? _explicitNullValueLocations = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem> Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
-        private List<global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem> _explicitNullValueLocations = default!;
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem> Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem> _explicitNullValueLocations = default!;
 #endif
         /// <summary>The lockTimeZoneToggleOnBookingPage property</summary>
         public bool? LockTimeZoneToggleOnBookingPage { get => _explicitNullValueLockTimeZoneToggleOnBookingPage; set { _explicitNullValueLockTimeZoneToggleOnBookingPage = value; AdditionalData?.Remove("lockTimeZoneToggleOnBookingPage"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lockTimeZoneToggleOnBookingPage"); else _explicitNullProperties?.Remove("lockTimeZoneToggleOnBookingPage"); } }
@@ -573,7 +573,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "isRRWeightsEnabled", n => { IsRRWeightsEnabled = n.GetBoolValue(); } },
                 { "lengthInMinutes", n => { LengthInMinutes = n.GetDoubleValue(); } },
                 { "lengthInMinutesOptions", n => { LengthInMinutesOptions = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
-                { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem>(global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem>(global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lockTimeZoneToggleOnBookingPage", n => { LockTimeZoneToggleOnBookingPage = n.GetBoolValue(); } },
                 { "minimumBookingNotice", n => { MinimumBookingNotice = n.GetDoubleValue(); } },
                 { "offsetStart", n => { OffsetStart = n.GetDoubleValue(); } },
@@ -641,7 +641,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteBoolValue("isRRWeightsEnabled", IsRRWeightsEnabled);
             writer.WriteDoubleValue("lengthInMinutes", LengthInMinutes);
             writer.WriteCollectionOfPrimitiveValues<double?>("lengthInMinutesOptions", LengthInMinutesOptions);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem>("locations", Locations);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem>("locations", Locations);
             writer.WriteBoolValue("lockTimeZoneToggleOnBookingPage", LockTimeZoneToggleOnBookingPage);
             writer.WriteDoubleValue("minimumBookingNotice", MinimumBookingNotice);
             writer.WriteDoubleValue("offsetStart", OffsetStart);

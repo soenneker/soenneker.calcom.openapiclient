@@ -8,6 +8,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.CalendarInvites;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.CreatePhoneCall;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.Duplicate;
+using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.Hosts;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.PrivateLinks;
 using System.Collections.Generic;
 using System.IO;
@@ -41,6 +42,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventT
         public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.Duplicate.DuplicateRequestBuilder Duplicate
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.Duplicate.DuplicateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The hosts property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.Hosts.HostsRequestBuilder Hosts
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.Hosts.HostsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The privateLinks property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventTypes.Item.PrivateLinks.PrivateLinksRequestBuilder PrivateLinks
@@ -82,42 +88,42 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventT
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.DeleteTeamEventTypeOutput>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.DeleteTeamEventTypeOutput.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;Note&gt;Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.&lt;/Note&gt;Returns hidden booking fields only to callers who are allowed to view them. Required membership role: `team admin`. PBAC permission: `eventType.readTeamEventTypes`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_EVENT_TYPE_READ` scope is required.
+        /// &lt;Note&gt;Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.&lt;/Note&gt;Returns hidden booking fields only to callers who are allowed to view them. Host locations are returned only to callers with the `eventType.update` PBAC permission. Required membership role: `team admin`. PBAC permission: `eventType.readTeamEventTypes`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_EVENT_TYPE_READ` scope is required.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.GetTeamEventTypeOutput20260612"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.GetOrganizationTeamEventTypeOutput20260612"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.GetTeamEventTypeOutput20260612?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.GetOrganizationTeamEventTypeOutput20260612?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.GetTeamEventTypeOutput20260612> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.GetOrganizationTeamEventTypeOutput20260612> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.GetTeamEventTypeOutput20260612>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.GetTeamEventTypeOutput20260612.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.GetOrganizationTeamEventTypeOutput20260612>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.GetOrganizationTeamEventTypeOutput20260612.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// &lt;Note&gt;Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.&lt;/Note&gt;Omit `bookingFields` to keep the existing booking fields. If provided, the array replaces them, and any omitted default fields are restored with their default settings. Required membership role: `team admin`. PBAC permission: `eventType.update`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_EVENT_TYPE_WRITE` scope is required.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeOutput20260612"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeOutput20260612"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeOutput20260612?> PatchAsync(global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeOutput20260612?> PatchAsync(global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeOutput20260612> PatchAsync(global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeOutput20260612> PatchAsync(global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeOutput20260612>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeOutput20260612.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeOutput20260612>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeOutput20260612.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// &lt;Note&gt;Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.&lt;/Note&gt;Required membership role: `team admin`. PBAC permission: `eventType.delete`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_EVENT_TYPE_WRITE` scope is required.
@@ -139,7 +145,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventT
             return requestInfo;
         }
         /// <summary>
-        /// &lt;Note&gt;Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.&lt;/Note&gt;Returns hidden booking fields only to callers who are allowed to view them. Required membership role: `team admin`. PBAC permission: `eventType.readTeamEventTypes`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_EVENT_TYPE_READ` scope is required.
+        /// &lt;Note&gt;Please make sure to pass in the cal-api-version header value as mentioned in the Headers section. Not passing the correct value will default to an older version of this endpoint.&lt;/Note&gt;Returns hidden booking fields only to callers who are allowed to view them. Host locations are returned only to callers with the `eventType.update` PBAC permission. Required membership role: `team admin`. PBAC permission: `eventType.readTeamEventTypes`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_EVENT_TYPE_READ` scope is required.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,11 +171,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Organizations.Item.Teams.Item.EventT
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPatchRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPatchRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.UpdateTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.UpdateOrganizationTeamEventTypeInput20260612 body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

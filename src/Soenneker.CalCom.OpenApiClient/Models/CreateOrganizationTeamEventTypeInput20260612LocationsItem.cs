@@ -11,7 +11,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
     /// Composed type wrapper for classes <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputAddressLocation20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputAttendeeAddressLocation20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputAttendeeDefinedLocation20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputAttendeePhoneLocation20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputIntegrationLocation20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputLinkLocation20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputOrganizersDefaultApp20240614"/>, <see cref="global::Soenneker.CalCom.OpenApiClient.Models.InputPhoneLocation20240614"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class CreateTeamEventTypeInput20260612LocationsItem : IComposedTypeWrapper, IParsable
+    public partial class CreateOrganizationTeamEventTypeInput20260612LocationsItem : IComposedTypeWrapper, IParsable
     , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
         // Preserve ambiguous union payloads without inventing a discriminator.
         /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
@@ -85,13 +85,13 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::Soenneker.CalCom.OpenApiClient.Models.CreateTeamEventTypeInput20260612LocationsItem();
+            var result = new global::Soenneker.CalCom.OpenApiClient.Models.CreateOrganizationTeamEventTypeInput20260612LocationsItem();
             if("InputAddressLocation20240614".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
@@ -126,7 +126,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8445(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8494(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8459(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8502(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8450(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8456(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8453(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8499(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8719(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8780(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8745(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8788(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8724(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8730(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8727(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8785(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
