@@ -35,7 +35,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private string _explicitNullValueReason = default!;
 #endif
-        /// <summary>UUID of the user to reassign the booking to. Omit it to let Cal.com pick an available round robin host. For a managed event booking, list the eligible users with `GET /v2/bookings/{bookingUid}/reassignment-options` and pass an option&apos;s `uuid`.</summary>
+        /// <summary>UUID of the user to reassign the booking to. Omit it to let Cal.com pick an available round robin host. List the eligible users with `GET /v2/bookings/{bookingUid}/reassignment-options` and pass an option&apos;s `uuid`.</summary>
         public Guid? UserUuid { get => _explicitNullValueUserUuid; set { _explicitNullValueUserUuid = value; AdditionalData?.Remove("userUuid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("userUuid"); else _explicitNullProperties?.Remove("userUuid"); } }
         private Guid? _explicitNullValueUserUuid = default!;
         /// <summary>

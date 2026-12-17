@@ -31,6 +31,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("cancellationReason") is null) { _explicitNullValueCancellationReason = default!; _explicitNullProperties?.Remove("cancellationReason"); }
             else if (parseNode.GetChildNode("cancellationReason") is { } nullNodeCancellationReason && nullNodeCancellationReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CancellationReason = null;
+            if (parseNode.GetChildNode("requiresCancellationReason") is null) { _explicitNullValueRequiresCancellationReason = default!; _explicitNullProperties?.Remove("requiresCancellationReason"); }
+            else if (parseNode.GetChildNode("requiresCancellationReason") is { } nullNodeRequiresCancellationReason && nullNodeRequiresCancellationReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresCancellationReason = null;
             if (parseNode.GetChildNode("cancelledByEmail") is null) { _explicitNullValueCancelledByEmail = default!; _explicitNullProperties?.Remove("cancelledByEmail"); }
             else if (parseNode.GetChildNode("cancelledByEmail") is { } nullNodeCancelledByEmail && nullNodeCancelledByEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CancelledByEmail = null;
             if (parseNode.GetChildNode("reschedulingReason") is null) { _explicitNullValueReschedulingReason = default!; _explicitNullProperties?.Remove("reschedulingReason"); }
@@ -95,6 +97,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         private global::Soenneker.CalCom.OpenApiClient.Models.RecurringBookingOutput20240813Status? _explicitNullValueStatus = default!;
         public string? CancellationReason { get => _explicitNullValueCancellationReason; set { _explicitNullValueCancellationReason = value; AdditionalData?.Remove("cancellationReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancellationReason"); else _explicitNullProperties?.Remove("cancellationReason"); } }
         private string? _explicitNullValueCancellationReason = default!;
+        public bool? RequiresCancellationReason { get => _explicitNullValueRequiresCancellationReason; set { _explicitNullValueRequiresCancellationReason = value; AdditionalData?.Remove("requiresCancellationReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requiresCancellationReason"); else _explicitNullProperties?.Remove("requiresCancellationReason"); } }
+        private bool? _explicitNullValueRequiresCancellationReason = default!;
         public string? CancelledByEmail { get => _explicitNullValueCancelledByEmail; set { _explicitNullValueCancelledByEmail = value; AdditionalData?.Remove("cancelledByEmail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancelledByEmail"); else _explicitNullProperties?.Remove("cancelledByEmail"); } }
         private string? _explicitNullValueCancelledByEmail = default!;
         public string? ReschedulingReason { get => _explicitNullValueReschedulingReason; set { _explicitNullValueReschedulingReason = value; AdditionalData?.Remove("reschedulingReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reschedulingReason"); else _explicitNullProperties?.Remove("reschedulingReason"); } }
@@ -177,6 +181,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "hosts", n => { Hosts = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.BookingHost>(global::Soenneker.CalCom.OpenApiClient.Models.BookingHost.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.RecurringBookingOutput20240813Status>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "cancellationReason", n => { CancellationReason = n.GetStringValue(); } },
+                { "requiresCancellationReason", n => { RequiresCancellationReason = n.GetBoolValue(); } },
                 { "cancelledByEmail", n => { CancelledByEmail = n.GetStringValue(); } },
                 { "reschedulingReason", n => { ReschedulingReason = n.GetStringValue(); } },
                 { "rescheduledByEmail", n => { RescheduledByEmail = n.GetStringValue(); } },
@@ -217,6 +222,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.BookingHost>("hosts", Hosts);
             writer.WriteEnumValue<global::Soenneker.CalCom.OpenApiClient.Models.RecurringBookingOutput20240813Status>("status", Status);
             writer.WriteStringValue("cancellationReason", CancellationReason);
+            writer.WriteBoolValue("requiresCancellationReason", RequiresCancellationReason);
             writer.WriteStringValue("cancelledByEmail", CancelledByEmail);
             writer.WriteStringValue("reschedulingReason", ReschedulingReason);
             writer.WriteStringValue("rescheduledByEmail", RescheduledByEmail);

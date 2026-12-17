@@ -53,6 +53,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
             if (parseNode.GetChildNode("rating") is null) { _explicitNullValueRating = default!; _explicitNullProperties?.Remove("rating"); }
             else if (parseNode.GetChildNode("rating") is { } nullNodeRating && nullNodeRating.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rating = null;
+            if (parseNode.GetChildNode("requiresCancellationReason") is null) { _explicitNullValueRequiresCancellationReason = default!; _explicitNullProperties?.Remove("requiresCancellationReason"); }
+            else if (parseNode.GetChildNode("requiresCancellationReason") is { } nullNodeRequiresCancellationReason && nullNodeRequiresCancellationReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresCancellationReason = null;
             if (parseNode.GetChildNode("rescheduledByEmail") is null) { _explicitNullValueRescheduledByEmail = default!; _explicitNullProperties?.Remove("rescheduledByEmail"); }
             else if (parseNode.GetChildNode("rescheduledByEmail") is { } nullNodeRescheduledByEmail && nullNodeRescheduledByEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RescheduledByEmail = null;
             if (parseNode.GetChildNode("rescheduledFromUid") is null) { _explicitNullValueRescheduledFromUid = default!; _explicitNullProperties?.Remove("rescheduledFromUid"); }
@@ -208,6 +210,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <summary>The rating property</summary>
         public double? Rating { get => _explicitNullValueRating; set { _explicitNullValueRating = value; AdditionalData?.Remove("rating"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rating"); else _explicitNullProperties?.Remove("rating"); } }
         private double? _explicitNullValueRating = default!;
+        /// <summary>If true, a cancellationReason is required when cancelling this booking based on the event type&apos;s cancellation reason setting and the caller&apos;s role (host vs attendee). Returned on GET /v2/bookings.</summary>
+        public bool? RequiresCancellationReason { get => _explicitNullValueRequiresCancellationReason; set { _explicitNullValueRequiresCancellationReason = value; AdditionalData?.Remove("requiresCancellationReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requiresCancellationReason"); else _explicitNullProperties?.Remove("requiresCancellationReason"); } }
+        private bool? _explicitNullValueRequiresCancellationReason = default!;
         /// <summary>The rescheduledByEmail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -300,7 +305,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "absentHost", n => { AbsentHost = n.GetBoolValue(); } },
                 { "attendees", n => { Attendees = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.SeatedAttendee>(global::Soenneker.CalCom.OpenApiClient.Models.SeatedAttendee.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -320,6 +325,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "meetingUrl", n => { MeetingUrl = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.GetSeatedBookingOutput20240813MetadataProperty>(global::Soenneker.CalCom.OpenApiClient.Models.GetSeatedBookingOutput20240813MetadataProperty.CreateFromDiscriminatorValue); } },
                 { "rating", n => { Rating = n.GetDoubleValue(); } },
+                { "requiresCancellationReason", n => { RequiresCancellationReason = n.GetBoolValue(); } },
                 { "rescheduledByEmail", n => { RescheduledByEmail = n.GetStringValue(); } },
                 { "rescheduledFromUid", n => { RescheduledFromUid = n.GetStringValue(); } },
                 { "rescheduledToUid", n => { RescheduledToUid = n.GetStringValue(); } },
@@ -356,6 +362,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteStringValue("meetingUrl", MeetingUrl);
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.GetSeatedBookingOutput20240813MetadataProperty>("metadata", Metadata);
             writer.WriteDoubleValue("rating", Rating);
+            writer.WriteBoolValue("requiresCancellationReason", RequiresCancellationReason);
             writer.WriteStringValue("rescheduledByEmail", RescheduledByEmail);
             writer.WriteStringValue("rescheduledFromUid", RescheduledFromUid);
             writer.WriteStringValue("rescheduledToUid", RescheduledToUid);

@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "4217F9C80D63B090DF7D270BB47BF678AF3112AEF89E713856CD397D989C72DB47E82CE3302F67882BF4482AD1FBA6D4E2957A3B3D6F9083433AE64C2BC807E8",
+  "descriptionHash": "EC0AB7509692881BEEE18024FE77050D6587C527E1F8DB93590AFD0B42B567B8198B81EBDA86A7327B13409E06804A94B200471A4DFF10843F32DFBA85E5BFE6",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "CalComOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.CalCom.OpenApiClient",

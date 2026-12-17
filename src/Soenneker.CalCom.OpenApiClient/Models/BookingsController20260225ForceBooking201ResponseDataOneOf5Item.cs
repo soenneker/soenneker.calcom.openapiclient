@@ -57,6 +57,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("rating") is { } nullNodeRating && nullNodeRating.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rating = null;
             if (parseNode.GetChildNode("recurringBookingUid") is null) { _explicitNullValueRecurringBookingUid = default!; _explicitNullProperties?.Remove("recurringBookingUid"); }
             else if (parseNode.GetChildNode("recurringBookingUid") is { } nullNodeRecurringBookingUid && nullNodeRecurringBookingUid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecurringBookingUid = null;
+            if (parseNode.GetChildNode("requiresCancellationReason") is null) { _explicitNullValueRequiresCancellationReason = default!; _explicitNullProperties?.Remove("requiresCancellationReason"); }
+            else if (parseNode.GetChildNode("requiresCancellationReason") is { } nullNodeRequiresCancellationReason && nullNodeRequiresCancellationReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresCancellationReason = null;
             if (parseNode.GetChildNode("rescheduledByEmail") is null) { _explicitNullValueRescheduledByEmail = default!; _explicitNullProperties?.Remove("rescheduledByEmail"); }
             else if (parseNode.GetChildNode("rescheduledByEmail") is { } nullNodeRescheduledByEmail && nullNodeRescheduledByEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RescheduledByEmail = null;
             if (parseNode.GetChildNode("rescheduledFromUid") is null) { _explicitNullValueRescheduledFromUid = default!; _explicitNullProperties?.Remove("rescheduledFromUid"); }
@@ -227,6 +229,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public string RecurringBookingUid { get => _explicitNullValueRecurringBookingUid; set { _explicitNullValueRecurringBookingUid = value; AdditionalData?.Remove("recurringBookingUid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("recurringBookingUid"); else _explicitNullProperties?.Remove("recurringBookingUid"); } }
         private string _explicitNullValueRecurringBookingUid = default!;
 #endif
+        /// <summary>If true, a cancellationReason is required when cancelling this booking based on the event type&apos;s cancellation reason setting and the caller&apos;s role (host vs attendee). Returned on GET /v2/bookings.</summary>
+        public bool? RequiresCancellationReason { get => _explicitNullValueRequiresCancellationReason; set { _explicitNullValueRequiresCancellationReason = value; AdditionalData?.Remove("requiresCancellationReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requiresCancellationReason"); else _explicitNullProperties?.Remove("requiresCancellationReason"); } }
+        private bool? _explicitNullValueRequiresCancellationReason = default!;
         /// <summary>The rescheduledByEmail property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -329,7 +334,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(31)
             {
                 { "absentHost", n => { AbsentHost = n.GetBoolValue(); } },
                 { "attendees", n => { Attendees = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.SeatedAttendee>(global::Soenneker.CalCom.OpenApiClient.Models.SeatedAttendee.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -351,6 +356,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225ForceBooking201ResponseDataOneOf5ItemMetadata>(global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225ForceBooking201ResponseDataOneOf5ItemMetadata.CreateFromDiscriminatorValue); } },
                 { "rating", n => { Rating = n.GetDoubleValue(); } },
                 { "recurringBookingUid", n => { RecurringBookingUid = n.GetStringValue(); } },
+                { "requiresCancellationReason", n => { RequiresCancellationReason = n.GetBoolValue(); } },
                 { "rescheduledByEmail", n => { RescheduledByEmail = n.GetStringValue(); } },
                 { "rescheduledFromUid", n => { RescheduledFromUid = n.GetStringValue(); } },
                 { "rescheduledToUid", n => { RescheduledToUid = n.GetStringValue(); } },
@@ -390,6 +396,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.CalCom.OpenApiClient.Models.BookingsController20260225ForceBooking201ResponseDataOneOf5ItemMetadata>("metadata", Metadata);
             writer.WriteDoubleValue("rating", Rating);
             writer.WriteStringValue("recurringBookingUid", RecurringBookingUid);
+            writer.WriteBoolValue("requiresCancellationReason", RequiresCancellationReason);
             writer.WriteStringValue("rescheduledByEmail", RescheduledByEmail);
             writer.WriteStringValue("rescheduledFromUid", RescheduledFromUid);
             writer.WriteStringValue("rescheduledToUid", RescheduledToUid);
