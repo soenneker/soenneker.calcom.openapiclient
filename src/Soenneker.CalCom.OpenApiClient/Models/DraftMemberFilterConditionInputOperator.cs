@@ -60,6 +60,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         Between,
         #pragma warning restore CS1591
+        [EnumMember(Value = "not_between")]
+        #pragma warning disable CS1591
+        NotBetween,
+        #pragma warning restore CS1591
         [EnumMember(Value = "all_in")]
         #pragma warning disable CS1591
         AllIn,
@@ -67,6 +71,14 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         [EnumMember(Value = "not_all_in")]
         #pragma warning disable CS1591
         NotAllIn,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "any_in")]
+        #pragma warning disable CS1591
+        AnyIn,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not_any_in")]
+        #pragma warning disable CS1591
+        NotAnyIn,
         #pragma warning restore CS1591
     }
 }

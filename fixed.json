@@ -8696,7 +8696,7 @@
         },
         "x-mcp": {
           "name": "edit_routing_form_routes",
-          "guidance": "Edit the routes of an existing team routing form: add, replace, remove or move routes, or change the fallback. Call get_routing_form first, refer to routes by the routeId it returns and to questions by their exact label, and never guess ids. Send only the operations that change something, never the full routes array: untouched routes keep their ids and settings. Always preview first with dryRun: true (the default), show the user the returned changes and warnings, and get their confirmation. Then send the same operations with dryRun: false and expectedUpdatedAt set to the updatedAt from the preview. A 409 means the form changed after the preview: call get_routing_form again, rebuild and preview the edit, and ask for confirmation again; never retry an apply blindly. Routes are evaluated top to bottom and the first match wins, so put the most specific routes first (position is 0-based among non-fallback routes; add appends when omitted). Multiselect questions have no equals: all_in means every selected option is in the list, so it is a subset test. An unanswered optional question counts as empty, and an empty value matches not_equals, not_contains, not_all_in, less_than, less_or_equal and ends_with; make the question required, or route on a choice question with explicit options, when that would catch the wrong people. Number questions support only equals, not_equals, greater_than, less_than, greater_or_equal, less_or_equal and between; use non-overlapping ranges. Router routes can be moved or removed but not replaced. Change the fallback only with setFallback. On a route to a round-robin event type, memberFilter limits the hosts to team members whose attributes match, and fallbackMemberFilter (same shape) sets the hosts used when memberFilter matches nobody. Fallback rules need attribute rules on the route: send memberFilter too, or replace a route that already has them. A route whose own fallback action (set in the route builder, not the form fallback that setFallback changes) shows a message or redirects to a URL never uses fallback rules, so the edit is refused. On replace, omitting memberFilter or fallbackMemberFilter keeps the stored rules; get_routing_form only counts them in its summary, so omit them rather than rebuilding rules you cannot read. Attach examples (answers keyed by question label, and the expectedRoute they must reach: a route id, route name or event-type slug, or null for the fallback) so the server checks that the edited routes catch the intended answers; a failed example rejects the edit with 400.",
+          "guidance": "Edit the routes of an existing team routing form: add, replace, remove or move routes, or change the fallback. Call get_routing_form first, refer to routes by the routeId it returns and to questions by their exact label, and never guess ids. Send only the operations that change something, never the full routes array: untouched routes keep their ids and settings. Always preview first with dryRun: true (the default), show the user the returned changes and warnings, and get their confirmation. Then send the same operations with dryRun: false and expectedUpdatedAt set to the updatedAt from the preview. A 409 means the form changed after the preview: call get_routing_form again, rebuild and preview the edit, and ask for confirmation again; never retry an apply blindly. Routes are evaluated top to bottom and the first match wins, so put the most specific routes first (position is 0-based among non-fallback routes; add appends when omitted). Multiselect questions have no equals: all_in means every selected option is in the list, so it is a subset test. any_in means at least one is in the list: use it on single-select questions, and in member filters for single- and multi-select attributes (to find reps whose Products include PEO, use any_in, not all_in). An unanswered optional question counts as empty, and an empty value matches not_equals, not_contains, not_all_in, not_any_in and ends_with. An unanswered number question counts as 0, so less_than, less_or_equal and not_between match it whenever 0 satisfies them; make the question required, or route on a choice question with explicit options, when that would catch the wrong people. Number questions support only equals, not_equals, greater_than, less_than, greater_or_equal, less_or_equal, between and not_between (not_between needs whole-number bounds); use non-overlapping ranges. Router routes can be moved or removed but not replaced. Change the fallback only with setFallback. On a route to a round-robin event type, memberFilter limits the hosts to team members whose attributes match, and fallbackMemberFilter (same shape) sets the hosts used when memberFilter matches nobody. Fallback rules need attribute rules on the route: send memberFilter too, or replace a route that already has them. A route whose own fallback action (set in the route builder, not the form fallback that setFallback changes) shows a message or redirects to a URL never uses fallback rules, so the edit is refused. On replace, omitting memberFilter or fallbackMemberFilter keeps the stored rules; get_routing_form only counts them in its summary, so omit them rather than rebuilding rules you cannot read. Attach examples (answers keyed by question label, and the expectedRoute they must reach: a route id, route name or event-type slug, or null for the fallback) so the server checks that the edited routes catch the intended answers; a failed example rejects the edit with 400.",
           "hints": {
             "destructive": true
           }
@@ -99906,8 +99906,11 @@
           "greater_or_equal",
           "less_or_equal",
           "between",
+          "not_between",
           "all_in",
-          "not_all_in"
+          "not_all_in",
+          "any_in",
+          "not_any_in"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -99967,12 +99970,24 @@
               "name": "Between"
             },
             {
+              "value": "not_between",
+              "name": "NotBetween"
+            },
+            {
               "value": "all_in",
               "name": "AllIn"
             },
             {
               "value": "not_all_in",
               "name": "NotAllIn"
+            },
+            {
+              "value": "any_in",
+              "name": "AnyIn"
+            },
+            {
+              "value": "not_any_in",
+              "name": "NotAnyIn"
             }
           ]
         }
@@ -99992,8 +100007,11 @@
           "greater_or_equal",
           "less_or_equal",
           "between",
+          "not_between",
           "all_in",
-          "not_all_in"
+          "not_all_in",
+          "any_in",
+          "not_any_in"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -100053,12 +100071,24 @@
               "name": "Between"
             },
             {
+              "value": "not_between",
+              "name": "NotBetween"
+            },
+            {
               "value": "all_in",
               "name": "AllIn"
             },
             {
               "value": "not_all_in",
               "name": "NotAllIn"
+            },
+            {
+              "value": "any_in",
+              "name": "AnyIn"
+            },
+            {
+              "value": "not_any_in",
+              "name": "NotAnyIn"
             }
           ]
         }
