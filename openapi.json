@@ -27022,6 +27022,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_requestEmailVerificationCode",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "required": true,
             "in": "path",
@@ -27044,14 +27052,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27089,6 +27089,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_requestPhoneVerificationCode",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "required": true,
             "in": "path",
@@ -27111,14 +27119,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27156,6 +27156,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_verifyEmail",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "required": true,
             "in": "path",
@@ -27178,14 +27186,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27223,6 +27223,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_verifyPhoneNumber",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "required": true,
             "in": "path",
@@ -27245,14 +27253,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27290,6 +27290,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_getVerifiedEmails",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "take",
             "required": false,
             "in": "query",
@@ -27337,14 +27345,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27372,6 +27372,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_getVerifiedPhoneNumbers",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "take",
             "required": false,
             "in": "query",
@@ -27420,14 +27428,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
           }
         ],
         "responses": {
@@ -27453,6 +27453,14 @@
         "description": "Required membership role: `team admin`. PBAC permission: `team.readVerifiedResources`. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the `TEAM_VERIFIED_RESOURCES_READ` scope is required.",
         "operationId": "OrgTeamsVerifiedResourcesController_getVerifiedEmailById",
         "parameters": [
+          {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
           {
             "name": "id",
             "required": true,
@@ -27484,14 +27492,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27522,6 +27522,14 @@
         "operationId": "OrgTeamsVerifiedResourcesController_getVerifiedPhoneById",
         "parameters": [
           {
+            "name": "orgId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "id",
             "required": true,
             "in": "path",
@@ -27552,14 +27560,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
             }
           }
         ],

@@ -26925,6 +26925,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerRequestEmailVerificationCode",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -26947,14 +26955,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -26996,6 +26996,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerRequestPhoneVerificationCode",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -27018,14 +27026,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27067,6 +27067,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerVerifyEmail",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -27089,14 +27097,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27138,6 +27138,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerVerifyPhoneNumber",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "teamId",
             "in": "path",
             "description": "The team\u0027s uuid (preferred), its short-uuid (Flickr Base58) form, or its numeric id.",
@@ -27160,14 +27168,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27209,6 +27209,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerGetVerifiedEmails",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "take",
             "in": "query",
             "description": "Maximum number of items to return",
@@ -27254,14 +27262,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27293,6 +27293,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerGetVerifiedPhoneNumbers",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "take",
             "in": "query",
             "description": "Maximum number of items to return",
@@ -27339,14 +27347,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
-            }
           }
         ],
         "responses": {
@@ -27376,6 +27376,14 @@
         "description": "Required membership role: \u0060team admin\u0060. PBAC permission: \u0060team.readVerifiedResources\u0060. Learn more about API access control at https://cal.com/docs/api-reference/v2/access-control. If accessed using an OAuth access token, the \u0060TEAM_VERIFIED_RESOURCES_READ\u0060 scope is required.",
         "operationId": "OrgTeamsVerifiedResourcesControllerGetVerifiedEmailById",
         "parameters": [
+          {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -27407,14 +27415,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
@@ -27449,6 +27449,14 @@
         "operationId": "OrgTeamsVerifiedResourcesControllerGetVerifiedPhoneById",
         "parameters": [
           {
+            "name": "orgId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -27479,14 +27487,6 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "orgId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "number"
             }
           }
         ],
