@@ -28219,6 +28219,448 @@
         "x-oauth-scopes": []
       }
     },
+    "/v2/saved-views": {
+      "get": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "List saved views",
+        "description": "Returns the saved views on one table that the authenticated user can open, newest first and at most 500: their own, and those of the teams they belong to. Views on an Insights table also need the \u0060insights.read\u0060 permission on the view\u0027s team. A filter or search on personal data the user may not read is left out and counted in \u0060hiddenFilterCount\u0060. If accessed using an OAuth access token, the \u0060PROFILE_READ\u0060 and \u0060BOOKING_READ\u0060 scopes are required, because a view\u0027s filters can hold booking data such as an attendee\u0027s email.",
+        "operationId": "SavedViewsControllerList",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableIdentifier",
+            "in": "query",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string",
+              "example": "/bookings/upcoming"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSavedViewsOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid tableIdentifier"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        },
+        "x-mcp": {
+          "name": "list_saved_views",
+          "guidance": "List the saved views on one table that the user can open: their own and those of their teams that they may read there. Each view has its id, name, scope (USER or TEAM), team id, filters, sorting, column visibility and sizing, search and page size. Filter values the user may not read are left out of the view."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_READ",
+          "BOOKING_READ"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Create a saved view",
+        "description": "Saves a named view of one table for the authenticated user (\u0060scope: USER\u0060) or for a team (\u0060scope: TEAM\u0060). A team view needs the \u0060savedView.create\u0060 permission on the team and, on an Insights table, \u0060insights.read\u0060. A filter or search on personal data the user may not read in that team is refused. If accessed using an OAuth access token, the \u0060PROFILE_WRITE\u0060 and \u0060BOOKING_READ\u0060 scopes are required.",
+        "operationId": "SavedViewsControllerCreate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSavedViewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedViewOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid view, or a filter the table does not accept"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "200": {
+            "description": "201 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedViewOutputResponseDto"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-mcp": {
+          "name": "create_saved_view",
+          "guidance": "Save the current filters, sorting, columns, search and page size of one table as a named view, for the user alone (scope USER) or for a team (scope TEAM with teamId). A team view needs the savedView.create permission in that team and, on an insights table, permission to read that team\u0027s insights. A filter value the user may not read is refused. Answers the saved view."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_WRITE",
+          "BOOKING_READ"
+        ]
+      }
+    },
+    "/v2/saved-views/default": {
+      "get": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Get the default saved view",
+        "description": "Returns the view one table opens with for the authenticated user, or null when there is none. A default the user can no longer open answers null and is forgotten. If accessed using an OAuth access token, the \u0060PROFILE_READ\u0060 scope is required.",
+        "operationId": "SavedViewsControllerGetDefault",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableIdentifier",
+            "in": "query",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string",
+              "example": "/bookings/upcoming"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetDefaultSavedViewOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid tableIdentifier"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        },
+        "x-mcp": {
+          "name": "get_saved_view_preference",
+          "guidance": "The saved view the user opens by default on one table: a saved view of theirs ({ id, type: user }), a built-in view ({ id, type: system }) or null when there is none. A default view the user can no longer open answers null and is forgotten."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_READ"
+        ]
+      },
+      "put": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Set the default saved view",
+        "description": "Chooses the view one table opens with for the authenticated user, or clears the choice with null. It changes nothing for anyone else. If accessed using an OAuth access token, the \u0060PROFILE_WRITE\u0060 scope is required.",
+        "operationId": "SavedViewsControllerSetDefault",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDefaultSavedViewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetDefaultSavedViewOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid tableIdentifier or view"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "No such view on this table, or the user can\u0027t open it"
+          }
+        },
+        "x-mcp": {
+          "name": "set_saved_view_preference",
+          "guidance": "Choose the view one table opens with for the user: a saved view they can open ({ id, type: user }), a built-in view ({ id, type: system }), or null to clear the choice. Answers the stored preference, or null when cleared."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_WRITE"
+        ]
+      }
+    },
+    "/v2/saved-views/teams": {
+      "get": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "List the teams a view can be saved for",
+        "description": "Returns each team the authenticated user belongs to and whether they may save a view for it on one table. That takes the \u0060savedView.create\u0060 permission on the team and, on an Insights table, \u0060insights.read\u0060. If accessed using an OAuth access token, the \u0060PROFILE_READ\u0060 scope is required.",
+        "operationId": "SavedViewsControllerListTeams",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableIdentifier",
+            "in": "query",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string",
+              "example": "/bookings/upcoming"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTeamSavedViewAccessOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid tableIdentifier"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        },
+        "x-mcp": {
+          "name": "check_team_saved_view_creation",
+          "guidance": "For each team the user belongs to, whether they may save a team view on one table: they need the savedView.create permission in that team and, on an insights table, permission to read that team\u0027s insights."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_READ"
+        ]
+      }
+    },
+    "/v2/saved-views/{savedViewId}": {
+      "patch": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Update a saved view",
+        "description": "Changes the fields sent and keeps the rest. \u0060scope\u0060 and \u0060teamId\u0060 must match the view, which never moves to another owner or table. A team view needs the \u0060savedView.update\u0060 permission on the team and changes for the whole team; a personal view can be changed only by its owner. If accessed using an OAuth access token, the \u0060PROFILE_WRITE\u0060 and \u0060BOOKING_READ\u0060 scopes are required.",
+        "operationId": "SavedViewsControllerUpdate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "savedViewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSavedViewInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedViewOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid view, or a filter the table does not accept"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "No such view, or the user can\u0027t open it"
+          },
+          "409": {
+            "description": "The view was saved after the \u0060updatedAt\u0060 sent"
+          }
+        },
+        "x-mcp": {
+          "name": "update_saved_view",
+          "guidance": "Change a saved view the user can open: its name, filters, sorting, columns, search or page size. scope and teamId must match the stored view, and a view never moves to another table. A team view needs the savedView.update permission in that team; a personal view, being its owner. With updatedAt, a view saved since then is refused as a conflict; without it the last write wins. Answers the saved view."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_WRITE",
+          "BOOKING_READ"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Delete a saved view",
+        "description": "Deletes a view for good. A team view needs the \u0060savedView.delete\u0060 permission on the team and is deleted for the whole team; a personal view can be deleted only by its owner. If accessed using an OAuth access token, the \u0060PROFILE_WRITE\u0060 scope is required.",
+        "operationId": "SavedViewsControllerDelete",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "savedViewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSavedViewOutputResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "No such view, or the user can\u0027t open it"
+          }
+        },
+        "x-mcp": {
+          "name": "delete_saved_view",
+          "guidance": "Delete a saved view by id. A personal view can be deleted by its owner; a team view needs the savedView.delete permission in that team. A view the user can\u0027t open looks like one that doesn\u0027t exist. Answers the deleted id and a confirmation message."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_WRITE"
+        ]
+      }
+    },
     "/v2/schedules": {
       "post": {
         "tags": [
@@ -61699,6 +62141,426 @@
           }
         }
       },
+      "SavedViewFilterOutput": {
+        "required": [
+          "id",
+          "type",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The column the filter applies to.",
+            "example": "eventTypeId"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SavedViewFilterOutputType"
+          },
+          "value": {
+            "$ref": "#/components/schemas/SavedViewFilterOutputValue"
+          }
+        }
+      },
+      "SavedViewSortingOutput": {
+        "required": [
+          "id",
+          "direction"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The column the table is sorted by.",
+            "example": "startTime"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/SavedViewSortingOutputDirection"
+          }
+        }
+      },
+      "SavedViewOutput": {
+        "required": [
+          "id",
+          "name",
+          "tableIdentifier",
+          "scope",
+          "teamId",
+          "teamName",
+          "filters",
+          "sorting",
+          "columnVisibility",
+          "columnSizing",
+          "searchTerm",
+          "pageSize",
+          "hiddenFilterCount",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 21
+          },
+          "name": {
+            "type": "string",
+            "example": "Sales calls"
+          },
+          "tableIdentifier": {
+            "type": "string",
+            "example": "/bookings/upcoming"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/SavedViewOutputScope"
+          },
+          "teamId": {
+            "type": "number",
+            "description": "The team of a \u0060TEAM\u0060 view.",
+            "nullable": true,
+            "example": 4
+          },
+          "teamName": {
+            "type": "string",
+            "nullable": true,
+            "example": "Sales"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewFilterOutput"
+            }
+          },
+          "sorting": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewSortingOutput"
+            }
+          },
+          "columnVisibility": {
+            "$ref": "#/components/schemas/SavedViewOutputColumnVisibilityProperty"
+          },
+          "columnSizing": {
+            "$ref": "#/components/schemas/SavedViewOutputColumnSizingProperty"
+          },
+          "searchTerm": {
+            "type": "string",
+            "description": "The search saved with the view.",
+            "nullable": true,
+            "example": null
+          },
+          "pageSize": {
+            "type": "number",
+            "description": "Rows per page.",
+            "example": 25
+          },
+          "hiddenFilterCount": {
+            "type": "number",
+            "description": "How many of a team view\u0027s filters, and its search, hold personal data the authenticated user may not read. They are left out of \u0060filters\u0060 and \u0060searchTerm\u0060.",
+            "example": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC.",
+            "example": "2026-01-02T00:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "ISO 8601 UTC.",
+            "example": "2026-01-03T00:00:00.000Z"
+          }
+        }
+      },
+      "ListSavedViewsOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ListSavedViewsOutputResponseDtoStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewOutput"
+            }
+          }
+        }
+      },
+      "GetDefaultSavedViewOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/GetDefaultSavedViewOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/GetDefaultSavedViewOutputResponseDtoData"
+          }
+        }
+      },
+      "TeamSavedViewAccessOutput": {
+        "required": [
+          "teamId",
+          "canCreateTeamView"
+        ],
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "number",
+            "example": 4
+          },
+          "canCreateTeamView": {
+            "type": "boolean",
+            "description": "Whether the authenticated user may save a view for this team on this table."
+          }
+        }
+      },
+      "ListTeamSavedViewAccessOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ListTeamSavedViewAccessOutputResponseDtoStatus"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamSavedViewAccessOutput"
+            }
+          }
+        }
+      },
+      "SavedViewFilterInput": {
+        "required": [
+          "id",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The column the filter applies to.",
+            "example": "eventTypeId"
+          },
+          "type": {
+            "$ref": "#/components/schemas/SavedViewFilterInputType"
+          },
+          "value": {
+            "$ref": "#/components/schemas/SavedViewFilterInputValue"
+          }
+        }
+      },
+      "SavedViewSortingInput": {
+        "required": [
+          "id",
+          "direction"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The column the table is sorted by.",
+            "example": "startTime"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/SavedViewSortingInputDirection"
+          }
+        }
+      },
+      "CreateSavedViewInput": {
+        "required": [
+          "scope",
+          "tableIdentifier",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/CreateSavedViewInputScope"
+          },
+          "teamId": {
+            "type": "number",
+            "description": "The view\u0027s team. Required when \u0060scope\u0060 is \u0060TEAM\u0060.",
+            "example": 4
+          },
+          "filters": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewFilterInput"
+            },
+            "description": "The filters the view applies. On update they replace the view\u0027s filters, except those hidden from the authenticated user, which are kept."
+          },
+          "sorting": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewSortingInput"
+            }
+          },
+          "columnVisibility": {
+            "$ref": "#/components/schemas/CreateSavedViewInputColumnVisibilityProperty"
+          },
+          "columnSizing": {
+            "$ref": "#/components/schemas/CreateSavedViewInputColumnSizingProperty"
+          },
+          "searchTerm": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "The search saved with the view. Null clears it.",
+            "nullable": true,
+            "example": "demo"
+          },
+          "tableIdentifier": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The table the view is saved on: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "example": "/bookings/upcoming"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "example": "Sales calls"
+          },
+          "pageSize": {
+            "minimum": 1,
+            "type": "number",
+            "description": "Rows per page.",
+            "default": 10,
+            "example": 25
+          }
+        }
+      },
+      "SavedViewOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SavedViewOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SavedViewOutput"
+          }
+        }
+      },
+      "SetDefaultSavedViewInput": {
+        "required": [
+          "tableIdentifier",
+          "view"
+        ],
+        "type": "object",
+        "properties": {
+          "tableIdentifier": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "example": "/bookings/upcoming"
+          },
+          "view": {
+            "$ref": "#/components/schemas/SetDefaultSavedViewInputView"
+          }
+        }
+      },
+      "UpdateSavedViewInput": {
+        "required": [
+          "scope"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/UpdateSavedViewInputScope"
+          },
+          "teamId": {
+            "type": "number",
+            "description": "The view\u0027s team. Required when \u0060scope\u0060 is \u0060TEAM\u0060.",
+            "example": 4
+          },
+          "filters": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewFilterInput"
+            },
+            "description": "The filters the view applies. On update they replace the view\u0027s filters, except those hidden from the authenticated user, which are kept."
+          },
+          "sorting": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewSortingInput"
+            }
+          },
+          "columnVisibility": {
+            "$ref": "#/components/schemas/UpdateSavedViewInputColumnVisibilityProperty"
+          },
+          "columnSizing": {
+            "$ref": "#/components/schemas/UpdateSavedViewInputColumnSizingProperty"
+          },
+          "searchTerm": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "The search saved with the view. Null clears it.",
+            "nullable": true,
+            "example": "demo"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string",
+            "example": "Sales calls"
+          },
+          "pageSize": {
+            "minimum": 1,
+            "type": "number",
+            "description": "Rows per page.",
+            "example": 25
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "The \u0060updatedAt\u0060 of the view you read. If the view was saved since then, the update is refused with 409. Leave it out to overwrite whatever is stored.",
+            "example": "2026-01-03T00:00:00.000Z"
+          }
+        }
+      },
+      "DeletedSavedViewOutput": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "The deleted view\u0027s id.",
+            "example": 21
+          }
+        }
+      },
+      "DeleteSavedViewOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DeleteSavedViewOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DeletedSavedViewOutput"
+          }
+        }
+      },
       "DiscoverFavoriteOutput": {
         "required": [
           "listingId",
@@ -63581,7 +64443,7 @@
             "items": {
               "$ref": "#/components/schemas/EventTypeSequenceSegmentInput"
             },
-            "description": "The event types in booking order; they run back to back, at most 8 hours in total. The same round-robin event type can be used for two segments, but a person can be a fixed host of only one segment."
+            "description": "The event types in booking order; they run back to back. The same round-robin event type can be used for two segments, but a person can be a fixed host of only one segment."
           }
         }
       },
@@ -73525,6 +74387,120 @@
           }
         }
       },
+      "SavedViewFilterOutputValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "type": "object"
+          }
+        ],
+        "description": "The filter\u0027s value: one option for \u0060singleSelect\u0060, a list of options for \u0060multiSelect\u0060, \u0060{ operator, operand }\u0060 for \u0060text\u0060 and \u0060number\u0060, and \u0060{ startDate, endDate, preset }\u0060 for \u0060dateRange\u0060.",
+        "example": [
+          12,
+          15
+        ],
+        "nullable": true
+      },
+      "GetDefaultSavedViewOutputResponseDtoData": {
+        "required": [
+          "id",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "A saved view\u0027s numeric id for \u0060user\u0060, or a built-in view\u0027s string id for \u0060system\u0060.",
+            "example": 21
+          },
+          "type": {
+            "$ref": "#/components/schemas/DefaultSavedViewOutputType"
+          }
+        },
+        "description": "Null when the table opens with no saved view."
+      },
+      "SavedViewFilterInputValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "type": "object"
+          }
+        ],
+        "description": "The filter\u0027s value: one option for \u0060singleSelect\u0060, a list of at most 100 options for \u0060multiSelect\u0060, \u0060{ operator, operand }\u0060 for \u0060text\u0060 and \u0060number\u0060, and \u0060{ startDate, endDate, preset }\u0060 for \u0060dateRange\u0060. A value the table does not accept is refused with 400.",
+        "example": [
+          12,
+          15
+        ],
+        "nullable": true
+      },
+      "SetDefaultSavedViewInputView": {
+        "required": [
+          "id",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "A saved view\u0027s numeric id for \u0060user\u0060, or a built-in view\u0027s string id for \u0060system\u0060.",
+            "example": 21
+          },
+          "type": {
+            "$ref": "#/components/schemas/DefaultSavedViewInputType"
+          }
+        },
+        "description": "The view the table opens with, or null to open it with none."
+      },
       "SearchDiscoverListingsDataBroadenedFrom": {
         "type": "object",
         "properties": {
@@ -77561,6 +78537,66 @@
         "type": "object",
         "description": "Registration-form answers.",
         "nullable": true
+      },
+      "SavedViewOutputColumnVisibilityProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "description": "Whether each column is shown, by column id. A column left out keeps the table\u0027s default.",
+        "example": {
+          "location": false
+        }
+      },
+      "SavedViewOutputColumnSizingProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "Column widths in pixels, by column id.",
+        "example": {
+          "title": 240
+        }
+      },
+      "CreateSavedViewInputColumnVisibilityProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "description": "Whether each column is shown, by column id. A column left out keeps the table\u0027s default.",
+        "example": {
+          "location": false
+        }
+      },
+      "CreateSavedViewInputColumnSizingProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "Column widths in pixels, by column id.",
+        "example": {
+          "title": 240
+        }
+      },
+      "UpdateSavedViewInputColumnVisibilityProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "description": "Whether each column is shown, by column id. A column left out keeps the table\u0027s default.",
+        "example": {
+          "location": false
+        }
+      },
+      "UpdateSavedViewInputColumnSizingProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "Column widths in pixels, by column id.",
+        "example": {
+          "title": 240
+        }
       },
       "GetSequenceSlotsResponseOutputDataProperty": {
         "type": "object",
@@ -112135,6 +113171,350 @@
           ]
         }
       },
+      "SavedViewFilterOutputType": {
+        "enum": [
+          "singleSelect",
+          "multiSelect",
+          "text",
+          "number",
+          "dateRange"
+        ],
+        "type": "string",
+        "description": "What \u0060value\u0060 holds. Null for a filter saved without a value.",
+        "nullable": true,
+        "example": "multiSelect",
+        "x-ms-enum": {
+          "name": "SavedViewFilterOutputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "singleSelect",
+              "name": "SingleSelect"
+            },
+            {
+              "value": "multiSelect",
+              "name": "MultiSelect"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "number",
+              "name": "Number"
+            },
+            {
+              "value": "dateRange",
+              "name": "DateRange"
+            }
+          ]
+        }
+      },
+      "SavedViewSortingOutputDirection": {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string",
+        "example": "asc",
+        "x-ms-enum": {
+          "name": "SavedViewSortingOutputDirection",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "asc",
+              "name": "Asc"
+            },
+            {
+              "value": "desc",
+              "name": "Desc"
+            }
+          ]
+        }
+      },
+      "SavedViewOutputScope": {
+        "enum": [
+          "USER",
+          "TEAM"
+        ],
+        "type": "string",
+        "description": "\u0060USER\u0060 for the authenticated user\u0027s own view, \u0060TEAM\u0060 for one shared with a team.",
+        "x-ms-enum": {
+          "name": "SavedViewOutputScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "USER",
+              "name": "User"
+            },
+            {
+              "value": "TEAM",
+              "name": "Team"
+            }
+          ]
+        }
+      },
+      "ListSavedViewsOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "ListSavedViewsOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "DefaultSavedViewOutputType": {
+        "enum": [
+          "user",
+          "system"
+        ],
+        "type": "string",
+        "description": "\u0060user\u0060 for a saved view, \u0060system\u0060 for one built into the page.",
+        "x-ms-enum": {
+          "name": "DefaultSavedViewOutputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            }
+          ]
+        }
+      },
+      "GetDefaultSavedViewOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "GetDefaultSavedViewOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "ListTeamSavedViewAccessOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "ListTeamSavedViewAccessOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "SavedViewFilterInputType": {
+        "enum": [
+          "singleSelect",
+          "multiSelect",
+          "text",
+          "number",
+          "dateRange"
+        ],
+        "type": "string",
+        "description": "What \u0060value\u0060 holds. Null for a filter without a value.",
+        "nullable": true,
+        "example": "multiSelect",
+        "x-ms-enum": {
+          "name": "SavedViewFilterInputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "singleSelect",
+              "name": "SingleSelect"
+            },
+            {
+              "value": "multiSelect",
+              "name": "MultiSelect"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "number",
+              "name": "Number"
+            },
+            {
+              "value": "dateRange",
+              "name": "DateRange"
+            }
+          ]
+        }
+      },
+      "SavedViewSortingInputDirection": {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string",
+        "example": "asc",
+        "x-ms-enum": {
+          "name": "SavedViewSortingInputDirection",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "asc",
+              "name": "Asc"
+            },
+            {
+              "value": "desc",
+              "name": "Desc"
+            }
+          ]
+        }
+      },
+      "CreateSavedViewInputScope": {
+        "enum": [
+          "USER",
+          "TEAM"
+        ],
+        "type": "string",
+        "description": "\u0060USER\u0060 for the authenticated user\u0027s own view, \u0060TEAM\u0060 for one shared with the team in \u0060teamId\u0060. An existing view never changes scope or team.",
+        "example": "USER",
+        "x-ms-enum": {
+          "name": "CreateSavedViewInputScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "USER",
+              "name": "User"
+            },
+            {
+              "value": "TEAM",
+              "name": "Team"
+            }
+          ]
+        }
+      },
+      "SavedViewOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "SavedViewOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "DefaultSavedViewInputType": {
+        "enum": [
+          "user",
+          "system"
+        ],
+        "type": "string",
+        "description": "\u0060user\u0060 for a saved view, \u0060system\u0060 for one built into the page.",
+        "x-ms-enum": {
+          "name": "DefaultSavedViewInputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            },
+            {
+              "value": "system",
+              "name": "System"
+            }
+          ]
+        }
+      },
+      "UpdateSavedViewInputScope": {
+        "enum": [
+          "USER",
+          "TEAM"
+        ],
+        "type": "string",
+        "description": "\u0060USER\u0060 for the authenticated user\u0027s own view, \u0060TEAM\u0060 for one shared with the team in \u0060teamId\u0060. An existing view never changes scope or team.",
+        "example": "USER",
+        "x-ms-enum": {
+          "name": "UpdateSavedViewInputScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "USER",
+              "name": "User"
+            },
+            {
+              "value": "TEAM",
+              "name": "Team"
+            }
+          ]
+        }
+      },
+      "DeleteSavedViewOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "DeleteSavedViewOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "ListDiscoverFavoritesOutputResponseDtoStatus": {
         "enum": [
           "success",
@@ -113058,8 +114438,7 @@
           "no_hosts",
           "location_needs_booker_input",
           "fixed_host_in_several_segments",
-          "question_conflict",
-          "block_too_long"
+          "question_conflict"
         ],
         "type": "string",
         "description": "Why this segment can\u0027t be booked as part of the sequence right now, from its event type as it is now; null when it can.",
@@ -113111,10 +114490,6 @@
             {
               "value": "question_conflict",
               "name": "QuestionConflict"
-            },
-            {
-              "value": "block_too_long",
-              "name": "BlockTooLong"
             }
           ]
         }
@@ -125045,6 +126420,54 @@
         }
       }
     },
+    "DefaultSavedViewOutput": {
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A saved view\u0027s numeric id for \u0060user\u0060, or a built-in view\u0027s string id for \u0060system\u0060.",
+          "example": 21
+        },
+        "type": {
+          "$ref": "#/components/schemas/DefaultSavedViewOutputType"
+        }
+      }
+    },
+    "DefaultSavedViewInput": {
+      "required": [
+        "id",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "A saved view\u0027s numeric id for \u0060user\u0060, or a built-in view\u0027s string id for \u0060system\u0060.",
+          "example": 21
+        },
+        "type": {
+          "$ref": "#/components/schemas/DefaultSavedViewInputType"
+        }
+      }
+    },
     "DiscoverSearchBroadenedFromOutput": {
       "type": "object",
       "properties": {
@@ -127423,6 +128846,66 @@
       "type": "object",
       "description": "Registration-form answers.",
       "nullable": true
+    },
+    "SavedViewOutputColumnVisibility": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "description": "Whether each column is shown, by column id. A column left out keeps the table\u0027s default.",
+      "example": {
+        "location": false
+      }
+    },
+    "SavedViewOutputColumnSizing": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Column widths in pixels, by column id.",
+      "example": {
+        "title": 240
+      }
+    },
+    "CreateSavedViewInputColumnVisibility": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "description": "Whether each column is shown, by column id. A column left out keeps the table\u0027s default.",
+      "example": {
+        "location": false
+      }
+    },
+    "CreateSavedViewInputColumnSizing": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Column widths in pixels, by column id.",
+      "example": {
+        "title": 240
+      }
+    },
+    "UpdateSavedViewInputColumnVisibility": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "description": "Whether each column is shown, by column id. A column left out keeps the table\u0027s default.",
+      "example": {
+        "location": false
+      }
+    },
+    "UpdateSavedViewInputColumnSizing": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Column widths in pixels, by column id.",
+      "example": {
+        "title": 240
+      }
     },
     "GetSequenceSlotsResponseOutputData": {
       "type": "object",

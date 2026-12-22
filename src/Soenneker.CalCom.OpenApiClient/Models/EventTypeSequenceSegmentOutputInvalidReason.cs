@@ -51,9 +51,5 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         QuestionConflict,
         #pragma warning restore CS1591
-        [EnumMember(Value = "block_too_long")]
-        #pragma warning disable CS1591
-        BlockTooLong,
-        #pragma warning restore CS1591
     }
 }

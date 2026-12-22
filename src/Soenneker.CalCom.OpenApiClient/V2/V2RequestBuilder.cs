@@ -24,6 +24,7 @@ using Soenneker.CalCom.OpenApiClient.V2.Oauth;
 using Soenneker.CalCom.OpenApiClient.V2.OauthClients;
 using Soenneker.CalCom.OpenApiClient.V2.Organizations;
 using Soenneker.CalCom.OpenApiClient.V2.RoutingForms;
+using Soenneker.CalCom.OpenApiClient.V2.SavedViews;
 using Soenneker.CalCom.OpenApiClient.V2.Schedules;
 using Soenneker.CalCom.OpenApiClient.V2.SelectedCalendars;
 using Soenneker.CalCom.OpenApiClient.V2.Slots;
@@ -154,6 +155,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2
         public global::Soenneker.CalCom.OpenApiClient.V2.RoutingForms.RoutingFormsRequestBuilder RoutingForms
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.RoutingForms.RoutingFormsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The savedViews property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.SavedViewsRequestBuilder SavedViews
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.SavedViewsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The schedules property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.Schedules.SchedulesRequestBuilder Schedules
