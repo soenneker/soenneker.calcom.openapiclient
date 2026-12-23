@@ -28654,10 +28654,252 @@
         },
         "x-mcp": {
           "name": "delete_saved_view",
-          "guidance": "Delete a saved view by id. A personal view can be deleted by its owner; a team view needs the savedView.delete permission in that team. A view the user can\u0027t open looks like one that doesn\u0027t exist. Answers the deleted id and a confirmation message."
+          "guidance": "Delete a saved view by id. A personal view can be deleted by its owner; a team view needs the savedView.delete permission in that team. A view the user can\u0027t open looks like one that doesn\u0027t exist. Answers the deleted id."
         },
         "x-oauth-scopes": [
           "PROFILE_WRITE"
+        ]
+      }
+    },
+    "/v2/saved-views/share-links": {
+      "post": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Create a share link",
+        "description": "Stores one table\u0027s personal filters and search, encrypted, behind a link that expires. Whoever opens it gets only the values they may read themselves. At least one personal filter or search is needed. If accessed using an OAuth access token, the \u0060PROFILE_WRITE\u0060 scope is required.",
+        "operationId": "SavedViewShareLinksControllerCreate",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateShareLinkInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateShareLinkOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown table, no personal filter, or a filter the table does not accept"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions, or a filter value you can\u0027t read"
+          },
+          "429": {
+            "description": "Too many links created"
+          }
+        },
+        "x-mcp": {
+          "name": "create_share_link",
+          "guidance": "Store the personal filters of one table (values such as attendee emails, which only some users may read) and, on a table whose search is personal, its search term, behind an expiring link id for teammates. Other filters travel in the page URL, not in the link. A filter value the user may not read is refused, and creating links is rate limited per user. Answers status created with the link, which goes in the page URL\u0027s fs parameter, or status unavailable when links can\u0027t be stored."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_WRITE"
+        ]
+      }
+    },
+    "/v2/saved-views/share-links/resolve": {
+      "post": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Read a share link",
+        "description": "Returns the personal filters and search a link holds that the authenticated user may read. If accessed using an OAuth access token, the \u0060PROFILE_READ\u0060 and \u0060BOOKING_READ\u0060 scopes are required, because the filters can hold booking data such as an attendee\u0027s email.",
+        "operationId": "SavedViewShareLinksControllerResolve",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveShareLinkInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolveShareLinkOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown table, or a missing link"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        },
+        "x-mcp": {
+          "name": "resolve_share_link",
+          "guidance": "Read a share link on its table: answers the personal filters and search term it holds that the user may read, and personalFiltersUnavailable when any were left out. A missing, expired or malformed link, or one made on another table, answers no filters, so the answer never reveals that a link exists.",
+          "hints": {
+            "readOnly": true
+          }
+        },
+        "x-oauth-scopes": [
+          "PROFILE_READ",
+          "BOOKING_READ"
+        ]
+      }
+    },
+    "/v2/saved-views/ai-filters": {
+      "post": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Turn a plain-language request into filters",
+        "description": "Answers the table filters that match a request such as \u0060cancelled bookings from last week\u0060. It reads and saves nothing; pass the filters on when you create a saved view. Only the bookings list offers AI filtering today. The request text is sent to an AI provider. If accessed using an OAuth access token, the \u0060PROFILE_READ\u0060 scope is required.",
+        "operationId": "SavedViewAiFiltersControllerParse",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParseAiFilterInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParseAiFilterOutputResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or blank query"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions, or AI is turned off by your organization"
+          },
+          "404": {
+            "description": "Unknown table, or one without AI filtering"
+          },
+          "429": {
+            "description": "Too many AI requests"
+          },
+          "503": {
+            "description": "AI filtering is not available"
+          }
+        },
+        "x-mcp": {
+          "name": "parse_ai_filter",
+          "guidance": "Turn a plain-language request, such as \u0027cancelled bookings from last week\u0027, into filters for one table that offers AI filtering (today the bookings list). Answers the filters by field id: text and date filters with their value, select filters with search terms only, which are option names to look up for the option ids, never ids to pass on. Fails when AI filtering is not configured, when the user\u0027s AI access is denied, or past the per-user AI rate limit. A table the user can\u0027t read looks like one that doesn\u0027t exist.",
+          "hints": {
+            "readOnly": true
+          }
+        },
+        "x-oauth-scopes": [
+          "PROFILE_READ"
+        ]
+      }
+    },
+    "/v2/saved-views/ai-filters/availability": {
+      "get": {
+        "tags": [
+          "Saved views"
+        ],
+        "summary": "Check whether AI filtering is available",
+        "description": "Whether AI filtering is configured and the authenticated user\u0027s organizations allow AI. If accessed using an OAuth access token, the \u0060PROFILE_READ\u0060 scope is required.",
+        "operationId": "SavedViewAiFiltersControllerGetAvailability",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "value must be \u0060Bearer \u003Ctoken\u003E\u0060 where \u0060\u003Ctoken\u003E\u0060 is api key prefixed with cal_, managed user access token, or OAuth access token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAiFilterAvailabilityOutputResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          }
+        },
+        "x-mcp": {
+          "name": "check_ai_filter_availability",
+          "guidance": "Whether the user can filter tables with AI: AI filtering is configured and the user\u0027s AI access is allowed. Answers { available }."
+        },
+        "x-oauth-scopes": [
+          "PROFILE_READ"
         ]
       }
     },
@@ -62561,6 +62803,247 @@
           }
         }
       },
+      "CreateShareLinkInput": {
+        "required": [
+          "tableIdentifier"
+        ],
+        "type": "object",
+        "properties": {
+          "tableIdentifier": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "example": "/bookings/upcoming"
+          },
+          "filters": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewFilterInput"
+            },
+            "description": "The table\u0027s filters. Only personal ones, such as an attendee\u0027s email, are stored in the link; the others are left out because they travel in the page\u0027s URL."
+          },
+          "searchTerm": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "The table\u0027s search. Stored only on a table whose search is personal, such as bookings.",
+            "example": "demo"
+          }
+        }
+      },
+      "CreatedShareLinkOutput": {
+        "required": [
+          "status",
+          "shareLink"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/CreatedShareLinkOutputStatus"
+          },
+          "shareLink": {
+            "type": "string",
+            "description": "The link, to add to the page\u0027s URL as the \u0060fs\u0060 parameter. Null when \u0060unavailable\u0060. It lapses 30 days after it was made or last opened, and 90 days after it was made at the latest.",
+            "nullable": true,
+            "example": "Vb3kXn0sQ2uJ8yTz5LwR1A"
+          }
+        }
+      },
+      "CreateShareLinkOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/CreateShareLinkOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CreatedShareLinkOutput"
+          }
+        }
+      },
+      "ResolveShareLinkInput": {
+        "required": [
+          "tableIdentifier",
+          "shareLink"
+        ],
+        "type": "object",
+        "properties": {
+          "tableIdentifier": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "example": "/bookings/upcoming"
+          },
+          "shareLink": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The link to read: the \u0060shareLink\u0060 you got, or the \u0060fs\u0060 parameter of a shared page\u0027s URL.",
+            "example": "Vb3kXn0sQ2uJ8yTz5LwR1A"
+          }
+        }
+      },
+      "ResolvedShareLinkOutput": {
+        "required": [
+          "filters",
+          "searchTerm",
+          "personalFiltersUnavailable"
+        ],
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedViewFilterOutput"
+            },
+            "description": "The link\u0027s personal filters the authenticated user may read."
+          },
+          "searchTerm": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "personalFiltersUnavailable": {
+            "type": "boolean",
+            "description": "Whether the user got less than the link holds. Also true for a link that is missing, expired or made on another table, so the answer never tells whether a link exists.",
+            "example": false
+          }
+        }
+      },
+      "ResolveShareLinkOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ResolveShareLinkOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ResolvedShareLinkOutput"
+          }
+        }
+      },
+      "ParseAiFilterInput": {
+        "required": [
+          "tableIdentifier",
+          "query"
+        ],
+        "type": "object",
+        "properties": {
+          "tableIdentifier": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "The table the saved views belong to: the path of the Cal.com page that shows it, such as \u0060/bookings/upcoming\u0060 or \u0060/insights/routing\u0060.",
+            "example": "/bookings/upcoming"
+          },
+          "query": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string",
+            "description": "What to show, in plain language. It is sent to an AI provider. Dates are read in the authenticated user\u0027s time zone.",
+            "example": "Cancelled bookings from last week"
+          }
+        }
+      },
+      "AiFilterOutput": {
+        "required": [
+          "id",
+          "type",
+          "value",
+          "searchTerms"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The column the filter applies to.",
+            "example": "eventTypeId"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AiFilterOutputType"
+          },
+          "value": {
+            "$ref": "#/components/schemas/AiFilterOutputValueProperty"
+          },
+          "searchTerms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "For \u0060singleSelect\u0060 and \u0060multiSelect\u0060, the names of the options to look for. Find the matching option and use its id as the filter\u0027s value. Null for the other types.",
+            "nullable": true,
+            "example": [
+              "Product demo"
+            ]
+          }
+        }
+      },
+      "ParsedAiFilterOutput": {
+        "required": [
+          "filters"
+        ],
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiFilterOutput"
+            },
+            "description": "Empty when the request matches none of the table\u0027s filters."
+          }
+        }
+      },
+      "ParseAiFilterOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ParseAiFilterOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ParsedAiFilterOutput"
+          }
+        }
+      },
+      "AiFilterAvailabilityOutput": {
+        "required": [
+          "available"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether the authenticated user can filter tables with AI.",
+            "example": true
+          }
+        }
+      },
+      "GetAiFilterAvailabilityOutputResponseDto": {
+        "required": [
+          "status",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/GetAiFilterAvailabilityOutputResponseDtoStatus"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AiFilterAvailabilityOutput"
+          }
+        }
+      },
       "DiscoverFavoriteOutput": {
         "required": [
           "listingId",
@@ -78597,6 +79080,12 @@
         "example": {
           "title": 240
         }
+      },
+      "AiFilterOutputValueProperty": {
+        "type": "object",
+        "description": "The filter\u0027s value, in the shape a saved view\u0027s filter takes: \u0060{ operator, operand }\u0060 for \u0060text\u0060 and \u0060{ startDate, endDate, preset }\u0060 for \u0060dateRange\u0060. Null for \u0060singleSelect\u0060 and \u0060multiSelect\u0060.",
+        "nullable": true,
+        "example": null
       },
       "GetSequenceSlotsResponseOutputDataProperty": {
         "type": "object",
@@ -113515,6 +114004,153 @@
           ]
         }
       },
+      "CreatedShareLinkOutputStatus": {
+        "enum": [
+          "created",
+          "unavailable"
+        ],
+        "type": "string",
+        "description": "\u0060unavailable\u0060 when links can\u0027t be stored right now; no link was made.",
+        "x-ms-enum": {
+          "name": "CreatedShareLinkOutputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "created",
+              "name": "Created"
+            },
+            {
+              "value": "unavailable",
+              "name": "Unavailable"
+            }
+          ]
+        }
+      },
+      "CreateShareLinkOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "CreateShareLinkOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "ResolveShareLinkOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "ResolveShareLinkOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "AiFilterOutputType": {
+        "enum": [
+          "singleSelect",
+          "multiSelect",
+          "text",
+          "number",
+          "dateRange"
+        ],
+        "type": "string",
+        "example": "multiSelect",
+        "x-ms-enum": {
+          "name": "AiFilterOutputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "singleSelect",
+              "name": "SingleSelect"
+            },
+            {
+              "value": "multiSelect",
+              "name": "MultiSelect"
+            },
+            {
+              "value": "text",
+              "name": "Text"
+            },
+            {
+              "value": "number",
+              "name": "Number"
+            },
+            {
+              "value": "dateRange",
+              "name": "DateRange"
+            }
+          ]
+        }
+      },
+      "ParseAiFilterOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "ParseAiFilterOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "GetAiFilterAvailabilityOutputResponseDtoStatus": {
+        "enum": [
+          "success",
+          "error"
+        ],
+        "type": "string",
+        "example": "success",
+        "x-ms-enum": {
+          "name": "GetAiFilterAvailabilityOutputResponseDtoStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            },
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
       "ListDiscoverFavoritesOutputResponseDtoStatus": {
         "enum": [
           "success",
@@ -128906,6 +129542,12 @@
       "example": {
         "title": 240
       }
+    },
+    "AiFilterOutputValue": {
+      "type": "object",
+      "description": "The filter\u0027s value, in the shape a saved view\u0027s filter takes: \u0060{ operator, operand }\u0060 for \u0060text\u0060 and \u0060{ startDate, endDate, preset }\u0060 for \u0060dateRange\u0060. Null for \u0060singleSelect\u0060 and \u0060multiSelect\u0060.",
+      "nullable": true,
+      "example": null
     },
     "GetSequenceSlotsResponseOutputData": {
       "type": "object",

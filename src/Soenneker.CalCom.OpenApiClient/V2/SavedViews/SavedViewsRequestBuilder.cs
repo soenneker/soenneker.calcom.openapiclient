@@ -4,8 +4,10 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.CalCom.OpenApiClient.Models;
+using Soenneker.CalCom.OpenApiClient.V2.SavedViews.AiFilters;
 using Soenneker.CalCom.OpenApiClient.V2.SavedViews.Default;
 using Soenneker.CalCom.OpenApiClient.V2.SavedViews.Item;
+using Soenneker.CalCom.OpenApiClient.V2.SavedViews.ShareLinks;
 using Soenneker.CalCom.OpenApiClient.V2.SavedViews.Teams;
 using System.Collections.Generic;
 using System.IO;
@@ -20,10 +22,20 @@ namespace Soenneker.CalCom.OpenApiClient.V2.SavedViews
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SavedViewsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The aiFilters property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.AiFilters.AiFiltersRequestBuilder AiFilters
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.AiFilters.AiFiltersRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The default property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.Default.DefaultRequestBuilder Default
         {
             get => new global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.Default.DefaultRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The shareLinks property</summary>
+        public global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.ShareLinks.ShareLinksRequestBuilder ShareLinks
+        {
+            get => new global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.ShareLinks.ShareLinksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The teams property</summary>
         public global::Soenneker.CalCom.OpenApiClient.V2.SavedViews.Teams.TeamsRequestBuilder Teams
