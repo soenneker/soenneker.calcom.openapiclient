@@ -22,7 +22,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.EventTypeSequences.Item.Slots
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SlotsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/event-type-sequences/{uid}/slots?end={end}&start={start}{&timeZone*}", pathParameters)
+        public SlotsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/event-type-sequences/{uid}/slots?end={end}&start={start}{&sequenceBookingUidToReschedule*,timeZone*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.EventTypeSequences.Item.Slots
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SlotsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/event-type-sequences/{uid}/slots?end={end}&start={start}{&timeZone*}", rawUrl)
+        public SlotsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/event-type-sequences/{uid}/slots?end={end}&start={start}{&sequenceBookingUidToReschedule*,timeZone*}", rawUrl)
         {
         }
         /// <summary>
-        /// The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can&apos;t be booked right now returns no start times.
+        /// The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can&apos;t be booked right now returns no start times.With `sequenceBookingUidToReschedule`, the times that booked loop can be moved to: its own bookings read as free in every segment, and a round-robin segment that keeps its host when rescheduled is offered only where the host of its current booking is free.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.GetSequenceSlotsResponseOutput"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.EventTypeSequences.Item.Slots
             return await RequestAdapter.SendAsync<global::Soenneker.CalCom.OpenApiClient.Models.GetSequenceSlotsResponseOutput>(requestInfo, global::Soenneker.CalCom.OpenApiClient.Models.GetSequenceSlotsResponseOutput.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can&apos;t be booked right now returns no start times.
+        /// The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can&apos;t be booked right now returns no start times.With `sequenceBookingUidToReschedule`, the times that booked loop can be moved to: its own bookings read as free in every segment, and a round-robin segment that keeps its host when rescheduled is offered only where the host of its current booking is free.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.EventTypeSequences.Item.Slots
             return new global::Soenneker.CalCom.OpenApiClient.V2.EventTypeSequences.Item.Slots.SlotsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can&apos;t be booked right now returns no start times.
+        /// The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can&apos;t be booked right now returns no start times.With `sequenceBookingUidToReschedule`, the times that booked loop can be moved to: its own bookings read as free in every segment, and a round-robin segment that keeps its host when rescheduled is offered only where the host of its current booking is free.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SlotsRequestBuilderGetQueryParameters 
@@ -94,6 +94,16 @@ namespace Soenneker.CalCom.OpenApiClient.V2.EventTypeSequences.Item.Slots
 #else
             [QueryParameter("end")]
             public string End { get; set; }
+#endif
+            /// <summary>The `uid` of a booked loop of this sequence to reschedule, as booking the sequence returned it (not a segment&apos;s `bookingUid`). The loop&apos;s own bookings don&apos;t block the start times, so they include where the loop is now and times that overlap it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("sequenceBookingUidToReschedule")]
+            public string? SequenceBookingUidToReschedule { get; set; }
+#nullable restore
+#else
+            [QueryParameter("sequenceBookingUidToReschedule")]
+            public string SequenceBookingUidToReschedule { get; set; }
 #endif
             /// <summary>      Time starting from which available slots should be checked.          Must be in UTC timezone as ISO 8601 datestring.            You can pass date without hours which defaults to start of day or specify hours:      2024-08-13 (will have hours 00:00:00 aka at very beginning of the date) or you can specify hours manually like 2024-08-13T09:00:00Z      </summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

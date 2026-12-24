@@ -19,7 +19,7 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Me.Ooo
     public partial class OooRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.CalCom.OpenApiClient.v2.me.ooo.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The out of office entry&apos;s id, from list_out_of_office. Never guess one.</param>
         /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.V2.Me.Ooo.Item.WithOooItemRequestBuilder"/></returns>
         public global::Soenneker.CalCom.OpenApiClient.V2.Me.Ooo.Item.WithOooItemRequestBuilder this[double position]
         {
@@ -73,11 +73,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Me.Ooo
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UserOooOutputResponseDto?> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.CreateOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UserOooOutputResponseDto?> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.CreatePersonalOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UserOooOutputResponseDto> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.CreateOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.CalCom.OpenApiClient.Models.UserOooOutputResponseDto> PostAsync(global::Soenneker.CalCom.OpenApiClient.Models.CreatePersonalOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -111,11 +111,11 @@ namespace Soenneker.CalCom.OpenApiClient.V2.Me.Ooo
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.CreateOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.CreatePersonalOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.CreateOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.CalCom.OpenApiClient.Models.CreatePersonalOutOfOfficeEntryDto body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

@@ -19244,7 +19244,7 @@
     },
     "/v2/event-type-sequences/{uid}/slots": {
       "get": {
-        "description": "The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can't be booked right now returns no start times.",
+        "description": "The times at which the whole sequence can be booked: every segment fits its own hosts, notice and booking window, back to back. Each start time is when the first segment begins. No authentication is required, and each caller can make 60 requests a minute. A sequence that can't be booked right now returns no start times.\n\nWith `sequenceBookingUidToReschedule`, the times that booked loop can be moved to: its own bookings read as free in every segment, and a round-robin segment that keeps its host when rescheduled is offered only where the host of its current booking is free.",
         "operationId": "EventTypeSequencesController_getSlots",
         "parameters": [
           {
@@ -19295,6 +19295,19 @@
               "example": "Europe/Rome",
               "type": "string"
             }
+          },
+          {
+            "required": false,
+            "description": "The `uid` of a booked loop of this sequence to reschedule, as booking the sequence returned it (not a segment's `bookingUid`). The loop's own bookings don't block the start times, so they include where the loop is now and times that overlap it.",
+            "name": "sequenceBookingUidToReschedule",
+            "in": "query",
+            "schema": {
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+              "example": "8fnPb3iZ8WGaBbmn7qEhzA",
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -19307,6 +19320,12 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "No sequence has this `uid` or its team doesn't have sequences enabled, or `sequenceBookingUidToReschedule` names no booked loop of this sequence."
+          },
+          "409": {
+            "description": "`sequence_booking_not_reschedulable`: the loop named by `sequenceBookingUidToReschedule` can't be moved as a whole. When one segment stops it, `error.details.position` names that segment's 0-based position: its booking was cancelled or rejected, or its event type doesn't let attendees reschedule or the booking starts within that event type's minimum reschedule notice. Otherwise the loop has started, was already rescheduled as a whole, or its sequence was edited or can't be booked right now."
           }
         },
         "summary": "Get a sequence's available start times",
@@ -27765,6 +27784,15 @@
         },
         "summary": "Get all out-of-office entries for the authenticated user",
         "tags": ["Out of Office"],
+        "x-mcp": {
+          "name": "list_out_of_office",
+          "guidance": "List the signed-in user’s own out-of-office entries: id, start, end, reason, notes and redirect teammate, but no email addresses. Page with take and skip; order with sortStart or sortEnd. Use this to find entry ids before updates or removal; never guess an id or toUserId.",
+          "hints": {
+            "readOnly": true,
+            "destructive": false,
+            "idempotent": true
+          }
+        },
         "x-oauth-scopes": ["SCHEDULE_READ"]
       },
       "post": {
@@ -27786,7 +27814,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateOutOfOfficeEntryDto"
+                "$ref": "#/components/schemas/CreatePersonalOutOfOfficeEntryDto"
               }
             }
           }
@@ -27805,6 +27833,15 @@
         },
         "summary": "Create an out-of-office entry for the authenticated user",
         "tags": ["Out of Office"],
+        "x-mcp": {
+          "name": "set_out_of_office",
+          "guidance": "Create an out-of-office entry for the signed-in user, optionally with a reason, notes and a redirect teammate in one of the user’s teams. Never guess toUserId. Confirm before calling: this changes booking availability and redirects and can notify connected announcements and time-off integrations. For whole named days, use YYYY-MM-DDT00:00:00.000Z for start and YYYY-MM-DDT23:59:59.999Z for end; the API uses the UTC date received, so never convert local midnight to UTC. Separate days off, such as 25 December and 1 January, require two entries. An entry with exactly the same start and end as an existing entry is refused. Returns the saved entry, including notes but no email addresses.",
+          "hints": {
+            "readOnly": false,
+            "destructive": false,
+            "idempotent": false
+          }
+        },
         "x-oauth-scopes": ["SCHEDULE_WRITE"]
       }
     },
@@ -27828,7 +27865,8 @@
             "in": "path",
             "schema": {
               "type": "number"
-            }
+            },
+            "description": "The out of office entry's id, from list_out_of_office. Never guess one."
           }
         ],
         "requestBody": {
@@ -27836,7 +27874,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateOutOfOfficeEntryDto"
+                "$ref": "#/components/schemas/UpdatePersonalOutOfOfficeEntryDto"
               }
             }
           }
@@ -27855,6 +27893,15 @@
         },
         "summary": "Update an out-of-office entry for the authenticated user",
         "tags": ["Out of Office"],
+        "x-mcp": {
+          "name": "update_out_of_office",
+          "guidance": "Update the dates, reason, notes or redirect teammate of the signed-in user’s own entry found with list_out_of_office; never guess an id or toUserId. The redirect teammate must be in one of the user’s teams. When changing dates, pass both start and end with new values; to change only reason, notes or redirect, omit both dates. Null for toUserId or notes clears that field. Confirm before calling: this changes booking availability and redirects and can notify connected announcements and time-off integrations. For whole named days, use YYYY-MM-DDT00:00:00.000Z for start and YYYY-MM-DDT23:59:59.999Z for end; the API uses the UTC date received, so never convert local midnight to UTC. Separate days off, such as 25 December and 1 January, require two entries. Returns the saved entry, including notes but no email addresses.",
+          "hints": {
+            "readOnly": false,
+            "destructive": false,
+            "idempotent": false
+          }
+        },
         "x-oauth-scopes": ["SCHEDULE_WRITE"]
       },
       "delete": {
@@ -27876,7 +27923,8 @@
             "in": "path",
             "schema": {
               "type": "number"
-            }
+            },
+            "description": "The out of office entry's id, from list_out_of_office. Never guess one."
           }
         ],
         "responses": {
@@ -27893,6 +27941,15 @@
         },
         "summary": "Delete an out-of-office entry for the authenticated user",
         "tags": ["Out of Office"],
+        "x-mcp": {
+          "name": "clear_out_of_office",
+          "guidance": "Remove the signed-in user’s own entry found with list_out_of_office so those days can be booked again; never guess its id. Removes the whole entry; use update_out_of_office to shorten it. If the user names days and several entries overlap, ask which entry they mean. Confirm before calling: this changes booking availability and redirects and can notify connected announcements and time-off integrations.",
+          "hints": {
+            "readOnly": false,
+            "destructive": true,
+            "idempotent": true
+          }
+        },
         "x-oauth-scopes": ["SCHEDULE_WRITE"]
       }
     },
@@ -58856,6 +58913,77 @@
           }
         },
         "required": ["status", "data"]
+      },
+      "CreatePersonalOutOfOfficeEntryDto": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The start date and time of the out of office period in ISO 8601 format in UTC timezone.",
+            "example": "2023-05-01T00:00:00.000Z"
+          },
+          "end": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The end date and time of the out of office period in ISO 8601 format in UTC timezone.",
+            "example": "2023-05-10T23:59:59.999Z"
+          },
+          "reason": {
+            "enum": ["unspecified", "vacation", "travel", "sick", "public_holiday"],
+            "type": "string",
+            "description": "the reason for the out of office entry, if applicable",
+            "example": "vacation"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional notes for the out of office entry.",
+            "example": "Vacation in Hawaii"
+          },
+          "toUserId": {
+            "type": "number",
+            "nullable": true,
+            "description": "The ID of the user covering for the out of office period, if applicable.",
+            "example": 2
+          }
+        },
+        "required": ["start", "end"]
+      },
+      "UpdatePersonalOutOfOfficeEntryDto": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The start date and time of the out of office period in ISO 8601 format in UTC timezone.",
+            "example": "2023-05-01T00:00:00.000Z"
+          },
+          "end": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The end date and time of the out of office period in ISO 8601 format in UTC timezone.",
+            "example": "2023-05-10T23:59:59.999Z"
+          },
+          "reason": {
+            "enum": ["unspecified", "vacation", "travel", "sick", "public_holiday"],
+            "type": "string",
+            "description": "the reason for the out of office entry, if applicable",
+            "example": "vacation"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional notes for the out of office entry. Pass null to remove the note.",
+            "example": "Vacation in Hawaii"
+          },
+          "toUserId": {
+            "type": "number",
+            "nullable": true,
+            "description": "The ID of the user covering for the out of office period, if applicable. Pass null to stop the redirect.",
+            "example": 2
+          }
+        }
       },
       "CreateEventTypeInput_2026_06_12": {
         "type": "object",
