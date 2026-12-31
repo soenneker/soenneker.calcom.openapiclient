@@ -19,6 +19,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
             else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
+            if (parseNode.GetChildNode("replaceUserUuid") is null) { _explicitNullValueReplaceUserUuid = default!; _explicitNullProperties?.Remove("replaceUserUuid"); }
+            else if (parseNode.GetChildNode("replaceUserUuid") is { } nullNodeReplaceUserUuid && nullNodeReplaceUserUuid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplaceUserUuid = null;
             if (parseNode.GetChildNode("userUuid") is null) { _explicitNullValueUserUuid = default!; _explicitNullProperties?.Remove("userUuid"); }
             else if (parseNode.GetChildNode("userUuid") is { } nullNodeUserUuid && nullNodeUserUuid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserUuid = null;
         }
@@ -35,6 +37,9 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private string _explicitNullValueReason = default!;
 #endif
+        /// <summary>UUID of the current round-robin host who leaves, on an event type with several host groups. Send it if you already know it. Otherwise get it from `replaceableHosts` in `GET /v2/bookings/{bookingUid}/reassignment-options` with `cal-api-version: 2026-02-25`. Required for an automatic pick when several hosts can leave. With `userUuid`, needed only when the new host&apos;s group doesn&apos;t identify the host who leaves. The replacement comes from the same host group. Surrounding whitespace is trimmed. An invalid UUID, including an empty string, returns 400 on any event type. Null counts as omitted. Other event types ignore a valid UUID.</summary>
+        public Guid? ReplaceUserUuid { get => _explicitNullValueReplaceUserUuid; set { _explicitNullValueReplaceUserUuid = value; AdditionalData?.Remove("replaceUserUuid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replaceUserUuid"); else _explicitNullProperties?.Remove("replaceUserUuid"); } }
+        private Guid? _explicitNullValueReplaceUserUuid = default!;
         /// <summary>UUID of the user to reassign the booking to. Omit it to let Cal.com pick an available round robin host. List the eligible users with `GET /v2/bookings/{bookingUid}/reassignment-options` and pass an option&apos;s `uuid`.</summary>
         public Guid? UserUuid { get => _explicitNullValueUserUuid; set { _explicitNullValueUserUuid = value; AdditionalData?.Remove("userUuid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("userUuid"); else _explicitNullProperties?.Remove("userUuid"); } }
         private Guid? _explicitNullValueUserUuid = default!;
@@ -64,6 +69,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "replaceUserUuid", n => { ReplaceUserUuid = n.GetGuidValue(); } },
                 { "userUuid", n => { UserUuid = n.GetGuidValue(); } },
             };
         }
@@ -75,6 +81,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("reason", Reason);
+            writer.WriteGuidValue("replaceUserUuid", ReplaceUserUuid);
             writer.WriteGuidValue("userUuid", UserUuid);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

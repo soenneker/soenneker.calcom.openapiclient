@@ -23,6 +23,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             else if (parseNode.GetChildNode("nextCursor") is { } nullNodeNextCursor && nullNodeNextCursor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextCursor = null;
             if (parseNode.GetChildNode("options") is null) { _explicitNullValueOptions = default!; _explicitNullProperties?.Remove("options"); }
             else if (parseNode.GetChildNode("options") is { } nullNodeOptions && nullNodeOptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Options = null;
+            if (parseNode.GetChildNode("replaceableHosts") is null) { _explicitNullValueReplaceableHosts = default!; _explicitNullProperties?.Remove("replaceableHosts"); }
+            else if (parseNode.GetChildNode("replaceableHosts") is { } nullNodeReplaceableHosts && nullNodeReplaceableHosts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplaceableHosts = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -42,6 +44,16 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 #else
         public List<global::Soenneker.CalCom.OpenApiClient.Models.ReassignmentOptionOutput20260225> Options { get => _explicitNullValueOptions; set { _explicitNullValueOptions = value; AdditionalData?.Remove("options"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("options"); else _explicitNullProperties?.Remove("options"); } }
         private List<global::Soenneker.CalCom.OpenApiClient.Models.ReassignmentOptionOutput20260225> _explicitNullValueOptions = default!;
+#endif
+        /// <summary>Current hosts on this booking who can be replaced, including hosts who have left the event type. Use `replaceUserUuid` to select whose replacements appear in `options` or `candidates`. The response still lists all replaceable hosts in `replaceableHosts`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225>? ReplaceableHosts { get => _explicitNullValueReplaceableHosts; set { _explicitNullValueReplaceableHosts = value; AdditionalData?.Remove("replaceableHosts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replaceableHosts"); else _explicitNullProperties?.Remove("replaceableHosts"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225>? _explicitNullValueReplaceableHosts = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225> ReplaceableHosts { get => _explicitNullValueReplaceableHosts; set { _explicitNullValueReplaceableHosts = value; AdditionalData?.Remove("replaceableHosts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replaceableHosts"); else _explicitNullProperties?.Remove("replaceableHosts"); } }
+        private List<global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225> _explicitNullValueReplaceableHosts = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.ReassignmentOptionsListOutput20260225"/> and sets the default values.
@@ -66,11 +78,12 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "hasMore", n => { HasMore = n.GetBoolValue(); } },
                 { "nextCursor", n => { NextCursor = n.GetGuidValue(); } },
                 { "options", n => { Options = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.ReassignmentOptionOutput20260225>(global::Soenneker.CalCom.OpenApiClient.Models.ReassignmentOptionOutput20260225.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "replaceableHosts", n => { ReplaceableHosts = n.GetCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225>(global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -83,6 +96,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             writer.WriteBoolValue("hasMore", HasMore);
             writer.WriteGuidValue("nextCursor", NextCursor);
             writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.ReassignmentOptionOutput20260225>("options", Options);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.CalCom.OpenApiClient.Models.ReplaceableBookingHostOutput20260225>("replaceableHosts", ReplaceableHosts);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

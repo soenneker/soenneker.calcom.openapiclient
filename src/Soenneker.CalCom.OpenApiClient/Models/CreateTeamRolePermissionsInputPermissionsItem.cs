@@ -284,6 +284,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         AvailabilityUpdateTeamAvailability,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ooo.readTeamOoo")]
+        #pragma warning disable CS1591
+        OooReadTeamOoo,
+        #pragma warning restore CS1591
         [EnumMember(Value = "featureOptIn.read")]
         #pragma warning disable CS1591
         FeatureOptInRead,

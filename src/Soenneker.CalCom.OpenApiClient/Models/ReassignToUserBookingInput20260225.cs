@@ -9,7 +9,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class ReassignToUserBookingInput20240813 : IAdditionalDataHolder, IParsable
+    public partial class ReassignToUserBookingInput20260225 : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -19,6 +19,8 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
             else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
+            if (parseNode.GetChildNode("replaceUserUuid") is null) { _explicitNullValueReplaceUserUuid = default!; _explicitNullProperties?.Remove("replaceUserUuid"); }
+            else if (parseNode.GetChildNode("replaceUserUuid") is { } nullNodeReplaceUserUuid && nullNodeReplaceUserUuid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplaceUserUuid = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -33,22 +35,25 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private string _explicitNullValueReason = default!;
 #endif
+        /// <summary>UUID of the current round-robin host who leaves, on an event type with several host groups. Send it if you already know it. Otherwise get it from `replaceableHosts` in `GET /v2/bookings/{bookingUid}/reassignment-options` with `cal-api-version: 2026-02-25`. Needed only when the new host&apos;s group doesn&apos;t identify the host who leaves. Surrounding whitespace is trimmed. An invalid UUID, including an empty string, returns 400 on any event type. Null counts as omitted. Other event types ignore a valid UUID.</summary>
+        public Guid? ReplaceUserUuid { get => _explicitNullValueReplaceUserUuid; set { _explicitNullValueReplaceUserUuid = value; AdditionalData?.Remove("replaceUserUuid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replaceUserUuid"); else _explicitNullProperties?.Remove("replaceUserUuid"); } }
+        private Guid? _explicitNullValueReplaceUserUuid = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20240813"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20260225"/> and sets the default values.
         /// </summary>
-        public ReassignToUserBookingInput20240813()
+        public ReassignToUserBookingInput20260225()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20240813"/></returns>
+        /// <returns>A <see cref="global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20260225"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20240813 CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20260225 CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20240813(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.CalCom.OpenApiClient.Models.ReassignToUserBookingInput20260225(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -59,6 +64,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "replaceUserUuid", n => { ReplaceUserUuid = n.GetGuidValue(); } },
             };
         }
         /// <summary>
@@ -69,6 +75,7 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("reason", Reason);
+            writer.WriteGuidValue("replaceUserUuid", ReplaceUserUuid);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

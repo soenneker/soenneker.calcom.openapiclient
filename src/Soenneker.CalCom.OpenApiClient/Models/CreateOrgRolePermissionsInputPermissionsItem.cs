@@ -468,6 +468,10 @@ namespace Soenneker.CalCom.OpenApiClient.Models
         #pragma warning disable CS1591
         OooReadOrgOoo,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ooo.readTeamOoo")]
+        #pragma warning disable CS1591
+        OooReadTeamOoo,
+        #pragma warning restore CS1591
         [EnumMember(Value = "watchlist.create")]
         #pragma warning disable CS1591
         WatchlistCreate,
